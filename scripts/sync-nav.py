@@ -23,7 +23,7 @@ import sys
 # Pages that are not part of the deployed site (mirrors scripts/audit-site.py).
 IGNORE_PREFIXES = (
     'reports/', '.', 'amyelectric-site/', 'templates/', 'partials/', 'open-seo/',
-    'accessibility-audit/', 'admin/', 'audit/',
+    'accessibility-audit/', 'admin/', 'audit/', 'builder/',
     'node_modules/', '.cloudflare/', '.wrangler/',
 )
 
@@ -43,15 +43,18 @@ PRIMARY = [
 # Two columns inside the "More" panel. Each entry is (label, [(href, text), ...]).
 MORE_COL_1 = [
     ('Services', [
-        ('residential-electrician',      'Residential Electrician'),
-        ('commercial-electrical',        'Commercial Electrical'),
-        ('contractors-commercial',       'Contractors &amp; Property Managers'),
-        ('emergency-electrician-los-angeles', 'Emergency Electrician'),
-        ('lighting-installation',        'Lighting'),
-        ('whole-home-rewiring',          'Whole-Home Rewiring'),
-        ('generator-transfer-switch',    'Generators &amp; Transfer Switches'),
-        ('surge-protection',             'Surge Protection'),
-        ('tesla-charger-installation',   'Tesla Charger'),
+        ('residential-electrician',                  'Residential Electrician'),
+        ('commercial-electrical',                    'Commercial Electrical'),
+        ('contractors-commercial',                   'Contractors &amp; Property Managers'),
+        ('emergency-electrician-los-angeles',        'Emergency Electrician'),
+        ('electrical-troubleshooting',               'Electrical Troubleshooting'),
+        ('adu-electrical',                           'ADU Electrical'),
+        ('federal-pacific-zinsco-panel-replacement', 'FPE &amp; Zinsco Panels'),
+        ('lighting-installation',                    'Lighting'),
+        ('whole-home-rewiring',                      'Whole-Home Rewiring'),
+        ('generator-transfer-switch',                'Generators &amp; Transfer Switches'),
+        ('surge-protection',                         'Surge Protection'),
+        ('tesla-charger-installation',               'Tesla Charger'),
     ]),
 ]
 
@@ -60,10 +63,12 @@ MORE_COL_2 = [
         ('city-los-angeles', 'Los Angeles'),
         ('gallery',          'Project Gallery'),
         ('about',            'About Amram'),
+        ('contact',          'Contact Us'),
         ('get-quote',        'Get a Quote'),
     ]),
     ('Popular Guides', [
-        ('blog/is-your-home-ev-ready-los-angeles', 'Is Your Home EV Ready?'),
+        ('ladwp-electrical-guide',                        'LADWP Electrical Guide'),
+        ('blog/is-your-home-ev-ready-los-angeles',        'Is Your Home EV Ready?'),
         # The -cost-la spellings are 301'd away by _redirects; link the final
         # URLs so crawlers do not have to follow a redirect on every page.
         ('blog/ev-charger-installation-cost-los-angeles', 'EV Charger Installation Cost'),
