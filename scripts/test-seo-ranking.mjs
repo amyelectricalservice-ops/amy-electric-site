@@ -118,3 +118,68 @@ describe('no core service/contact orphan pages', () => {
     }
   });
 });
+
+describe('technical SEO polish (head bytes, get-quote noscript, blog hub, 48px touch targets, IndexNow)', () => {
+  it('places <meta charset> within first 1024 bytes and viewport within first 2000 bytes across production HTML', () => {
+    for (const rel of productionHtmlFiles()) {
+      const html = read(rel);
+      const charsetIdx = html.search(/<meta\s+charset=/i);
+      const viewportIdx = html.search(/<meta\s+name=["']viewport["']/i);
+      assert.ok(charsetIdx !== -1, `${rel} has <meta charset>`);
+      assert.ok(viewportIdx !== -1, `${rel} has <meta name="viewport">`);
+      const charsetByte = Buffer.byteLength(html.slice(0, charsetIdx), 'utf8');
+      const viewportByte = Buffer.byteLength(html.slice(0, viewportIdx), 'utf8');
+      assert.ok(charsetByte <= 1024, `${rel} charset at byte ${charsetByte} > 1024`);
+      assert.ok(viewportByte <= 2000, `${rel} viewport at byte ${viewportByte} > 2000`);
+    }
+  });
+
+  it('get-quote.html Step 1 provides a <noscript> fallback with contact & phone links', () => {
+    const html = read('get-quote.html');
+    const step1 = html.match(/<div class="step[^"]*" data-wizard-step="1">([\s\S]*?)<\/div>\s*<!--|\<div class="step[^"]*" data-wizard-step="1">([\s\S]*?)data-wizard-step="2"/);
+    assert.ok(step1, 'found get-quote Step 1');
+    const chunk = step1[0];
+    assert.ok(chunk.includes('<noscript>'), 'Step 1 has <noscript> fallback');
+    assert.ok(/href="(?:\/)?contact"/.test(chunk), 'Step 1 noscript links to contact');
+    assert.ok(chunk.includes('href="tel:18183025614"'), 'Step 1 noscript links to tel:18183025614');
+  });
+
+  it('blog/index.html links to every indexable blog post (0 orphans)', () => {
+    const hub = read('blog/index.html');
+    const posts = readdirSync(join(root, 'blog')).filter((f) => f.endsWith('.html') && f !== 'index.html');
+    for (const f of posts) {
+      const postHtml = read(`blog/${f}`);
+      if (/content=["']noindex/i.test(postHtml)) continue;
+      const slug = f.replace(/\.html$/, '');
+      const linked = hub.includes(`href="${slug}"`) || hub.includes(`href="/blog/${slug}"`) || hub.includes(`href="${f}"`);
+      assert.ok(linked, `blog/index.html links to ${slug}`);
+    }
+  });
+
+  it('uses 48px mobile touch targets across 10-responsive.css, style.min.css, generate-city-pages.py, and inline HTML', () => {
+    const src = read('css/src/10-responsive.css');
+    const minCss = read('css/style.min.css');
+    const genCity = read('scripts/generate-city-pages.py');
+    assert.ok(src.includes('min-height: 48px;') && src.includes('min-width: 48px;'));
+    assert.ok(!src.includes('44px'));
+    assert.ok(minCss.includes('min-height:48px;min-width:48px'));
+    assert.ok(!minCss.includes('.hamburger{width:44px;height:44px'));
+    assert.ok(genCity.includes('min-height:48px;min-width:48px'));
+    assert.ok(!genCity.includes('min-height:44px'));
+    assert.ok(!genCity.includes('.hamburger{width:44px'));
+
+    for (const rel of productionHtmlFiles()) {
+      const html = read(rel);
+      if (html.includes('/*touch-targets*/')) {
+        assert.ok(html.includes('min-height:48px;min-width:48px'), `${rel} updated to 48px`);
+        assert.ok(!html.includes('min-height:44px;min-width:44px'), `${rel} has no 44px touch-target`);
+      }
+    }
+  });
+
+  it('scripts/notify-indexnow.sh parses sitemap.xml dynamically', () => {
+    const sh = read('scripts/notify-indexnow.sh');
+    assert.ok(sh.includes('sitemap.xml'), 'reads sitemap.xml');
+    assert.ok(sh.includes('--dry-run'), 'supports --dry-run');
+  });
+});
