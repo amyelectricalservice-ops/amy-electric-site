@@ -21,7 +21,7 @@ src = src.replace(/^import .*$/gm, '');
 src += '\nconst handleLead = async () => new Response("stubbed", { status: 500 });'
   + '\nconst handleContact = async () => new Response("stubbed", { status: 500 });';
 src = src.replace('export default', 'const __EXPORT_DEFAULT =');
-src += '\nthis.__T = { fetch: __EXPORT_DEFAULT.fetch, matchTargetCity, injectGeo, visitorCity, GEO_TARGET_AREAS, GEO_NO_STORE, HTML_CACHE_CONTROL };';
+src += '\nthis.__T = { fetch: __EXPORT_DEFAULT.fetch, matchTargetCity, injectGeo, visitorCity, resolveGeoCity, injectGeoCity, GEO_TARGET_AREAS, GEO_NO_STORE, HTML_CACHE_CONTROL };';
 
 const ctx = { URL, Response, Headers, crypto: webcrypto, console, TextEncoder, TextDecoder };
 vm.createContext(ctx);
@@ -151,6 +151,32 @@ describe('landing fetch wiring', () => {
     const body = await res.text();
     assert.ok(!body.includes('window.AMY_GEO'));
     assert.ok(!body.includes('data-service-city'));
+    assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
+  });
+});
+
+describe('/get-quote geo city personalization', () => {
+  it('injects window.AMY_GEO_CITY on /get-quote and sets private, no-store', async () => {
+    const res = await T.fetch(stubReq('/get-quote', 'Burbank'), stubEnv());
+    assert.equal(res.status, 200);
+    const body = await res.text();
+    assert.ok(body.includes('window.AMY_GEO_CITY="Burbank";'));
+    assert.equal(res.headers.get('Cache-Control'), T.GEO_NO_STORE);
+  });
+
+  it('injects window.AMY_GEO_CITY on /get-quote.html as well', async () => {
+    const res = await T.fetch(stubReq('/get-quote.html', 'Santa Monica'), stubEnv());
+    assert.equal(res.status, 200);
+    const body = await res.text();
+    assert.ok(body.includes('window.AMY_GEO_CITY="Santa Monica";'));
+    assert.equal(res.headers.get('Cache-Control'), T.GEO_NO_STORE);
+  });
+
+  it('keeps shared cache policy on /get-quote when cf.city is absent', async () => {
+    const res = await T.fetch(stubReq('/get-quote'), stubEnv());
+    assert.equal(res.status, 200);
+    const body = await res.text();
+    assert.ok(!body.includes('window.AMY_GEO_CITY'));
     assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
   });
 });

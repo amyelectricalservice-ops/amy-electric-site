@@ -178,12 +178,76 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
 
 <div class="ctas mt-lg">
 <a href="tel:18183025614" class="btn btn-gold">☎ Call (818) 302-5614</a>
-<a href="index#estimator" class="btn btn-outline">Request a Scope Review</a>
+<a href="#b2b-quote" class="btn btn-outline">Request a Scope Review</a>
 </div>
 </div></section>
 
-<section class="cta-band"><div class="wrap"><h2>Send the plans or the address</h2><p>Call with the scope, or send the address and we will walk it before quoting.</p><a class="btn btn-navy" href="tel:18183025614">Call (818) 302-5614</a> <a class="btn btn-navy" href="index#estimate">Request an Estimate</a></div></section></main>
-<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call AMY Electric at (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="index#estimate"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
+<section class="estimate-section" id="b2b-quote" style="padding: 56px 24px;">
+  <div class="wrap" style="max-width: 760px;">
+    <div class="section-label">Bid &amp; Scope Request</div>
+    <h2>Send Plans or Request a Commercial Walkthrough</h2>
+    <p>Upload PDF plans or job-site photos and tell us your timeline. Every inquiry from this page is routed as a priority B2B/commercial scope request.</p>
+    <form id="estimate-form" class="estimate-form" action="/api/contact" method="POST" aria-label="Commercial scope and bid request form" style="margin-top:24px;">
+      <input type="hidden" name="_timestamp" value="">
+      <input type="hidden" name="request_type" value="b2b">
+      <div style="position:absolute;left:-9000px" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required aria-label="Your name" autocomplete="name" autocapitalize="words" maxlength="100">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" required aria-label="Your phone number" autocomplete="tel" inputmode="tel" maxlength="25">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required aria-label="Your email address" autocomplete="email" inputmode="email" maxlength="254">
+        </div>
+        <div class="form-group">
+          <label for="city">Property City / Location</label>
+          <input type="text" id="city" name="city" placeholder="e.g. Burbank, Van Nuys, Downtown LA" required aria-label="Property city or location" autocomplete="address-level2" autocapitalize="words" maxlength="100">
+        </div>
+        <div class="form-group full">
+          <label for="service">Commercial Scope</label>
+          <select id="service" name="service" required aria-label="Commercial scope">
+            <option value="commercial" selected>Commercial Electrical / Tenant Improvement</option>
+            <option value="panel-upgrade">Commercial Panel / Service Upgrade (200A–400A+)</option>
+            <option value="ev-charger">Commercial &amp; Multi-Unit EV Charging</option>
+            <option value="lighting">Commercial Lighting Retrofit / High-Bay</option>
+            <option value="dedicated-circuit">Dedicated Equipment / Kitchen / HVAC Circuits</option>
+            <option value="electrical-repair">Commercial Troubleshooting &amp; Repairs</option>
+            <option value="other">Other Commercial Scope</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="message">Project Scope, Timeline &amp; Company Name</label>
+          <textarea id="message" name="message" rows="4" placeholder="Company/HOA name, scope summary, target schedule, and whether COI or W-9 is needed..." required aria-label="Project scope, timeline and company name"></textarea>
+        </div>
+        <div class="form-group full">
+          <fieldset class="upload-field" data-upload-field>
+            <legend>PDF plans or site photos <span class="upload-optional">(optional)</span></legend>
+            <input type="file" id="b2b-files" name="uploads" data-upload-input aria-label="Upload PDF plans or site photos (optional)" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" multiple aria-describedby="b2b-files-help">
+            <p id="b2b-files-help" class="upload-help">Up to 5 files, 10 MB each. PDF plan sets, panel schedules, or site photos are stored privately and shared only with our estimating team.</p>
+            <p class="upload-error" data-upload-error role="alert"></p>
+            <ul class="upload-list" data-upload-list aria-live="polite"></ul>
+          </fieldset>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-gold form-submit">Submit Scope / Request Bid</button>
+      <div class="form-error" id="estimate-form-error" style="display:none; color:red; margin-top:8px;" role="alert"></div>
+      <div class="form-success" id="estimate-form-success" style="display:none;">
+        <strong>Thank you!</strong> Your scope request has been received. A licensed C-10 estimator will follow up shortly.
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="cta-band"><div class="wrap"><h2>Send the plans or the address</h2><p>Call with the scope, or send the address and we will walk it before quoting.</p><a class="btn btn-navy" href="tel:18183025614">Call (818) 302-5614</a> <a class="btn btn-navy" href="#b2b-quote">Request an Estimate</a></div></section></main>
+<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call AMY Electric at (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="#b2b-quote"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
 <footer class="site-footer"><div class="wrap"><p><strong>AMY Electric</strong> · Licensed C-10 electrical contractor #981578 · Greater Los Angeles</p><p><a href="tel:18183025614">(818) 302-5614</a> · <a href="mailto:info@amyelectric.com">info@amyelectric.com</a> · <a href="privacy-policy">Privacy</a></p></div></footer>
 <script src="js/site.min.js" defer></script>
 </body></html>

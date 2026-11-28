@@ -83,15 +83,38 @@
     window.gtag('event', name, payload);
   }
 
+  // ---- First-party conversion beacon -> /api/events ----
+  function sendBeaconEvent(eventName, label) {
+    try {
+      var payload = JSON.stringify({
+        event: eventName,
+        label: String(label || '').slice(0, 200),
+        page: window.location.pathname.slice(0, 200),
+      });
+      if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+        if (navigator.sendBeacon('/api/events', payload)) return;
+      }
+      if (typeof fetch === 'function') {
+        fetch('/api/events', { method: 'POST', body: payload, keepalive: true }).catch(function () {});
+      }
+    } catch (err) {
+      // Never break page interactions for analytics.
+    }
+  }
+
   // ---- EVENT: phone_click ----
   // Fires when visitor clicks a tel: link.
-  function onPhoneClick() {
+  function onPhoneClick(e) {
+    var href = e && e.currentTarget && e.currentTarget.getAttribute ? e.currentTarget.getAttribute('href') : '';
+    sendBeaconEvent('phone_click', href || 'tel');
     fireGtagEvent('phone_click', { event_category: 'Contact' });
   }
 
   // ---- EVENT: cta_click ----
   // Fires when visitor clicks a CTA link (estimate, contact, quote).
-  function onCtaClick() {
+  function onCtaClick(e) {
+    var href = e && e.currentTarget && e.currentTarget.getAttribute ? e.currentTarget.getAttribute('href') : '';
+    sendBeaconEvent('cta_click', href || 'cta');
     fireGtagEvent('cta_click', { event_category: 'Interaction' });
   }
 
@@ -100,6 +123,8 @@
   // originally matched only #quote-form/#amy-quote-form/.quote-form, so the
   // contact page's #quick-form and #estimate-form fired nothing at all.
   function onFormSubmit(e) {
+    var form = e && e.target;
+    sendBeaconEvent('form_submit', (form && form.id) || 'form');
     fireGtagEvent('form_submit', { event_category: 'Form' });
 
     // ---- EVENT: form_submit_<segment> ----
@@ -107,9 +132,8 @@
     // alongside form_submit rather than renaming the existing event (the GA4
     // dashboards key off form_submit). Values come from contact.html:
     // emergency / service (residential) / b2b / estimate.
-    var form = e && e.target;
     var picked = form && form.querySelector
-      ? form.querySelector('input[name="request_type"]:checked')
+      ? (form.querySelector('input[name="request_type"]:checked') || form.querySelector('input[type="hidden"][name="request_type"]'))
       : null;
     var segments = {
       emergency: 'form_submit_emergency',
@@ -211,9 +235,16 @@
     fireGtagEvent('estimate_accepted', { event_category: 'Estimation' });
   }
 
+  function onLeadAccepted(label) {
+    sendBeaconEvent('lead_accepted', label || 'form');
+    onLeadGenerated();
+  }
+  window.fireLeadAccepted = onLeadAccepted;
+
   // ---- Event binders (run on DOMContentLoaded) ----
 
   document.addEventListener('DOMContentLoaded', function () {
+    window.fireLeadAccepted = onLeadAccepted;
     // Phone links
     document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
       link.addEventListener('click', onPhoneClick);
@@ -418,10 +449,15 @@
         btn.disabled = false;
       }
 
+      var submittedService = '';
+      var submittedCity = '';
+
       uploadFiles(form, function (msg) { btn.textContent = msg; })
         .then(function (upload) {
           var fd = new FormData(form);
           fd.delete('uploads'); // never send raw files to the lead endpoint
+          submittedService = fd.get('service') || '';
+          submittedCity = fd.get('city') || '';
           if (upload && upload.files && upload.files.length) {
             fd.set('files', JSON.stringify(upload.files.map(function (f) { return f.id; })));
             fd.set('upload_token', upload.token);
@@ -436,8 +472,13 @@
         .then(function (r) {
           return r.json().then(function (res) {
             if (res.success) {
+              window.AMY_LAST_SUBMITTED_DATA = { service: submittedService, city: submittedCity };
+              if (typeof window.fireLeadAccepted === 'function') {
+                window.fireLeadAccepted(formId);
+              }
               form.style.display = 'none';
-              document.getElementById(successId).style.display = 'block';
+              var successEl = document.getElementById(successId);
+              if (successEl) successEl.style.display = 'block';
             } else if (r.status === 400) {
               // Server-side validation failure: show inline, stay on page.
               showError(res.message || 'Please check the highlighted fields and try again.');
@@ -465,6 +506,8 @@
   // so every lead keeps the same attribution, honeypot, upload and honest
   // error handling. The widget must not register its own submit listener.
   handleForm('quote-form', 'quote-form-success');
+  handleForm('quick-form', 'quick-form-success');
+  handleForm('estimate-form', 'estimate-form-success');
 
   // Open estimator when linked from other pages
   if (window.location.hash === '#estimator') {
