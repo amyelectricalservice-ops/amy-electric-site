@@ -152,13 +152,13 @@ function a2aAnswer(text) {
     return 'AMY Electric holds California C-10 Electrical Contractor license #981578, verifiable at cslb.ca.gov, plus EVITP certification #4051604 for charging infrastructure. We carry general liability and workers compensation insurance. California requires a C-10 license for electrical jobs over $500 — always verify before signing.';
   }
   if (has('rebate', 'credit', 'ladwp', 'incentive', '30c')) {
-    return 'Two incentives stack on most installs: the LADWP rebate up to $500 for qualifying Level 2 chargers, and the 30 percent federal 30C tax credit up to $1,000 through 2032. Combined they can bring a standard $900 install under $200 net. LADWP jobs need a licensed contractor, permit, and inspection — our standard process.';
+    return 'LADWP offers residential ChargeUp LA rebates up to $1,000 for qualifying Level 2 EV chargers (plus up to $500 for income-qualified households and $250 for a dedicated EV meter), and commercial rebates up to $4,000 per port. The federal Section 30C tax credit expired for property placed in service after June 30, 2026. LADWP jobs require a licensed C-10 contractor, permit, and inspection — our standard process.';
   }
   if (has('price', 'cost', 'much', 'quote', 'estimate', 'charge')) {
     if (has('panel', 'upgrade', '200a', '200 amp', 'amp')) return 'A 100A to 200A panel upgrade in Los Angeles runs $2,500 to $4,500 including permit, labor, materials, and inspection, over a four to eight hour power-off day. Federal Pacific or Zinsco replacements run $2,800 to $4,800. We quote firm itemized pricing after an on-site evaluation.';
     if (has('rewire', 'rewiring', 're-wire')) return 'Whole-home rewiring in Los Angeles runs $8,000 to $18,000 over three to seven days depending on size and access. Trigger signs: knob-and-tube or aluminum wiring, ungrounded two-prong outlets, and insurance restrictions.';
     if (has('tesla', 'wall connector')) return 'Tesla Wall Connector installation runs $500 to $1,200 including the dedicated 60A circuit, wiring, mounting, permit, and commissioning. The unit itself ($475) is purchased separately from Tesla.';
-    return 'Typical Los Angeles ranges: Level 2 EV charger $350 to $900, panel upgrade $2,500 to $4,500, troubleshooting visits $150 to $350, whole-home rewiring $8,000 to $18,000. Every project gets an itemized written estimate after an on-site load calculation — call (818) 302-5614.';
+    return 'Typical Los Angeles ranges: NEMA 14-50 EV outlet $350 to $600, hardwired or Tesla Wall Connector $500 to $1,200, panel upgrade $2,500 to $4,500, troubleshooting visits $150 to $350, whole-home rewiring $8,000 to $18,000. Every project gets an itemized written estimate after an on-site load calculation — call (818) 302-5614.';
   }
   if (has('permit')) {
     return 'Most LA electrical work — panel upgrades, EV chargers, new circuits, rewiring — requires an LADBS e-permit plus city inspection to California Electrical Code, with LADWP coordination where service work is involved. We submit permits, schedule and attend inspections, and deliver final records. Unpermitted work must be disclosed at sale.';
@@ -167,7 +167,7 @@ function a2aAnswer(text) {
     return 'For sparking outlets, burning smells, or power loss affecting only your home, call (818) 302-5614 immediately — we dispatch same-day for emergencies when crews are available. Stop using the affected circuit and do not keep resetting a tripping breaker.';
   }
   if (has('ev', 'charger', 'tesla', 'chargepoint', 'nema')) {
-    return 'Most LA homeowners install a 40A or 48A Level 2 charger ($350 to $900 installed) after a free load calculation confirms panel capacity; 100A services often need the $2,500 to $4,500 upgrade first. We install Tesla, ChargePoint, and universal stations, permitted and inspected, and prepare LADWP rebate paperwork up to $500.';
+    return 'Most LA homeowners install a 40A or 48A Level 2 charger (NEMA 14-50 $350 to $600 or hardwired/Tesla Wall Connector $500 to $1,200) after a free load calculation confirms panel capacity; 100A services often need the $2,500 to $4,500 upgrade first. We install Tesla, ChargePoint, and universal stations, permitted and inspected, and prepare LADWP rebate paperwork up to $1,000.';
   }
   return null;
 }
@@ -817,7 +817,7 @@ async function htmlResponse(request, response, headers, env) {
   } catch {
     pathname = '';
   }
-  if (response.status === 200 && pathname === '/get-quote.html') {
+  if (response.status === 200 && (pathname === '/get-quote' || pathname === '/get-quote.html')) {
     // Lead wizard headline: personalize for ANY cf.city (not just the 3
     // homepage targets) and expose it via window.AMY_GEO_CITY.
     const city = resolveGeoCity(request);

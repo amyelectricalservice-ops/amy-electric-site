@@ -162,10 +162,15 @@
         btn.disabled = false;
       }
 
+      var submittedService = '';
+      var submittedCity = '';
+
       uploadFiles(form, function (msg) { btn.textContent = msg; })
         .then(function (upload) {
           var fd = new FormData(form);
           fd.delete('uploads'); // never send raw files to the lead endpoint
+          submittedService = fd.get('service') || '';
+          submittedCity = fd.get('city') || '';
           if (upload && upload.files && upload.files.length) {
             fd.set('files', JSON.stringify(upload.files.map(function (f) { return f.id; })));
             fd.set('upload_token', upload.token);
@@ -180,8 +185,13 @@
         .then(function (r) {
           return r.json().then(function (res) {
             if (res.success) {
+              window.AMY_LAST_SUBMITTED_DATA = { service: submittedService, city: submittedCity };
+              if (typeof window.fireLeadAccepted === 'function') {
+                window.fireLeadAccepted(formId);
+              }
               form.style.display = 'none';
-              document.getElementById(successId).style.display = 'block';
+              var successEl = document.getElementById(successId);
+              if (successEl) successEl.style.display = 'block';
             } else if (r.status === 400) {
               // Server-side validation failure: show inline, stay on page.
               showError(res.message || 'Please check the highlighted fields and try again.');
@@ -209,6 +219,8 @@
   // so every lead keeps the same attribution, honeypot, upload and honest
   // error handling. The widget must not register its own submit listener.
   handleForm('quote-form', 'quote-form-success');
+  handleForm('quick-form', 'quick-form-success');
+  handleForm('estimate-form', 'estimate-form-success');
 
   // Open estimator when linked from other pages
   if (window.location.hash === '#estimator') {

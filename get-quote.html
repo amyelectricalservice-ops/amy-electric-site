@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>\n<script type="application/ld+json">
+<head>
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Electrician",
@@ -84,7 +85,7 @@
       "name": "How much does an electrical estimate cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our on-site estimate is free. Expect to pay $250-$1,500 for a standard consultation, though panel upgrades and rewiring projects start at $2,500-$4,500."
+        "text": "Our on-site estimates and instant 3-step digital project quotes are completely free with no obligation. You get an itemized price range online and a firm written quote after an on-site evaluation."
       }
     },
     {
@@ -274,7 +275,8 @@
 <meta name="description" content="Free project estimates in 3 steps. EV chargers, panel upgrades, rewiring, and more. Licensed C-10 #981578, EVITP #4051604, serving Greater Los Angeles.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://amyelectric.com/get-quote">
-<link rel="preload" as="style" href="css/style.min.css">
+<link rel="preload" as="style" href="css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/style.min.css"></noscript>
 <link rel="preload" as="style" href="css/lead-form.min.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
@@ -423,9 +425,9 @@
 </style>
 
 <link rel="stylesheet" href="css/lead-form.min.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Project Estimate &amp; Free Quote — AMY Electric", "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".page-hero h1", ".page-hero p"]}}</script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <div class="topbar">
   <span>Licensed Electrician in Los Angeles, CA · C-10 #981578 · EVITP #4051604</span>
   <div style="display:flex;gap:6px;align-items:center;">
@@ -436,13 +438,14 @@
 
 <header role="banner">
   <div class="header-inner">
-    <div class="logo">
+    <a href="index" class="logo">
       <div class="logo-mark">AE</div>
       <div class="logo-text">
         <span class="logo-name">AMY Electric</span>
         <span class="logo-sub">Los Angeles Electricians</span>
       </div>
-    </div>
+    </a>
+    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="services">Services</a>
       <a href="ev-charger-installation">EV Chargers</a>
@@ -486,6 +489,7 @@
   </div>
 </header>
 
+<main id="main-content">
 <section class="lead-wizard" id="lead-wizard">
   <div class="wrap">
     <p class="text-center lf-text-xs lf-text-muted" style="margin-bottom:16px;">
@@ -641,9 +645,10 @@
     </div>
   </div>
 </section>
+</main>
 
 
-<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call AMY Electric at (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="index#estimate"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
+<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call AMY Electric at (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="#lead-wizard"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
 
 <footer>
   <div class="footer-grid">
