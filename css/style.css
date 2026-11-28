@@ -402,7 +402,7 @@ header {
 nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 nav a {
   font-family: var(--cond);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -411,6 +411,7 @@ nav a {
   border-radius: var(--radius);
   transition: color .18s, background .18s;
   text-decoration: none;
+  white-space: nowrap;
 }
 nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1); }
 .nav-cta {
@@ -434,7 +435,7 @@ nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1);
   display: flex; align-items: center; gap: 6px;
   list-style: none; cursor: pointer;
   font-family: var(--cond);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -535,7 +536,7 @@ nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1);
   padding: 5px 14px;
   font-family: var(--cond);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: .04em;
   color: var(--white);
 }
@@ -612,7 +613,7 @@ nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1);
   display: flex; align-items: center; gap: 10px;
   font-family: var(--cond);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: .03em;
   color: var(--white);
 }

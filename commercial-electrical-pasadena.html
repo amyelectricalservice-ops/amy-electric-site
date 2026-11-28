@@ -83,7 +83,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
 .sticky-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;min-height:60px;color:var(--navy);text-decoration:none;font-family:var(--cond);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;border-right:1px solid rgba(11,22,40,.15)}
 .sticky-estimate{background:var(--navy);color:var(--gold)}
 @media(min-width:768px){.sticky-bar{display:none}}
-@media(max-width:767px){body{padding-bottom:68px}}/*topbar-responsive-fix*/.topbar a{white-space:nowrap;flex-shrink:0}.topbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:480px){.topbar{flex-direction:column;gap:2px;padding:7px 16px;text-align:center}.topbar span{white-space:normal}}/*touch-targets*/@media (max-width:767px){.topbar a, .breadcrumb a, nav.open a, .footer-col a, .footer-contact a, .form-note a, .mt-lg a, .gallery-cities a, h3 a, button.filter-chip{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}.topbar{padding:4px 16px;}.topbar a{justify-content:center;}.breadcrumb a{padding:0 6px;}.gallery-cities a{padding:0 6px;}.footer-col li{margin-bottom:0;}.footer-contact a{display:flex;}.hamburger{width:44px;height:44px;padding:0;justify-content:center;}}/*nav-book*/.nav-book{display:none}@media(max-width:680px){nav.open .nav-book{display:block;color:var(--gold)}}</style>
+@media(max-width:767px){body{padding-bottom:68px}}/*topbar-responsive-fix*/.topbar a{white-space:nowrap;flex-shrink:0}.topbar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}@media(max-width:480px){.topbar{flex-direction:column;gap:2px;padding:7px 16px;text-align:center}.topbar span{white-space:normal}}/*touch-targets*/@media (max-width:767px){.topbar a, .breadcrumb a, nav.open a, .footer-col a, .footer-contact a, .form-note a, .mt-lg a, .gallery-cities a, h3 a, button.filter-chip{display:inline-flex;align-items:center;min-height:44px;min-width:44px;}.topbar{padding:4px 16px;}.topbar a{justify-content:center;}.breadcrumb a{padding:0 6px;}.gallery-cities a{padding:0 6px;}.footer-col li{margin-bottom:0;}.footer-contact a{display:flex;}.hamburger{width:44px;height:44px;padding:0;justify-content:center;}}/*nav-cls-fix*/nav a,.badge,.trust-item{font-weight:700}nav a{white-space:nowrap}.nav-more{position:relative}.nav-more>summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);padding:8px 12px;border-radius:var(--radius);white-space:nowrap}.nav-more>summary::-webkit-details-marker{display:none}.nav-more>summary::after{content:'\25BE';font-size:10px;line-height:1;margin-top:2px}.nav-more-panel{position:absolute;top:calc(100% + 10px);right:0;z-index:130}@media(max-width:1024px)and(min-width:681px){nav a,.nav-more>summary{font-size:14px;padding:7px 9px}}@media(min-width:681px){nav{flex-wrap:nowrap}}/*nav-book*/.nav-book{display:none}@media(max-width:680px){nav.open .nav-book{display:block;color:var(--gold)}}</style>
 <link rel="preload" as="style" href="css/style.min.css" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="preload" as="style" href="css/style.min.css">
 <link rel="stylesheet" href="css/style.min.css"></noscript>
@@ -380,6 +380,9 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
             <a href="commercial-electrical">Commercial Electrical</a>
             <a href="contractors-commercial">Contractors &amp; Property Managers</a>
             <a href="emergency-electrician-los-angeles">Emergency Electrician</a>
+            <a href="electrical-troubleshooting">Electrical Troubleshooting</a>
+            <a href="adu-electrical">ADU Electrical</a>
+            <a href="federal-pacific-zinsco-panel-replacement">FPE &amp; Zinsco Panels</a>
             <a href="lighting-installation">Lighting</a>
             <a href="whole-home-rewiring">Whole-Home Rewiring</a>
             <a href="generator-transfer-switch">Generators &amp; Transfer Switches</a>
@@ -391,8 +394,10 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
             <a href="city-los-angeles">Los Angeles</a>
             <a href="gallery">Project Gallery</a>
             <a href="about">About Amram</a>
+            <a href="contact">Contact Us</a>
             <a href="get-quote">Get a Quote</a>
             <div class="nav-more-label">Popular Guides</div>
+            <a href="ladwp-electrical-guide">LADWP Electrical Guide</a>
             <a href="blog/is-your-home-ev-ready-los-angeles">Is Your Home EV Ready?</a>
             <a href="blog/ev-charger-installation-cost-los-angeles">EV Charger Installation Cost</a>
             <a href="blog/whole-home-rewiring-cost-los-angeles">Whole-Home Rewiring Cost</a>
@@ -708,7 +713,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
 </footer>
 <script defer src="js/site.min.js"></script>
 <script>if(navigator.modelContext){var s=document.createElement("script");s.defer=true;s.src="js/webmcp.js";document.head.appendChild(s);}</script>
-<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call AMY Electric at (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="book"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
+<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call Now — AMY Electric (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text Us — AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="book"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
 
 </body>
 </html>

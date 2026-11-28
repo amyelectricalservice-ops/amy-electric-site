@@ -58,7 +58,7 @@ header{{background:var(--navy2);border-bottom:3px solid var(--mid);position:stic
 .logo-name{{font-size:22px;font-weight:800;color:var(--white);letter-spacing:.02em;display:block}}
 .logo-sub{{font-size:11px;color:var(--gray);letter-spacing:.06em;text-transform:uppercase;display:block}}
 nav{{display:flex;align-items:center;gap:4px;flex-wrap:wrap}}
-nav a{{font-family:var(--cond);font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);padding:8px 12px;border-radius:var(--radius);transition:color .18s,background .18s;text-decoration:none}}
+nav a{{font-family:var(--cond);font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--gray);padding:8px 12px;border-radius:var(--radius);transition:color .18s,background .18s;text-decoration:none;white-space:nowrap}}
 nav a:hover,nav a.active{{color:var(--gold);background:rgba(245,166,35,.1)}}
 .nav-cta{{background:var(--gold)!important;color:var(--navy)!important;padding:8px 16px!important;margin-left:8px}}
 .nav-book{{display:none}}
@@ -74,7 +74,7 @@ nav a:hover,nav a.active{{color:var(--gold);background:rgba(245,166,35,.1)}}
 .hero h1 em{{color:var(--gold);font-style:normal}}
 .hero-desc{{font-size:18px;color:rgba(244,241,235,.8);margin-bottom:32px;max-width:500px}}
 .hero-badges{{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:32px}}
-.badge{{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 14px;font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--white)}}
+.badge{{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 14px;font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--white)}}
 .badge .dot{{width:7px;height:7px;background:#4cdb7a;border-radius:50%}}
 .hero-ctas{{display:flex;gap:14px;flex-wrap:wrap}}
 .cta-band{{background:var(--gold);padding:56px 24px;text-align:center}}

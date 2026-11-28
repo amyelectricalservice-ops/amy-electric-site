@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+/* Regression tests for the Phase A-D SEO, CWV CLS, internal link, and a11y fixes.
+ * Run: node --test scripts/test-seo-ranking.mjs
+ */
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => readFileSync(join(root, rel), 'utf8');
+
+function productionHtmlFiles() {
+  const dirs = ['.', 'blog', 'case-studies'];
+  const out = [];
+  for (const d of dirs) {
+    const full = join(root, d);
+    for (const name of readdirSync(full)) {
+      if (name.endsWith('.html')) out.push(d === '.' ? name : `${d}/${name}`);
+    }
+  }
+  return out;
+}
+
+describe('header CLS & font-weight alignment', () => {
+  it('uses font-weight 700 (not 600) on nav links and .nav-more summary', () => {
+    const src = read('css/src/02-header.css');
+    const minCss = read('css/style.min.css');
+    assert.match(src, /nav a \{[^}]*font-weight:\s*700;[^}]*white-space:\s*nowrap;/s);
+    assert.match(src, /\.nav-more > summary \{[^}]*font-weight:\s*700;/s);
+    assert.ok(minCss.includes('nav a{'), 'minified CSS has nav a');
+    assert.ok(!minCss.includes('nav a{font-family:var(--cond);font-weight:600'), 'no weight 600 on nav a');
+  });
+
+  it('includes /*nav-cls-fix*/ in every production HTML file with an inline <style>', () => {
+    for (const rel of productionHtmlFiles()) {
+      const html = read(rel);
+      if (html.includes('<style>')) {
+        assert.ok(html.includes('/*nav-cls-fix*/'), `${rel} has /*nav-cls-fix*/`);
+      }
+    }
+  });
+});
+
+describe('sticky-bar accessibility (WCAG 2.5.3 label-content-name-mismatch)', () => {
+  it('no production HTML file uses old mismatching Call/Text aria-labels', () => {
+    for (const rel of productionHtmlFiles()) {
+      const html = read(rel);
+      assert.ok(!html.includes('aria-label="Call AMY Electric at (818) 302-5614"'), `${rel} call aria-label updated`);
+      assert.ok(!html.includes('aria-label="Text AMY Electric"'), `${rel} text aria-label updated`);
+    }
+  });
+});
+
+describe('metadata, robots.txt, and redirect chain fixes', () => {
+  it('electrical-troubleshooting and generator-installation no longer carry ceiling-fan descriptions', () => {
+    for (const rel of ['electrical-troubleshooting.html', 'generator-installation.html']) {
+      const html = read(rel);
+      const metas = html.match(/<meta[^>]+(?:name|property)=["'](?:description|og:description|twitter:description)["'][^>]*>/gi) || [];
+      assert.ok(metas.length >= 1, `${rel} has description metas`);
+      for (const m of metas) {
+        assert.ok(!m.toLowerCase().includes('ceiling fan'), `${rel} meta must not mention ceiling fan: ${m}`);
+      }
+    }
+  });
+
+  it('robots.txt allows AI search grounding input', () => {
+    const robots = read('robots.txt');
+    assert.ok(robots.includes('ai-input=yes'));
+    assert.ok(!robots.includes('ai-input=no'));
+  });
+
+  it('_redirects has zero 2-hop redirect chains', () => {
+    const map = new Map();
+    for (const raw of read('_redirects').split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith('#')) continue;
+      const parts = line.split(/\s+/);
+      if (parts.length >= 2) map.set(parts[0], parts[1]);
+    }
+    for (const [src, dst] of map.entries()) {
+      assert.ok(!map.has(dst), `redirect chain detected: ${src} -> ${dst} -> ${map.get(dst)}`);
+    }
+  });
+});
+
+describe('case-studies noindex & sitemap parity', () => {
+  it('all 9 case-studies pages are noindexed and excluded from sitemap.xml (>=300 URLs)', () => {
+    const sm = read('sitemap.xml');
+    const locs = sm.match(/<loc>/g) || [];
+    assert.ok(locs.length >= 300, `sitemap has ${locs.length} URLs (must stay >=300)`);
+    assert.ok(!sm.includes('/case-studies/'), 'sitemap excludes placeholder case studies');
+
+    const csFiles = readdirSync(join(root, 'case-studies')).filter((f) => f.endsWith('.html'));
+    assert.equal(csFiles.length, 9);
+    for (const f of csFiles) {
+      const html = read(`case-studies/${f}`);
+      assert.ok(html.includes('content="noindex, follow"'), `case-studies/${f} is noindexed`);
+    }
+  });
+});
+
+describe('no core service/contact orphan pages', () => {
+  it('every key hub/service page has at least 1 internal link across production HTML', () => {
+    const allHtml = productionHtmlFiles().map((rel) => read(rel)).join('\n');
+    for (const slug of [
+      'contact',
+      'electrical-troubleshooting',
+      'generator-installation',
+      'ev-charger-vs-panel-upgrade',
+      'ladwp-electrical-guide',
+      'adu-electrical',
+      'federal-pacific-zinsco-panel-replacement',
+    ]) {
+      const re = new RegExp(`href="(?:\\.\\./|/)?${slug}"`);
+      assert.ok(re.test(allHtml), `${slug} has at least 1 internal link`);
+    }
+  });
+});
