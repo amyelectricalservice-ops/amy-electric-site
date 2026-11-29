@@ -183,3 +183,46 @@ describe('technical SEO polish (head bytes, get-quote noscript, blog hub, 48px t
     assert.ok(sh.includes('--dry-run'), 'supports --dry-run');
   });
 });
+
+describe('AI search visibility pages & Winnetka NAP snippets', () => {
+  it('index.html and contact.html meta descriptions include Winnetka, CA 91306', () => {
+    for (const rel of ['index.html', 'contact.html']) {
+      const html = read(rel);
+      const m = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+      assert.ok(m, `${rel} has meta description`);
+      assert.ok(m[1].includes('Winnetka, CA 91306'), `${rel} meta description includes Winnetka, CA 91306`);
+    }
+  });
+
+  it('panel-upgrade-winnetka and ladwp-meter-spot-service-release exist in sitemap with tables & schema', () => {
+    const sm = read('sitemap.xml');
+    for (const slug of ['panel-upgrade-winnetka', 'ladwp-meter-spot-service-release']) {
+      const html = read(`${slug}.html`);
+      assert.ok(sm.includes(`https://amyelectric.com/${slug}</loc>`), `${slug} in sitemap.xml`);
+      assert.ok(html.includes('id="quick-answer"'), `${slug} has #quick-answer`);
+      assert.ok(html.includes('<table'), `${slug} has HTML table`);
+      assert.ok(html.includes('20628 Londelius St'), `${slug} includes street NAP`);
+      assert.ok(html.includes('91306'), `${slug} includes 91306 ZIP`);
+      assert.ok(html.includes('FAQPage'), `${slug} has FAQPage schema`);
+      assert.ok(html.includes('OfferCatalog'), `${slug} has OfferCatalog schema`);
+    }
+  });
+
+  it('ev-charger-installation-los-angeles includes quick-answer, table, NEC Article 625, EVITP & OfferCatalog', () => {
+    const html = read('ev-charger-installation-los-angeles.html');
+    assert.ok(html.includes('id="quick-answer"'));
+    assert.ok(html.includes('<table'));
+    assert.ok(html.includes('Article 625'));
+    assert.ok(html.includes('EVITP'));
+    assert.ok(html.includes('OfferCatalog'));
+  });
+
+  it('emergency-electrician-los-angeles includes quick-answer, 2+ tables, EmergencyService & OfferCatalog', () => {
+    const html = read('emergency-electrician-los-angeles.html');
+    assert.ok(html.includes('id="quick-answer"'));
+    const tables = html.match(/<table\b/gi) || [];
+    assert.ok(tables.length >= 2, `expected >= 2 tables, found ${tables.length}`);
+    assert.ok(html.includes('EmergencyService'));
+    assert.ok(html.includes('OfferCatalog'));
+  });
+});
