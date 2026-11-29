@@ -271,8 +271,70 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
   "offers": {
     "@type": "Offer",
     "priceCurrency": "USD",
-    "priceRange": "$500-$1,200",
+    "priceRange": "$350-$1,200",
     "availability": "https://schema.org/InStock"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Los Angeles Level 2 EV Charger Installation Pricing",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "NEMA 14-50 Outlet Install",
+          "description": "240V 50A circuit with commercial-grade EV receptacle near the panel (LADBS permit separate: $150-$400)."
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": 350,
+          "maxPrice": 600
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tesla Wall Connector Install",
+          "description": "Hardwired 60A circuit (48A charging), torque verification, commissioning, and LADBS permit & inspection included."
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": 500,
+          "maxPrice": 1200
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Hardwired Level 2 EVSE Install",
+          "description": "ChargePoint, Wallbox, Rivian, or universal hardwired Level 2 station on a 40A-60A circuit (LADBS permit separate: $150-$400)."
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": 500,
+          "maxPrice": 1200
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "200A Panel Upgrade with EV Install",
+          "description": "100A-to-200A main panel replacement including LADBS permit and inspection for homes needing EV capacity."
+        },
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "priceCurrency": "USD",
+          "minPrice": 2500,
+          "maxPrice": 4500
+        }
+      }
+    ]
   }
 }
 </script>
@@ -335,6 +397,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
             <a href="get-quote">Get a Quote</a>
             <div class="nav-more-label">Popular Guides</div>
             <a href="ladwp-electrical-guide">LADWP Electrical Guide</a>
+            <a href="ladwp-meter-spot-service-release">LADWP Meter Spot Guide</a>
             <a href="blog/is-your-home-ev-ready-los-angeles">Is Your Home EV Ready?</a>
             <a href="blog/ev-charger-installation-cost-los-angeles">EV Charger Installation Cost</a>
             <a href="blog/whole-home-rewiring-cost-los-angeles">Whole-Home Rewiring Cost</a>
@@ -353,7 +416,7 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
   <h1>EV Charger Installation in<br><em>Los Angeles, CA</em></h1>
 
 <div id="quick-answer" class="quick-answer">
-  <p><strong>At a Glance:</strong> AMY Electric installs Level 2 EV chargers in Los Angeles. Typical installation costs $500-$1,200 including permits. We handle Tesla, ChargePoint, JuiceBox, and all major brands. Licensed C-10 #981578. Free estimates: <a href="tel:18183025614">(818) 302-5614</a>.</p>
+  <p><strong>Quick Answer:</strong> AMY Electric (CSLB C-10 #981578, EVITP #4051604) installs dedicated 240V 40A–60A Level 2 EV charger circuits across Los Angeles with NEC Article 625 load calculations and LADBS Express Permits. NEMA 14-50 outlets run $350–$600 (permit separate); hardwired and Tesla Wall Connector installs run $500–$1,200. Free quotes: <a href="tel:18183025614">(818) 302-5614</a>.</p>
 <p class="form-note">Final pricing depends on existing panel capacity, conduit or trenching distance, permit requirements, and site access. Every quote is confirmed after an on-site assessment.</p>
 </div>
   <p>EVITP-certified Level 2 EV charger installation. Tesla, Rivian, ChargePoint, NEMA 14-50. Licensed, insured, and EVITP-certified. Free estimates. Same-day service available.</p>
@@ -380,6 +443,68 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
   <div class="ctas mt-lg">
     <a href="tel:18183025614" class="btn btn-gold">☎ Call (818) 302-5614</a>
     <a href="index#estimator" class="btn btn-outline">Free Estimate</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-label">Upfront Pricing &amp; NEC 625</div>
+  <h2>Los Angeles Level 2 EV Charger Pricing Tiers &amp; Code Steps</h2>
+  <p style="max-width:720px;">Below are AMY Electric&#8217;s standardized Los Angeles installation ranges tied directly to conduit run length, panel capacity, and LADBS permit scope. Every quote is confirmed in writing after an on-site load check.</p>
+
+  <div class="table-scroll"><table class="price-table">
+    <thead>
+      <tr>
+        <th>Installation Tier / Adder</th>
+        <th>Typical Price Range</th>
+        <th>Scope &amp; Permit Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>NEMA 14-50 Outlet Install</strong></td>
+        <td class="price">$350–$600</td>
+        <td>240V 50A circuit with commercial EV-rated receptacle adjacent to the main panel (LADBS permit separate: $150–$400)</td>
+      </tr>
+      <tr>
+        <td><strong>Tesla Wall Connector Install</strong></td>
+        <td class="price">$500–$1,200</td>
+        <td>Hardwired 60A circuit (48A continuous output), torque verification, commissioning, and LADBS permit &amp; inspection included</td>
+      </tr>
+      <tr>
+        <td><strong>Hardwired Level 2 EVSE Install</strong></td>
+        <td class="price">$500–$1,200</td>
+        <td>ChargePoint, Wallbox, Rivian, or universal 40A–60A hardwired charger near panel (LADBS permit separate: $150–$400)</td>
+      </tr>
+      <tr>
+        <td><strong>Extended Conduit &amp; Wire Run</strong></td>
+        <td class="price">+$100–$300</td>
+        <td>Added EMT conduit and copper THHN conductors for 25–50 ft (+$100–$150) or 50+ ft (+$200–$300) garage/carport runs</td>
+      </tr>
+      <tr>
+        <td><strong>Dedicated Subpanel Addition</strong></td>
+        <td class="price">$1,200–$2,500</td>
+        <td>60A–100A subpanel for attached/detached garages when the main panel lacks available breaker spaces</td>
+      </tr>
+      <tr>
+        <td><strong>Underground Trenching</strong></td>
+        <td class="price">$800–$2,500</td>
+        <td>Trenched Schedule 40/80 PVC conduit and backfill to code for detached garages or driveway pedestals</td>
+      </tr>
+      <tr>
+        <td><strong>200A Panel Upgrade with EV Install</strong></td>
+        <td class="price">$2,500–$4,500</td>
+        <td>100A-to-200A main panel replacement including LADBS permit &amp; inspection when existing service lacks capacity</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="form-note">Rebate note: LADWP residential customers may qualify for up to $1,000 through Charge Up LA with an EVITP-certified install and signed LADBS permit. Federal 26 U.S.C. §30C expired for property placed in service after June 30, 2026.</p>
+
+  <h3 style="margin-top:32px;">NEC Article 625 Load Calculations &amp; LADBS Express Permit Process</h3>
+  <div class="steps" style="margin-top:16px;">
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong>NEC Article 625 Continuous-Load Sizing (125% Rule)</strong><p>Per NEC 625.41 &amp; California Electrical Code Article 625, EV chargers are continuous loads sized at 125% of charger output: a 48A Level 2 station requires a 60A circuit and #6 AWG copper THHN/CU conductors, while a 40A station requires a 50A breaker.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong>NEC Article 220 Service Load Calculation</strong><p>We calculate your existing heating, cooling, range, dryer, and general lighting load to confirm whether your existing 100A–200A service supports the charger directly or needs load management or a <a href="ladwp-meter-spot-service-release">200A upgrade with LADWP meter spot &amp; service release</a>.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong>PermitLA LADBS Express Permit &amp; EVITP Documentation</strong><p>EVITP-certified electricians (#4051604) pull your LADBS Express Electrical Permit online before installation day and assemble the permit number, itemized invoice, and equipment serial info needed for LADWP rebates.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><strong>Hardwiring, GFCI Compliance &amp; Final Sign-Off</strong><p>We install industrial EV-grade receptacles (with GFCI breaker protection for plug-in outlets) or torque-verified hardwired units, commission Wi-Fi/amp limits, and attend the final LADBS inspection.</p></div></div>
   </div>
 </div></section>
 

@@ -68,6 +68,7 @@ MORE_COL_2 = [
     ]),
     ('Popular Guides', [
         ('ladwp-electrical-guide',                        'LADWP Electrical Guide'),
+        ('ladwp-meter-spot-service-release',              'LADWP Meter Spot Guide'),
         ('blog/is-your-home-ev-ready-los-angeles',        'Is Your Home EV Ready?'),
         # The -cost-la spellings are 301'd away by _redirects; link the final
         # URLs so crawlers do not have to follow a redirect on every page.
