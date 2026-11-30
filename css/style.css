@@ -201,6 +201,7 @@ img { max-width: 100%; display: block; }
 /* ── UTILITY ── */
 .wrap        { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .text-center { text-align: center; }
+main > section:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 600px; }
 .sr-only     { position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
 
 /* ── SKIP LINK ── */
@@ -1189,6 +1190,7 @@ footer {
    Mirrored into the inlined critical CSS via scripts/sync-mobile-touch-css.py. */
 @media (max-width: 767px) {
   .topbar a,
+  .trust-item a,
   .breadcrumb a,
   nav.open a,
   .footer-col a,

@@ -78,6 +78,7 @@
    Mirrored into the inlined critical CSS via scripts/sync-mobile-touch-css.py. */
 @media (max-width: 767px) {
   .topbar a,
+  .trust-item a,
   .breadcrumb a,
   nav.open a,
   .footer-col a,
