@@ -305,6 +305,11 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
         <div class="form-group"><label for="q-city">City / Neighborhood *</label><input id="q-city" name="city" type="text" required placeholder="e.g. Sherman Oaks, Encino, Burbank"></div>
         <div class="form-group"><label for="q-email">Email</label><input id="q-email" name="email" type="email" placeholder="you@example.com"></div>
         <div class="form-group full"><label for="q-msg">Panel Brand &amp; Insurance Deadline *</label><textarea id="q-msg" name="message" rows="3" required placeholder="Tell us your panel brand (Zinsco, FPE, Pushmatic), current amps if known, and your insurer's deadline date..."></textarea></div>
+              <div class="form-group full">
+          <label for="q-files">Attach Panel Photo or Insurance Letter (Optional — JPG, PNG, HEIC, PDF, max 10MB)</label>
+          <input type="file" id="q-files" name="uploads" data-upload-input aria-label="Attach panel photo or PDF (optional)" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf" multiple>
+          <ul class="upload-list" data-upload-list style="margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--gray);"></ul>
+        </div>
       </div>
       <button type="submit" class="btn btn-gold form-submit">Request Priority Insurance Quote</button>
       <div class="form-error" id="quick-form-error" style="display:none;color:#ff6b6b;margin-top:8px;" role="alert"></div>
