@@ -883,6 +883,16 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 .cro-sms-btn:hover{background:var(--gold);color:var(--navy);text-decoration:none}
 .cro-sms-btn svg{width:18px;height:18px;flex-shrink:0}
 
+/* ── BLOG INLINE QUICK-QUOTE CARD ── */
+.blog-lead-card{background:var(--navy2);border:1px solid rgba(245,166,35,.32);border-top:3px solid var(--gold);border-radius:var(--radius);padding:28px 24px;margin:40px auto;max-width:760px}
+.blog-lead-card h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px}
+.blog-lead-card p.blc-sub{font-size:15px;color:rgba(244,241,235,.82);margin:0 0 18px}
+.blog-lead-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.blog-lead-row input{width:100%;min-height:48px;padding:10px 14px;background:var(--navy);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);color:var(--white);font-size:15px}
+.blog-lead-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+@media (max-width:680px){.blog-lead-row{grid-template-columns:1fr}}
+
+
 
 /* ── OFF-SCREEN DOM PERFORMANCE OPTIMIZATION ── */
 .nearby-cities, .site-footer, .faq-list {

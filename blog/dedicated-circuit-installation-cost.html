@@ -450,6 +450,29 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
     </ul>
   </div>
 </section>
+<section style="padding: 24px 24px 0;">
+  <div class="blog-lead-card">
+    <div class="section-label">Free Written Estimate · C-10 #981578</div>
+    <h2>Get Your Exact Dedicated 240V Circuit Quote in Los Angeles</h2>
+    <p class="blc-sub">Skip the guesswork—licensed C-10 electricians confirm load capacity, permits, and exact pricing in writing. Or text a photo of your panel right now.</p>
+    <form id="quick-form" action="/api/contact" method="POST" aria-label="Dedicated 240V Circuit quick quote">
+      <input type="hidden" name="service" value="dedicated-circuit">
+      <input type="hidden" name="request_type" value="estimate">
+      <div class="blog-lead-row">
+        <input type="text" name="name" required placeholder="Your Name *" aria-label="Your Name">
+        <input type="tel" name="phone" required placeholder="Phone Number *" aria-label="Phone Number">
+        <input type="text" name="city" required placeholder="LA City / ZIP *" aria-label="City or ZIP">
+      </div>
+      <div class="blog-lead-actions">
+        <button type="submit" class="btn btn-gold">Get Free Written Quote</button>
+        <a class="cro-sms-btn" href="sms:+18183025614?&body=Hi%20AMY%20Electric%2C%20I%20read%20your%20Dedicated%20240V%20Circuit%20guide%20and%20want%20a%20free%20quote.%20Here%20is%20my%20panel%20photo%3A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text Panel Photo</a>
+      </div>
+      <div class="form-error" id="quick-form-error" style="display:none;color:#ff6b6b;margin-top:8px;" role="alert"></div>
+      <div class="form-success" id="quick-form-success" style="display:none;margin-top:10px;"><strong>Request received!</strong> Our licensed C-10 team will follow up shortly.</div>
+    </form>
+  </div>
+</section>
+
 </main>
 <footer>
   <div class="footer-grid">
