@@ -250,8 +250,8 @@
       link.addEventListener('click', onPhoneClick);
     });
 
-    // CTA links (estimate, contact, quote)
-    document.querySelectorAll('a[href*="estimate"], a[href*="contact"], a[href*="quote"], a[href*="#get-"]').forEach(function (link) {
+    // CTA links (estimate, contact, quote, sms)
+    document.querySelectorAll('a[href*="estimate"], a[href*="contact"], a[href*="quote"], a[href*="#get-"], a[href^="sms:"]').forEach(function (link) {
       link.addEventListener('click', onCtaClick);
     });
 
