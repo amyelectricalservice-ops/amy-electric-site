@@ -7,18 +7,23 @@
 }
 .trust-bar-inner {
   max-width: var(--max); margin: 0 auto;
-  display: flex; justify-content: space-around; align-items: center;
-  flex-wrap: wrap; gap: 20px;
+  display: flex; justify-content: center; align-items: center;
+  flex-wrap: wrap; gap: 14px 28px;
 }
 .trust-item {
-  display: flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--cond);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: .03em;
   color: var(--white);
+  white-space: nowrap;
 }
-.trust-icon { color: var(--gold); font-size: 20px; }
+.trust-icon { color: var(--gold); font-size: 18px; display: inline-flex; align-items: center; flex-shrink: 0; }
+.trust-icon svg { width: 18px; height: 18px; display: block; }
+.tile-icon svg { width: 32px; height: 32px; color: var(--gold); display: block; }
+.tb-icon svg { width: 30px; height: 30px; color: var(--navy); display: inline-block; vertical-align: middle; }
+.rc-icon svg { width: 24px; height: 24px; color: var(--gold); display: block; }
 
 /* ── CREDENTIAL BAND (gold) ──
    Six claims. Was a 4-column auto-fit grid, so row 2 held 2 items and left

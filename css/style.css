@@ -1,40 +1,26 @@
 /* AMY ELECTRIC — Stylesheet */
 /* Source: css/src/ — edit modules, not this file */
 /* Run: python3 scripts/build-css.py */
-/* Design Tokens - Warm orange & charcoal theme */
+/* Design Tokens — AMY Electric Navy & Gold System */
 /* No @import: it is render-blocking, and the Google Fonts import it replaced was blocked by our own CSP. Faces are self-hosted woff2. */
 
 :root {
-  /* Primary palette */
-  --color-primary: #ff7f00; /* warm orange */
-  --color-primary-dark: #cc6600;
-  --color-primary-light: #ff9f33;
+  /* Canonical brand tokens (paired with legacy aliases in 01-base.css) */
+  --color-primary: #f5a623;       /* AMY gold */
+  --color-primary-dark: #d4890f;  /* deep gold hover */
+  --color-primary-light: #ffbe4d; /* soft gold highlight */
 
-  /* Secondary / neutral */
-  --color-bg: #1a1a1a; /* charcoal background */
-  --color-bg-light: #2e2e2e;
-  --color-text: #f5f5f5; /* off-white text */
-  --color-text-muted: #b0b0b0;
+  --color-bg: #0b1628;            /* primary navy */
+  --color-bg-light: #122040;      /* elevated navy surface */
+  --color-text: #f4f1eb;          /* warm off-white */
+  --color-text-muted: #94a3b8;    /* muted slate */
+  --color-accent: #f5a623;
 
-  /* Accent */
-  --color-accent: #ffcc00; /* gold accent */
-
-  /* Typography — faces come from --cond / --serif (self-hosted woff2) */
+  /* Fluid scale tokens */
   --font-size-base: clamp(1rem, 0.9vw + 0.5rem, 1.125rem);
   --font-size-h1: clamp(2rem, 2vw + 1rem, 3rem);
   --font-size-h2: clamp(1.75rem, 1.5vw + 0.75rem, 2.5rem);
-
-  /* Spacing */
   --spacing-unit: 1rem;
-}
-
-/* Dark mode overrides */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0d0d0d;
-    --color-bg-light: #1a1a1a;
-    --color-text: #e0e0e0;
-  }
 }
 
 /* ── SELF-HOSTED FONTS ── */
@@ -606,18 +592,23 @@ nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1);
 }
 .trust-bar-inner {
   max-width: var(--max); margin: 0 auto;
-  display: flex; justify-content: space-around; align-items: center;
-  flex-wrap: wrap; gap: 20px;
+  display: flex; justify-content: center; align-items: center;
+  flex-wrap: wrap; gap: 14px 28px;
 }
 .trust-item {
-  display: flex; align-items: center; gap: 10px;
+  display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--cond);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: .03em;
   color: var(--white);
+  white-space: nowrap;
 }
-.trust-icon { color: var(--gold); font-size: 20px; }
+.trust-icon { color: var(--gold); font-size: 18px; display: inline-flex; align-items: center; flex-shrink: 0; }
+.trust-icon svg { width: 18px; height: 18px; display: block; }
+.tile-icon svg { width: 32px; height: 32px; color: var(--gold); display: block; }
+.tb-icon svg { width: 30px; height: 30px; color: var(--navy); display: inline-block; vertical-align: middle; }
+.rc-icon svg { width: 24px; height: 24px; color: var(--gold); display: block; }
 
 /* ── CREDENTIAL BAND (gold) ──
    Six claims. Was a 4-column auto-fit grid, so row 2 held 2 items and left
@@ -970,7 +961,7 @@ footer {
 
 .footer-brand .logo-name { font-size: 24px; margin-bottom: 4px; }
 .footer-brand p { font-size: 14px; color: var(--gray); margin-top: 12px; max-width: 280px; }
-.footer-col h4 { font-family: var(--cond); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 14px; }
+.footer-col h3, .footer-col h4 { font-family: var(--cond); font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin: 0 0 14px; }
 .footer-col ul { list-style: none; }
 .footer-col li { margin-bottom: 8px; }
 .footer-col a { color: rgba(244,241,235,.7); font-size: 14px; }
