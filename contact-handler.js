@@ -93,15 +93,37 @@ export async function handleContact(request, env, waitUntil, extra = null) {
     const subject = `[AMY Electric] ${data.service || data.request_type || 'New Lead'} — ${data.name || 'No name'}`;
     const bodyText = formatLeadText(data, extra);
 
-    // 1. Cloudflare Email Service Binding (env.EMAIL or env.SEB)
+    // 1. Cloudflare Email Routing / Email Service Binding (env.EMAIL)
     if (env.EMAIL && typeof env.EMAIL.send === 'function') {
       waitUntil(
-        env.EMAIL.send({
-          to: 'info@amyelectric.com',
-          from: 'noreply@amyelectric.com',
-          subject: subject,
-          content: bodyText,
-        }).catch(err => console.warn('Cloudflare Email Service error:', err))
+        (async () => {
+          const toAddr = env.LEAD_NOTIFY_TO || 'a.m.y.electricalservice@gmail.com';
+          const fromAddr = 'noreply@amyelectric.com';
+          try {
+            const { EmailMessage } = await import('cloudflare:email');
+            const msgId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+              ? crypto.randomUUID()
+              : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+            const raw = [
+              `From: AMY Electric Website <${fromAddr}>`,
+              `To: ${toAddr}`,
+              `Subject: ${subject}`,
+              `Date: ${new Date().toUTCString()}`,
+              `Message-ID: <${msgId}@amyelectric.com>`,
+              `MIME-Version: 1.0`,
+              `Content-Type: text/plain; charset=utf-8`,
+              ``,
+              bodyText,
+            ].join('\r\n');
+            await env.EMAIL.send(new EmailMessage(fromAddr, toAddr, raw));
+          } catch (err) {
+            if (err && (err.code === 'ERR_MODULE_NOT_FOUND' || /cloudflare:email/.test(String(err)))) {
+              await env.EMAIL.send({ to: toAddr, from: fromAddr, subject, text: bodyText, content: bodyText });
+            } else {
+              console.warn('Cloudflare Email Service error:', err);
+            }
+          }
+        })().catch(err => console.warn('Cloudflare Email Service error:', err))
       );
     } else {
       // 2. MailChannels REST API Fallback

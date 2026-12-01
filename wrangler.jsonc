@@ -71,6 +71,12 @@
   "ai": {
     "binding": "AI"
   },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "a.m.y.electricalservice@gmail.com"
+    }
+  ],
   "compatibility_flags": [
     "nodejs_compat"
   ],
