@@ -307,7 +307,7 @@
     function renderLive() {
       if (!live || !liveValue) return;
       var quote = buildQuote(state);
-      liveParts.innerHTML = '';
+      liveParts.replaceChildren();
 
       if (quote.kind === 'custom') {
         liveValue.textContent = 'Custom quote';
@@ -326,11 +326,21 @@
       liveValue.textContent = money(quote.low) + ' – ' + money(quote.high);
       liveNote.textContent = 'Indicative range for this scope. We confirm the exact number on site — no surprises.';
       live.className = 'qe-live';
-      var html = '<ul class="qe-live-list">';
+      var ul = document.createElement('ul');
+      ul.className = 'qe-live-list';
       for (var i = 0; i < quote.parts.length; i += 1) {
-        html += '<li><span class="qe-check">&#10003;</span><span>' + quote.parts[i] + '</span></li>';
+        var li = document.createElement('li');
+        var chk = document.createElement('span');
+        chk.className = 'qe-check';
+        chk.setAttribute('aria-hidden', 'true');
+        chk.textContent = '\u2713';
+        var txt = document.createElement('span');
+        txt.textContent = quote.parts[i];
+        li.appendChild(chk);
+        li.appendChild(txt);
+        ul.appendChild(li);
       }
-      liveParts.innerHTML = html + '</ul>';
+      liveParts.replaceChildren(ul);
     }
 
     function renderRecap() {

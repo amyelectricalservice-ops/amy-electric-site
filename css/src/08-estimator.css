@@ -1,8 +1,8 @@
 /* ── QUOTE ESTIMATOR ── */
 #quote-estimator { scroll-margin-top: 100px; }
 .qe-estimator { max-width: 600px; margin: 40px auto 0; text-align: center; }
-.qe-estimator select { width: 100%; padding: 12px 16px; background: var(--navy); color: var(--white); border: 1px solid var(--mid); border-radius: var(--radius); font-family: var(--serif); font-size: 15px; }
-.qe-estimator select:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.qe-estimator select { width: 100%; padding: 12px 16px; background: var(--navy); color: var(--white); border: 1px solid var(--mid); border-radius: var(--radius); font-family: var(--serif); font-size: max(1rem, 1em); }
+.qe-estimator select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .qe-progress { margin-bottom: 36px; }
 .qe-step-labels { display: flex; justify-content: space-between; margin-bottom: 8px; }
 .qe-step-label { font-family: var(--cond); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--gray); opacity: .9; transition: opacity .3s; }
@@ -51,8 +51,8 @@
 
 .qe-form { margin-top: 8px; }
 .qe-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.qe-form-grid input { width: 100%; padding: 12px 16px; background: var(--navy); color: var(--white); border: 1px solid var(--mid); border-radius: var(--radius); font-family: var(--serif); font-size: 15px; }
-.qe-form-grid input:focus { outline: 2px solid var(--gold); outline-offset: 2px; }
+.qe-form-grid input { width: 100%; padding: 12px 16px; background: var(--navy); color: var(--white); border: 1px solid var(--mid); border-radius: var(--radius); font-family: var(--serif); font-size: max(1rem, 1em); }
+.qe-form-grid input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* Step 2: what they are about to send. */
 .qe-recap { margin-top: 4px; font-family: var(--cond); font-size: 15px; font-weight: 600; color: var(--white); }
