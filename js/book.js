@@ -103,25 +103,30 @@
     var picked = null;
 
     function renderSlots(date) {
-      slotsEl.innerHTML = '';
       picked = null;
       slotInput.value = '';
       chosenEl.textContent = 'Pick a date, then choose an arrival window.';
-      windowsFor(date).forEach(function (w) {
+      var buttons = windowsFor(date).map(function (w) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'slot-btn';
+        b.setAttribute('aria-pressed', 'false');
         b.textContent = fmtWindow(w);
         b.addEventListener('click', function () {
           picked = w;
           slotInput.value = slotLabel(date, w);
           chosenEl.textContent = 'Your requested window: ' + slotInput.value;
           var sibs = slotsEl.querySelectorAll('.slot-btn');
-          for (var i = 0; i < sibs.length; i++) sibs[i].classList.remove('selected');
+          for (var i = 0; i < sibs.length; i++) {
+            sibs[i].classList.remove('selected');
+            sibs[i].setAttribute('aria-pressed', 'false');
+          }
           b.classList.add('selected');
+          b.setAttribute('aria-pressed', 'true');
         });
-        slotsEl.appendChild(b);
+        return b;
       });
+      slotsEl.replaceChildren.apply(slotsEl, buttons);
     }
 
     window.flatpickr(calEl, {
@@ -153,7 +158,13 @@
           return r.json().then(function (res) {
             if (res.success) {
               form.style.display = 'none';
-              document.getElementById('book-form-success').style.display = 'block';
+              var ok = document.getElementById('book-form-success');
+              if (ok) {
+                if (!ok.hasAttribute('role')) ok.setAttribute('role', 'status');
+                ok.setAttribute('tabindex', '-1');
+                ok.style.display = 'block';
+                ok.focus();
+              }
             } else if (r.status === 400) {
               fail(res.message || 'Please check the highlighted fields and try again.');
               btn.textContent = orig;

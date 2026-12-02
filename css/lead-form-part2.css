@@ -16,11 +16,12 @@
 .lf-radio:has(input:checked){border-color:#f5a623;background:rgba(245,166,35,.1);box-shadow:0 0 0 1px #f5a623}
 .lf-radio input{accent-color:#f5a623}
 .lf-label{display:block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:.8125rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#98a6b8;margin-bottom:.5rem}
-.lf-input{width:100%;padding:.75rem 1rem;background:#0b1628;color:#f4f1eb;border:1px solid #1e3055;border-radius:4px;font-family:"Source Serif 4",Georgia,serif;font-size:.9375rem}
-.lf-input:focus{outline:2px solid #f5a623;outline-offset:2px}
+.lf-input{width:100%;padding:.75rem 1rem;background:#0b1628;color:#f4f1eb;border:1px solid #1e3055;border-radius:4px;font-family:"Source Serif 4",Georgia,serif;font-size:1rem}
+.lf-input:focus-visible{outline:2px solid #f5a623;outline-offset:2px}
+.lf-input:user-invalid{border-color:#e05050}
 .lf-btn{display:inline-block;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.875rem 2rem;border-radius:4px;cursor:pointer;border:2px solid transparent;font-size:1rem;text-align:center}
 .lf-btn-gold{background:#f5a623;color:#0b1628}
-.lf-btn-gold:hover{background:#e8951a}
+.lf-btn-gold:hover:not(:disabled){background:#e8951a}
 .lf-btn-gold:disabled{opacity:.6;cursor:not-allowed}
 .lf-btn-outline{background:transparent;color:#f4f1eb;border-color:#1e3055}
 .lf-btn-outline:hover{border-color:#f5a623;color:#f5a623}

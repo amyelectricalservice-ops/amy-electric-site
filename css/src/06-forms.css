@@ -16,8 +16,18 @@ input, select, textarea {
   transition: border-color .18s;
 }
 input:focus, select:focus, textarea:focus {
-  outline: none;
   border-color: var(--gold);
+}
+input:focus:not(:focus-visible), select:focus:not(:focus-visible), textarea:focus:not(:focus-visible) {
+  outline: none;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-color: var(--gold);
+}
+input:user-invalid, select:user-invalid, textarea:user-invalid {
+  border-color: var(--danger);
 }
 select option { background: var(--navy); }
 textarea { resize: vertical; min-height: 110px; }
