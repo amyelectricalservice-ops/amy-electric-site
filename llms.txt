@@ -1,11 +1,11 @@
 # AMY Electric — Los Angeles Licensed Electrician
-> Last updated: 2026-11-30
+> Last updated: 2026-12-07
 
 > AMY Electric is a licensed C-10 electrical contractor (#981578) serving Greater Los Angeles since 2012. EVITP-certified (#4051604) for EV charger installation. Based in Winnetka, CA. Phone: (818) 302-5614.
 
 ## Key Facts
 
-- Licensed California C-10 Electrical Contractor #981578 (verified at CSLB)
+- Licensed California C-10 Electrical Contractor #981578 ([Verify at CSLB](https://www.cslb.ca.gov/OnlineServices/CheckLicenseII/LicenseDetail.aspx?LicNum=981578))
 - EVITP Certification #4051604 (Electric Vehicle Infrastructure Training Program)
 - Serving Greater Los Angeles since 2012 — 15+ years of master electrician experience
 - Over 200 completed EV charger installations across LA
@@ -17,32 +17,32 @@
 
 ## Services & Direct Pricing
 
-- [EV Charger Installation](/ev-charger-installation): Level 2 EV charger installation for Tesla, Rivian, ChargePoint, and all EVs. Tesla Wall Connector $500–$1,200 (permit included), NEMA 14-50 $350–$600, hardwired EVSE $500–$1,200. Most installs take 2–4 hours. LADWP rebate up to $1,000 (+$500 income-qualified, +$250 dedicated meter). The federal Section 30C credit ended June 30, 2026. Panel upgrade bundle ($2,500–$4,500 adder) saves $500–$1,200 vs separate jobs: [EV Charger vs Panel Upgrade](/ev-charger-vs-panel-upgrade).
-- [Panel Upgrades](/panel-upgrade): 100A to 200A electrical panel upgrades in Los Angeles. LADBS-permitted, LADWP-coordinated. Typical cost: $2,500–$4,500. Installation takes 4–8 hours. Required for homes with outdated 60A or 100A panels or Zinsco/Federal Pacific hazards.
-- [Electrical Repair](/electrical-repair): Troubleshooting, diagnostics, and repair of residential and commercial electrical systems. Flickering lights, tripping breakers, outlet failures, wiring issues.
-- [Commercial Electrical](/commercial-electrical): Tenant improvements, LED retrofits, EV fleet charging, panel upgrades (200A–400A), dedicated circuits for retail, office, restaurant, and light industrial facilities.
-- [Lighting Installation](/lighting-installation): Recessed lighting ($125–$250/light), outdoor security lighting, landscape lighting, LED retrofits (60–80% energy savings), smart lighting (Lutron, Leviton).
-- [Whole-Home Rewiring](/whole-home-rewiring): Complete electrical rewiring for older homes with knob-and-tube or aluminum wiring. Required for homes built before 1960. Typical cost: $8,000–$18,000.
-- [Surge Protection](/surge-protection): Whole-home surge protector installation to protect electronics and appliances from power surges.
-- [Generator Installation](/generator-installation): Standby, portable, and transfer switch solutions for backup power during outages. Standby generators (14-22 kW) $2,500-$7,000 installed. LADBS electrical + gas permits. Seismic anchoring required.
-- [Electrical Troubleshooting](/electrical-troubleshooting): Same-day electrical diagnostics and repair for dead outlets, tripping breakers, flickering lights, burning smells, and partial power loss. Diagnostic service call $150-$350 (waived if repair booked).
-- [Emergency Electrician Los Angeles](/blog/emergency-electrician-los-angeles): 24/7 emergency dispatch for sparking outlets, burning smells, exposed or downed conductors, and partial or total power loss. Covers what counts as an emergency versus an inconvenience, what to do before the crew arrives, and published emergency pricing ($95–$195 business hours, $195–$395 after hours, credited toward the repair).
-- [Tesla Charger Installation](/tesla-charger-installation): Tesla Wall Connector Gen 3 installation with 60A dedicated circuit, $500–$1,200 including permit.
-- [Comparison: 100A vs 200A Panel](/panel-100a-vs-200a): Which electrical panel size is right for your home.
-- [Comparison: Hardwired vs Plug-In EV Charger](/ev-charger-hardwired-vs-plug-in): Pros and cons of each EV charger type.
-- [Federal Pacific / Zinsco Panel Replacement](/federal-pacific-zinsco-panel-replacement): Recalled-panel replacement with priority scheduling and insurer/escrow paperwork.
-- [Zinsco & Federal Pacific Insurance Panel Replacement](/zinsco-federal-pacific-insurance-replacement): Fast-track 1-day permitted replacement ($2,800–$4,800) with complete underwriter documentation packet for 30-day California home insurance cancellation notices.
-- [Commercial Capability Sheet (Printable PDF)](/capability-sheet): One-page vendor qualification sheet for LA general contractors, property managers, and HOA boards (C-10 #981578, EVITP #4051604, COI on request).
-- [Multi-Unit & HOA EV Charging Los Angeles](/multi-unit-hoa-ev-charging-los-angeles): Turnkey apartment, condo, and HOA Level 2 EV charging with EVEMS load management, EVITP #4051604 certification, and LADWP Charge Up LA commercial rebates up to $4,000 per port.
-- [LADWP EV Charger Rebate Guide 2026](/blog/ladwp-ev-charger-rebate-guide-2026): Step-by-step pre-approval walkthrough for the $1,000 rebate.
-- [Fuse Box Replacement Cost Los Angeles](/blog/fuse-box-replacement-cost-los-angeles): Published 2026 pricing to replace a fuse box with a breaker panel, LADBS permit path, and the EV-charger prerequisite.
-- [Aluminum Wiring Repair LA Cost Guide](/blog/aluminum-wiring-repair-los-angeles): How to identify aluminum branch wiring, the three permanent repairs the CPSC approves, published LA cost factors, and the permit and insurance path.
-- [Generator Installation Cost Los Angeles](/blog/generator-installation-cost-la): Standby vs portable generator pricing, transfer switches, LADBS permits, and NEC Article 702 requirements.
-- [GFCI Outlet Installation Cost Los Angeles](/blog/gfci-outlet-installation-cost-los-angeles): Per-location GFCI pricing, AFCI differences, and California code requirements for kitchens, baths, garages, and outdoors.
-- [Recessed Lighting Installation](/recessed-lighting-installation): Per-can pricing, retrofit vs new construction, IC-rated fixtures, dimmer compatibility, and Title 24 lighting controls.
-- [Whole-Home Rewiring Guide](/blog/whole-home-rewiring-guide): When an LA home needs rewiring, costs by home size, what is and is not included, permit and inspection sequence, and how to compare contractor bids.
-- [Los Angeles Home Electrical Safety Guide](/blog/los-angeles-home-electrical-safety-guide): Comprehensive safety guide: inspections, high-risk wiring (knob-and-tube, aluminum, cloth-insulated), fire prevention checklist, when to call a pro. C-10 licensed.
-- [Zinsco Panel Replacement Cost](/blog/zinsco-panel-replacement-cost-los-angeles): Zinsco/Sylvania panel hazards, insurance requirements, replacement cost ($2,500-$4,500), and what to expect. Licensed C-10. Call (818) 302-5614.
+- [EV Charger Installation](https://amyelectric.com/ev-charger-installation): Level 2 EV charger installation for Tesla, Rivian, ChargePoint, and all EVs. Tesla Wall Connector $500–$1,200 (permit included), NEMA 14-50 $350–$600, hardwired EVSE $500–$1,200. Most installs take 2–4 hours. LADWP rebate up to $1,000 (+$500 income-qualified, +$250 dedicated meter). The federal Section 30C credit ended June 30, 2026. Panel upgrade bundle ($2,500–$4,500 adder) saves $500–$1,200 vs separate jobs: [EV Charger vs Panel Upgrade](https://amyelectric.com/ev-charger-vs-panel-upgrade).
+- [Panel Upgrades](https://amyelectric.com/panel-upgrade): 100A to 200A electrical panel upgrades in Los Angeles. LADBS-permitted, LADWP-coordinated. Typical cost: $2,500–$4,500. Installation takes 4–8 hours. Required for homes with outdated 60A or 100A panels or Zinsco/Federal Pacific hazards.
+- [Electrical Repair](https://amyelectric.com/electrical-repair): Troubleshooting, diagnostics, and repair of residential and commercial electrical systems. Flickering lights, tripping breakers, outlet failures, wiring issues.
+- [Commercial Electrical](https://amyelectric.com/commercial-electrical): Tenant improvements, LED retrofits, EV fleet charging, panel upgrades (200A–400A), dedicated circuits for retail, office, restaurant, and light industrial facilities.
+- [Lighting Installation](https://amyelectric.com/lighting-installation): Recessed lighting ($125–$250/light), outdoor security lighting, landscape lighting, LED retrofits (60–80% energy savings), smart lighting (Lutron, Leviton).
+- [Whole-Home Rewiring](https://amyelectric.com/whole-home-rewiring): Complete electrical rewiring for older homes with knob-and-tube or aluminum wiring. Required for homes built before 1960. Typical cost: $8,000–$18,000.
+- [Surge Protection](https://amyelectric.com/surge-protection): Whole-home surge protector installation to protect electronics and appliances from power surges.
+- [Generator Installation](https://amyelectric.com/generator-installation): Standby, portable, and transfer switch solutions for backup power during outages. Standby generators (14-22 kW) $2,500-$7,000 installed. LADBS electrical + gas permits. Seismic anchoring required.
+- [Electrical Troubleshooting](https://amyelectric.com/electrical-troubleshooting): Same-day electrical diagnostics and repair for dead outlets, tripping breakers, flickering lights, burning smells, and partial power loss. Diagnostic service call $150-$350 (waived if repair booked).
+- [Emergency Electrician Los Angeles](https://amyelectric.com/blog/emergency-electrician-los-angeles): 24/7 emergency dispatch for sparking outlets, burning smells, exposed or downed conductors, and partial or total power loss. Covers what counts as an emergency versus an inconvenience, what to do before the crew arrives, and published emergency pricing ($95–$195 business hours, $195–$395 after hours, credited toward the repair).
+- [Tesla Charger Installation](https://amyelectric.com/tesla-charger-installation): Tesla Wall Connector Gen 3 installation with 60A dedicated circuit, $500–$1,200 including permit.
+- [Comparison: 100A vs 200A Panel](https://amyelectric.com/panel-100a-vs-200a): Which electrical panel size is right for your home.
+- [Comparison: Hardwired vs Plug-In EV Charger](https://amyelectric.com/ev-charger-hardwired-vs-plug-in): Pros and cons of each EV charger type.
+- [Federal Pacific / Zinsco Panel Replacement](https://amyelectric.com/federal-pacific-zinsco-panel-replacement): Recalled-panel replacement with priority scheduling and insurer/escrow paperwork.
+- [Zinsco & Federal Pacific Insurance Panel Replacement](https://amyelectric.com/zinsco-federal-pacific-insurance-replacement): Fast-track 1-day permitted replacement ($2,800–$4,800) with complete underwriter documentation packet for 30-day California home insurance cancellation notices.
+- [Commercial Capability Sheet (Printable PDF)](https://amyelectric.com/capability-sheet): One-page vendor qualification sheet for LA general contractors, property managers, and HOA boards (C-10 #981578, EVITP #4051604, COI on request).
+- [Multi-Unit & HOA EV Charging Los Angeles](https://amyelectric.com/multi-unit-hoa-ev-charging-los-angeles): Turnkey apartment, condo, and HOA Level 2 EV charging with EVEMS load management, EVITP #4051604 certification, and LADWP Charge Up LA commercial rebates up to $4,000 per port.
+- [LADWP EV Charger Rebate Guide 2026](https://amyelectric.com/blog/ladwp-ev-charger-rebate-guide-2026): Step-by-step pre-approval walkthrough for the $1,000 rebate.
+- [Fuse Box Replacement Cost Los Angeles](https://amyelectric.com/blog/fuse-box-replacement-cost-los-angeles): Published 2026 pricing to replace a fuse box with a breaker panel, LADBS permit path, and the EV-charger prerequisite.
+- [Aluminum Wiring Repair LA Cost Guide](https://amyelectric.com/blog/aluminum-wiring-repair-los-angeles): How to identify aluminum branch wiring, the three permanent repairs the CPSC approves, published LA cost factors, and the permit and insurance path.
+- [Generator Installation Cost Los Angeles](https://amyelectric.com/blog/generator-installation-cost-la): Standby vs portable generator pricing, transfer switches, LADBS permits, and NEC Article 702 requirements.
+- [GFCI Outlet Installation Cost Los Angeles](https://amyelectric.com/blog/gfci-outlet-installation-cost-los-angeles): Per-location GFCI pricing, AFCI differences, and California code requirements for kitchens, baths, garages, and outdoors.
+- [Recessed Lighting Installation](https://amyelectric.com/recessed-lighting-installation): Per-can pricing, retrofit vs new construction, IC-rated fixtures, dimmer compatibility, and Title 24 lighting controls.
+- [Whole-Home Rewiring Guide](https://amyelectric.com/blog/whole-home-rewiring-guide): When an LA home needs rewiring, costs by home size, what is and is not included, permit and inspection sequence, and how to compare contractor bids.
+- [Los Angeles Home Electrical Safety Guide](https://amyelectric.com/blog/los-angeles-home-electrical-safety-guide): Comprehensive safety guide: inspections, high-risk wiring (knob-and-tube, aluminum, cloth-insulated), fire prevention checklist, when to call a pro. C-10 licensed.
+- [Zinsco Panel Replacement Cost](https://amyelectric.com/blog/zinsco-panel-replacement-cost-los-angeles): Zinsco/Sylvania panel hazards, insurance requirements, replacement cost ($2,500-$4,500), and what to expect. Licensed C-10. Call (818) 302-5614.
 
 ## Service Areas
 
@@ -50,9 +50,9 @@
 
 ## About & Authority
 
-- [Testimonials](/testimonials): 87+ verified customer reviews. 4.9/5 average rating.
-- [Gallery](/gallery): 310 real project photos — panel upgrades, commercial work, lighting, new construction.
-- [Blog](/blog/): 90+ articles covering EV charging, panel upgrades, electrical safety, generator installation, troubleshooting, and California 2026 electrical codes.
+- [Reviews](https://amyelectric.com/reviews): 87+ verified customer reviews. 4.9/5 average rating.
+- [Gallery](https://amyelectric.com/gallery): 545 real project photos — panel upgrades, commercial work, lighting, new construction.
+- [Blog](https://amyelectric.com/blog/): 90+ articles covering EV charging, panel upgrades, electrical safety, generator installation, troubleshooting, and California 2026 electrical codes.
 
 ## AI Citation Answers
 
