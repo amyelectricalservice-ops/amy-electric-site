@@ -269,6 +269,11 @@ def cmd_validate():
                         issues.append(
                             f"JUNK_FAQ_NAME in {fname}: "
                             f"'{q.get('name', '')}'")
+                    ans = q.get("acceptedAnswer")
+                    if not isinstance(ans, dict) or ans.get("@type") != "Answer":
+                        issues.append(
+                            f"MISSING_FAQ_ANSWER_TYPE in {fname}: "
+                            f"'{q.get('name', '')[:60]}'")
                 declared = {_normalize_q(q.get("name", ""))[:50]
                             for q in data.get("mainEntity", [])}
                 for vis in _visible_faq_questions(html):
@@ -280,6 +285,11 @@ def cmd_validate():
         # (c) missing </head> before <body>
         if re.search(r"<body", html) and "</head>" not in html:
             issues.append(f"MISSING_HEAD_CLOSE: {fname}")
+
+        # (d) duplicate/conflicting <meta name="robots"> tags
+        robots_tags = re.findall(r'<meta[^>]+name=["\']robots["\'][^>]*>', html, re.I)
+        if len(robots_tags) > 1:
+            issues.append(f"DUPLICATE_ROBOTS_META in {fname}: {len(robots_tags)} tags")
 
         # Check blog breadcrumb text
         if fname.startswith("blog/"):
