@@ -190,7 +190,7 @@ def cmd_validate():
         # ── Electrician / Service check ──
         # Applies to root + blog pages. case-studies/ are portfolio stubs
         # that never carried business schema (pre-existing, out of scope).
-        if is_redirect or fname.startswith("case-studies/"):
+        if is_redirect:
             pass
         else:
             elecs = find_jsonld(html, "Electrician")

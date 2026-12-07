@@ -85,18 +85,23 @@ describe('metadata, robots.txt, and redirect chain fixes', () => {
   });
 });
 
-describe('case-studies noindex & sitemap parity', () => {
-  it('all 9 case-studies pages are noindexed and excluded from sitemap.xml (>=300 URLs)', () => {
+describe('case-studies indexability & sitemap parity', () => {
+  it('all 9 photo-backed case-studies pages are indexed and included in sitemap.xml (>=300 URLs)', () => {
     const sm = read('sitemap.xml');
     const locs = sm.match(/<loc>/g) || [];
     assert.ok(locs.length >= 300, `sitemap has ${locs.length} URLs (must stay >=300)`);
-    assert.ok(!sm.includes('/case-studies/'), 'sitemap excludes placeholder case studies');
+    assert.ok(sm.includes('https://amyelectric.com/case-studies/</loc>'), 'sitemap includes /case-studies/ hub');
 
     const csFiles = readdirSync(join(root, 'case-studies')).filter((f) => f.endsWith('.html'));
     assert.equal(csFiles.length, 9);
     for (const f of csFiles) {
       const html = read(`case-studies/${f}`);
-      assert.ok(html.includes('content="noindex, follow"'), `case-studies/${f} is noindexed`);
+      assert.ok(html.includes('content="index, follow"'), `case-studies/${f} is indexable`);
+      assert.ok(html.includes('../img/gallery/'), `case-studies/${f} includes real gallery photo(s)`);
+      if (f !== 'index.html') {
+        const slug = f.replace(/\.html$/, '');
+        assert.ok(sm.includes(`https://amyelectric.com/case-studies/${slug}</loc>`), `sitemap includes /case-studies/${slug}`);
+      }
     }
   });
 });
