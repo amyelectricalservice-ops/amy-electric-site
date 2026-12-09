@@ -837,6 +837,13 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
   </div>
 </section>
 
+<section class="section-pad" style="padding-top:32px;padding-bottom:32px">
+  <div class="wrap">
+    <div class="section-label">Instant Ballpark Calculator · Canonical LA Pricing</div>
+    <h2>Estimate Your Los Angeles Project Cost in 30 Seconds</h2>
+    <div id="estimator" style="scroll-margin-top: 100px;"></div>
+  </div>
+</section>
 </main>
 
 <section style="padding:56px 24px;background:var(--navy2);border-top:1px solid var(--mid)">
@@ -973,4 +980,24 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
 <script>if(navigator.modelContext){var s=document.createElement("script");s.defer=true;s.src="js/webmcp.js";document.head.appendChild(s);}</script>
 <div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call Now — AMY Electric (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text Us — AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="book"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
 
+<script>
+// estimator.min.js (~13KB) loads only when #estimator nears viewport (0ms critical-path TBT).
+(function () {
+  var loaded = false;
+  function loadEst() {
+    if (loaded) return; loaded = true;
+    var s = document.createElement('script');
+    s.src = 'js/estimator.min.js'; s.defer = true;
+    document.body.appendChild(s);
+  }
+  var sec = document.getElementById('estimator');
+  if ('IntersectionObserver' in window && sec) {
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { loadEst(); io.disconnect(); }
+    }, { rootMargin: '600px' });
+    io.observe(sec);
+  } else { loadEst(); return; }
+  setTimeout(loadEst, 3000);
+})();
+</script>
 </body></html>
