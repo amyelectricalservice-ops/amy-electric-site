@@ -180,3 +180,16 @@ describe('/get-quote geo city personalization', () => {
     assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
   });
 });
+
+describe('deferred gtag injection', () => {
+  it('buffers dataLayer synchronously and defers external gtag/js script loading when GA4_ID is set', async () => {
+    const env = { ...stubEnv(), GA4_ID: 'G-TEST12345' };
+    const res = await T.fetch(stubReq('/panel-upgrade'), env);
+    assert.equal(res.status, 200);
+    const body = await res.text();
+    assert.ok(body.includes('window.dataLayer=window.dataLayer||[]'), 'dataLayer buffered');
+    assert.ok(!body.includes('<script async src="https://www.googletagmanager.com/gtag/js'), 'no parser-blocking/early static gtag tag');
+    assert.ok(body.includes("s.src='https://www.googletagmanager.com/gtag/js?id=G-TEST12345'"), 'deferred dynamic script src');
+    assert.ok(body.includes('setTimeout(l,2500)'), 'load fallback timer present');
+  });
+});

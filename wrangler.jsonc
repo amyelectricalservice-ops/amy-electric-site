@@ -86,7 +86,8 @@
   "previews": {
     "d1_databases": [
     { "binding": "DB", "database_id": "00000000-0000-0000-0000-000000000000" },
-    { "binding": "CONFIRMED_DB", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "CONFIRMED_DB", "database_id": "00000000-0000-0000-0000-000000000000" },
+    { "binding": "CRM_DB", "database_id": "00000000-0000-0000-0000-000000000000" }
   ],
     "r2_buckets": [
       {
@@ -96,6 +97,10 @@
       {
         "binding": "ESTIMATES",
         "bucket_name": "preview-bucket"
+      },
+      {
+        "binding": "LEAD_FILES",
+        "bucket_name": "preview-lead-files"
       }
     ],
     "ai": {
