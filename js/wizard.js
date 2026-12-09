@@ -306,7 +306,8 @@
         estimateLow: r.totalLow,
         estimateHigh: r.totalHigh,
         lines: r.lines,
-        exclusions: r.exclusions
+        exclusions: r.exclusions,
+        'cf-turnstile-response': (($('#lf-form input[name="cf-turnstile-response"]') || {}).value) || ''
       };
 
       fetch('/api/lead', {
