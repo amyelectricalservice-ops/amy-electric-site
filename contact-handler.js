@@ -78,7 +78,7 @@ export async function handleContact(request, env, waitUntil, extra = null) {
         const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          signal: AbortSignal.timeout(10000),
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
           body: new URLSearchParams({
             secret: env.TURNSTILE_SECRET_KEY,
             response: turnstileToken,
