@@ -15,8 +15,8 @@
 .topbar a:hover { text-decoration: underline; }
 .topbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media(max-width:480px){
-  .topbar { flex-direction: column; gap: 2px; padding: 7px 16px; text-align: center; }
-  .topbar span { white-space: normal; }
+  .topbar { flex-direction: column; gap: 2px; padding: 4px 16px; text-align: center; }
+  .topbar span { white-space: nowrap; max-width: 100%; font-size: 13px; }
 }
 
 /* ── HEADER / NAV ── */
