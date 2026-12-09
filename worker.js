@@ -410,7 +410,7 @@ const GEO_NO_STORE = 'private, no-store';
 
 // Allowed conversion event names accepted by /api/events.
 // Hoisted to module scope to avoid re-allocating a Set on every beacon POST.
-const ALLOWED_CONVERSION_EVENTS = new Set(['phone_click', 'cta_click', 'form_submit', 'lead_accepted']);
+const ALLOWED_CONVERSION_EVENTS = new Set(['phone_click', 'sms_click', 'book_click', 'cta_click', 'form_submit', 'lead_accepted']);
 
 // Pre-built Map for O(1) case-insensitive geo target city lookup.
 const GEO_TARGET_MAP = new Map(GEO_TARGET_AREAS.map((area) => [area.toLowerCase(), area]));

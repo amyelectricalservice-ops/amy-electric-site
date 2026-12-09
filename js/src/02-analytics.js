@@ -57,6 +57,22 @@
     fireGtagEvent('phone_click', { event_category: 'Contact' });
   }
 
+  // ---- EVENT: sms_click ----
+  // Fires when visitor clicks an sms: photo-quote or text link.
+  function onSmsClick(e) {
+    var href = e && e.currentTarget && e.currentTarget.getAttribute ? e.currentTarget.getAttribute('href') : '';
+    sendBeaconEvent('sms_click', href || 'sms');
+    fireGtagEvent('sms_click', { event_category: 'Contact' });
+  }
+
+  // ---- EVENT: book_click ----
+  // Fires when visitor clicks an online booking CTA (/book).
+  function onBookClick(e) {
+    var href = e && e.currentTarget && e.currentTarget.getAttribute ? e.currentTarget.getAttribute('href') : '';
+    sendBeaconEvent('book_click', href || '/book');
+    fireGtagEvent('book_click', { event_category: 'Conversion' });
+  }
+
   // ---- EVENT: cta_click ----
   // Fires when visitor clicks a CTA link (estimate, contact, quote).
   function onCtaClick(e) {
@@ -197,8 +213,18 @@
       link.addEventListener('click', onPhoneClick);
     });
 
-    // CTA links (estimate, contact, quote, sms)
-    document.querySelectorAll('a[href*="estimate"], a[href*="contact"], a[href*="quote"], a[href*="#get-"], a[href^="sms:"]').forEach(function (link) {
+    // SMS photo-quote & text links (dedicated conversion event)
+    document.querySelectorAll('a[href^="sms:"]').forEach(function (link) {
+      link.addEventListener('click', onSmsClick);
+    });
+
+    // Online booking links (/book)
+    document.querySelectorAll('a[href="/book"], a[href="book"], a[href="../book"]').forEach(function (link) {
+      link.addEventListener('click', onBookClick);
+    });
+
+    // CTA links (estimate, contact, quote)
+    document.querySelectorAll('a[href*="estimate"], a[href*="contact"], a[href*="quote"], a[href*="#get-"]').forEach(function (link) {
       link.addEventListener('click', onCtaClick);
     });
 
