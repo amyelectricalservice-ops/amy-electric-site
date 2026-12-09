@@ -10,6 +10,15 @@
       nav.classList.toggle('open');
       ham.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        var hadFocus = nav.contains(document.activeElement);
+        ham.classList.remove('open');
+        nav.classList.remove('open');
+        ham.setAttribute('aria-expanded', 'false');
+        if (hadFocus) ham.focus();
+      }
+    });
   }
 
   // "More" dropdown: <details>/<summary> gives keyboard toggling for free,
@@ -23,7 +32,10 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && more.hasAttribute('open')) {
+        var hadFocus = more.contains(document.activeElement);
         more.removeAttribute('open');
+        var sum = more.querySelector('summary');
+        if (hadFocus && sum) sum.focus();
       }
     });
   }
@@ -44,6 +56,9 @@
     var clean = segs.length ? segs[segs.length - 1] : '';
     clean = clean.replace(/\.html$/, '');
     if (clean === '') clean = segs.length > 1 ? segs[segs.length - 2] : 'index';
-    if (clean === cur) l.classList.add('active');
+    if (clean === cur) {
+      l.classList.add('active');
+      l.setAttribute('aria-current', 'page');
+    }
   });
 })();

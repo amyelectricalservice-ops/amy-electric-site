@@ -13,6 +13,15 @@
       nav.classList.toggle('open');
       ham.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        var hadFocus = nav.contains(document.activeElement);
+        ham.classList.remove('open');
+        nav.classList.remove('open');
+        ham.setAttribute('aria-expanded', 'false');
+        if (hadFocus) ham.focus();
+      }
+    });
   }
 
   // "More" dropdown: <details>/<summary> gives keyboard toggling for free,
@@ -26,7 +35,10 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && more.hasAttribute('open')) {
+        var hadFocus = more.contains(document.activeElement);
         more.removeAttribute('open');
+        var sum = more.querySelector('summary');
+        if (hadFocus && sum) sum.focus();
       }
     });
   }
@@ -47,7 +59,10 @@
     var clean = segs.length ? segs[segs.length - 1] : '';
     clean = clean.replace(/\.html$/, '');
     if (clean === '') clean = segs.length > 1 ? segs[segs.length - 2] : 'index';
-    if (clean === cur) l.classList.add('active');
+    if (clean === cur) {
+      l.classList.add('active');
+      l.setAttribute('aria-current', 'page');
+    }
   });
 })();
 
@@ -397,12 +412,12 @@
   function renderUploadList(form, files) {
     var list = listUploads(form);
     if (!list) return;
-    list.innerHTML = '';
-    Array.prototype.forEach.call(files, function (f) {
+    var items = Array.prototype.map.call(files, function (f) {
       var li = document.createElement('li');
       li.textContent = f.name + ' · ' + Math.round(f.size / 1024) + ' KB';
-      list.appendChild(li);
+      return li;
     });
+    list.replaceChildren.apply(list, items);
   }
 
   function wireUploadUi(form) {
@@ -478,7 +493,12 @@
               }
               form.style.display = 'none';
               var successEl = document.getElementById(successId);
-              if (successEl) successEl.style.display = 'block';
+              if (successEl) {
+                if (!successEl.hasAttribute('role')) successEl.setAttribute('role', 'status');
+                successEl.setAttribute('tabindex', '-1');
+                successEl.style.display = 'block';
+                successEl.focus();
+              }
             } else if (r.status === 400) {
               // Server-side validation failure: show inline, stay on page.
               showError(res.message || 'Please check the highlighted fields and try again.');

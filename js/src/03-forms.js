@@ -110,12 +110,12 @@
   function renderUploadList(form, files) {
     var list = listUploads(form);
     if (!list) return;
-    list.innerHTML = '';
-    Array.prototype.forEach.call(files, function (f) {
+    var items = Array.prototype.map.call(files, function (f) {
       var li = document.createElement('li');
       li.textContent = f.name + ' · ' + Math.round(f.size / 1024) + ' KB';
-      list.appendChild(li);
+      return li;
     });
+    list.replaceChildren.apply(list, items);
   }
 
   function wireUploadUi(form) {
@@ -191,7 +191,12 @@
               }
               form.style.display = 'none';
               var successEl = document.getElementById(successId);
-              if (successEl) successEl.style.display = 'block';
+              if (successEl) {
+                if (!successEl.hasAttribute('role')) successEl.setAttribute('role', 'status');
+                successEl.setAttribute('tabindex', '-1');
+                successEl.style.display = 'block';
+                successEl.focus();
+              }
             } else if (r.status === 400) {
               // Server-side validation failure: show inline, stay on page.
               showError(res.message || 'Please check the highlighted fields and try again.');
