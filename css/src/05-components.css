@@ -245,7 +245,7 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 .related-card:hover { border-color: var(--gold); text-decoration: none; }
 .related-card .rc-icon { font-size: 28px; margin-bottom: 10px; }
 .related-card strong { display: block; font-family: var(--cond); font-size: 17px; color: var(--white); margin-bottom: 4px; }
-.related-card span { font-size: 13px; color: rgba(244,241,235,.85); }
+.related-card span { font-size: 13px; color: #d8dde6; }
 
 /* ── CTA BAND ── */
 .cta-band {

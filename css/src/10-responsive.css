@@ -60,7 +60,11 @@
 @media (max-width: 900px) { .two-col--sidebar { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 768px) { .sticky-bar { display: none; } }
-@media (max-width: 767px) { body { padding-bottom: 68px; } }
+@media (max-width: 767px) {
+  body { padding-bottom: 68px; }
+  html { scroll-padding-bottom: 84px; }
+  a, button, input, select, textarea, .related-card { scroll-margin-bottom: 84px; }
+}
 @media (max-width: 600px) {
   .qe-svc-grid { grid-template-columns: 1fr; }
   .qe-field-row { grid-template-columns: 1fr; }
