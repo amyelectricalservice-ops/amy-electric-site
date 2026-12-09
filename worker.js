@@ -1208,8 +1208,8 @@ export default {
       headers.append('Link', '</.well-known/http-message-signatures-directory>; rel="api-catalog"');
       headers.append('Link', '</robots.txt>; rel="service-doc"');
       headers.append('Link', '</css/style.min.css>; rel=preload; as=style');
-      headers.append('Link', '</img/hero-electrician-560x420.webp>; rel=preload; as=image; media="(min-width: 481px)"');
-      headers.append('Link', '</img/hero-electrician-400.webp>; rel=preload; as=image; media="(max-width: 480px)"');
+      headers.append('Link', '</img/hero-electrician-560x420.webp>; rel=preload; as=image; fetchpriority=high; media="(min-width: 481px)"');
+      headers.append('Link', '</img/hero-electrician-400.webp>; rel=preload; as=image; fetchpriority=high; media="(max-width: 480px)"');
       headers.append('Vary', 'Accept');
       return htmlResponse(request, response, headers, env);
     }
