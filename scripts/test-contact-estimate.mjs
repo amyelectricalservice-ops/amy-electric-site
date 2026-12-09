@@ -111,3 +111,32 @@ describe('estimate attachment', () => {
     assert.equal(JSON.parse(ghl.body).estimate, '');
   });
 });
+
+describe('turnstile verification', () => {
+  it('fails closed with 400 when TURNSTILE_SECRET_KEY is set without a token', async () => {
+    calls.length = 0;
+    const t = postForm(
+      { name: 'Test User', phone: '(818) 302-5614', service: 'panel-upgrade' },
+      { TURNSTILE_SECRET_KEY: 'test-secret', GHL_WEBHOOK_URL: 'https://example.test/hook' }
+    );
+    const res = await handleContact(t.req, t.env, t.waitUntil);
+    assert.equal(res.status, 400);
+    const json = await res.json();
+    assert.equal(json.success, false);
+    assert.ok(json.message.includes('CAPTCHA verification required'));
+    assert.equal(calls.length, 0, 'does not call GHL or siteverify when token missing');
+  });
+
+  it('calls siteverify and succeeds when TURNSTILE_SECRET_KEY and token are present', async () => {
+    calls.length = 0;
+    const t = postForm(
+      { name: 'Test User', phone: '(818) 302-5614', 'cf-turnstile-response': 'tok-123' },
+      { TURNSTILE_SECRET_KEY: 'test-secret', GHL_WEBHOOK_URL: 'https://example.test/hook' }
+    );
+    const res = await handleContact(t.req, t.env, t.waitUntil);
+    assert.equal(res.status, 200);
+    assert.equal((await res.json()).success, true);
+    await Promise.all(t.pending);
+    assert.ok(calls.some((c) => c.url.includes('turnstile/v0/siteverify')), 'siteverify called');
+  });
+});

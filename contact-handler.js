@@ -61,7 +61,13 @@ export async function handleContact(request, env, waitUntil, extra = null) {
     // object that never carries it, so reading it there made this check dead
     // code (it silently passed no matter what was submitted).
     const turnstileToken = str(raw['cf-turnstile-response']) || str(raw['g-recaptcha-response']);
-    if (env.TURNSTILE_SECRET_KEY && turnstileToken) {
+    if (env.TURNSTILE_SECRET_KEY) {
+      if (!turnstileToken) {
+        return new Response(
+          JSON.stringify({ success: false, message: 'CAPTCHA verification required. Please try again.' }),
+          { status: 400, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
       const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
