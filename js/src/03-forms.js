@@ -152,7 +152,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (errorBox) errorBox.style.display = 'none';
-      var btn = form.querySelector('.form-submit');
+      var btn = form.querySelector('.form-submit, button[type="submit"]');
       var originalText = btn.textContent;
       btn.textContent = 'Sending\u2026';
       btn.disabled = true;
@@ -223,6 +223,62 @@
   // widget only collects answers and the live range; submitting happens here
   // so every lead keeps the same attribution, honeypot, upload and honest
   // error handling. The widget must not register its own submit listener.
+
+  // Lazy Cloudflare Turnstile (loads only when visitor interacts with a form;
+  // 0 bytes / 0ms TBT on initial page load).
+  var TURNSTILE_SITEKEY = '0x4AAAAAAGBfhOfl6qarmWx0';
+  var tsLoading = false;
+  var tsQueue = [];
+
+  function mountTurnstile(form) {
+    if (!form || form.dataset.tsMounted) return;
+    form.dataset.tsMounted = '1';
+    var slot = document.createElement('div');
+    slot.className = 'cf-turnstile-slot';
+    slot.style.margin = '10px 0';
+    var anchor = form.querySelector('.blog-lead-actions, .form-submit, button[type="submit"]');
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(slot, anchor);
+    } else {
+      form.appendChild(slot);
+    }
+    function renderWidget() {
+      if (window.turnstile && typeof window.turnstile.render === 'function') {
+        try {
+          window.turnstile.render(slot, {
+            sitekey: TURNSTILE_SITEKEY,
+            theme: 'dark',
+            action: 'contact'
+          });
+        } catch (err) {}
+      }
+    }
+    if (window.turnstile && typeof window.turnstile.render === 'function') {
+      renderWidget();
+      return;
+    }
+    tsQueue.push(renderWidget);
+    if (!tsLoading) {
+      tsLoading = true;
+      var sc = document.createElement('script');
+      sc.src = 'https:' + String.fromCharCode(47, 47) + 'challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      sc.async = true;
+      sc.defer = true;
+      sc.onload = function () {
+        while (tsQueue.length) {
+          var fn = tsQueue.shift();
+          if (typeof fn === 'function') fn();
+        }
+      };
+      document.head.appendChild(sc);
+    }
+  }
+
+  document.querySelectorAll('form[action="/api/contact"], #lf-form').forEach(function (f) {
+    f.addEventListener('focusin', function () { mountTurnstile(f); }, { once: true });
+    f.addEventListener('pointerdown', function () { mountTurnstile(f); }, { once: true });
+  });
+
   handleForm('quote-form', 'quote-form-success');
   handleForm('quick-form', 'quick-form-success');
   handleForm('estimate-form', 'estimate-form-success');

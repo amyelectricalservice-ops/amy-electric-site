@@ -68,17 +68,29 @@ export async function handleContact(request, env, waitUntil, extra = null) {
           { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
-      const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          secret: env.TURNSTILE_SECRET_KEY,
-          response: turnstileToken,
-          remoteip: data._ip,
-        }),
-      });
-      const verifyData = await verifyRes.json();
-      if (!verifyData.success) {
+      const ALLOWED_TS_HOSTS = new Set([
+        'amyelectric.com',
+        'www.amyelectric.com',
+        'amy-electric-site.a-m-y-electricalservice.workers.dev',
+      ]);
+      let verifyData = null;
+      try {
+        const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(10000) : undefined,
+          body: new URLSearchParams({
+            secret: env.TURNSTILE_SECRET_KEY,
+            response: turnstileToken,
+            remoteip: data._ip,
+          }),
+        });
+        if (verifyRes.ok !== false) verifyData = await verifyRes.json();
+      } catch (_) {
+        verifyData = null;
+      }
+      const hostOk = !verifyData || !verifyData.hostname || ALLOWED_TS_HOSTS.has(verifyData.hostname);
+      if (!verifyData || !verifyData.success || !hostOk) {
         return new Response(
           JSON.stringify({ success: false, message: 'CAPTCHA verification failed. Please try again.' }),
           { status: 400, headers: { 'Content-Type': 'application/json' } }
