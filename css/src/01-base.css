@@ -248,7 +248,7 @@ p { margin-bottom: 16px; color: rgba(244,241,235,.85); text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
 /* ── CONTENT PROSE ── */
-.prose { max-width: 760px; }
+.prose { max-width: 760px; min-width: 0; }
 .prose h2 { font-size: 30px; margin-top: 40px; margin-bottom: 12px; }
 .prose h3 { font-size: 21px; margin-top: 28px; margin-bottom: 8px; }
 .prose ul { padding-left: 24px; margin-bottom: 16px; }

@@ -273,7 +273,7 @@ p { margin-bottom: 16px; color: rgba(244,241,235,.85); text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
 /* ── CONTENT PROSE ── */
-.prose { max-width: 760px; }
+.prose { max-width: 760px; min-width: 0; }
 .prose h2 { font-size: 30px; margin-top: 40px; margin-bottom: 12px; }
 .prose h3 { font-size: 21px; margin-top: 28px; margin-bottom: 8px; }
 .prose ul { padding-left: 24px; margin-bottom: 16px; }
@@ -630,7 +630,7 @@ nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1);
 .trust-band-grid .tb-icon { font-size: 32px; line-height: 1; margin-bottom: 8px; }
 .trust-band-grid h3 { font-family: var(--cond); font-weight: 800; font-size: 16px; color: var(--navy); margin: 0 0 4px; }
 .trust-band-grid p { color: var(--navy); opacity: .85; margin: 0; font-size: 13px; }
-.trust-band-grid a { color: var(--navy); text-decoration: underline; }
+.trust-band-grid a { color: var(--navy); text-decoration: underline; display: inline-flex; align-items: center; min-height: 48px; min-width: 48px; }
 
 /* ── FLOATING DESKTOP TRUST BADGE (CRO) ── */
 .floating-trust-badge {
@@ -834,7 +834,7 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 .related-card:hover { border-color: var(--gold); text-decoration: none; }
 .related-card .rc-icon { font-size: 28px; margin-bottom: 10px; }
 .related-card strong { display: block; font-family: var(--cond); font-size: 17px; color: var(--white); margin-bottom: 4px; }
-.related-card span { font-size: 13px; color: var(--gray); }
+.related-card span { font-size: 13px; color: rgba(244,241,235,.85); }
 
 /* ── CTA BAND ── */
 .cta-band {
@@ -863,7 +863,7 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 .step-body p { font-size: 15px; margin: 0; }
 
 /* page-level two-col */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
 /* content + sticky sidebar (320–340px rail). minmax(0,…) stops wide tables
    inside the main column from blowing the grid past the viewport. */
 .two-col--sidebar { grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; }
@@ -1193,7 +1193,7 @@ footer {
   section { padding: 48px 24px; }
 }
 @media (max-width: 900px) { .two-col--sidebar { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
-@media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 768px) { .sticky-bar { display: none; } }
 @media (max-width: 767px) { body { padding-bottom: 68px; } }
 @media (max-width: 600px) {
