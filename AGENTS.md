@@ -17,15 +17,15 @@ Push to `main` → `.github/workflows/deploy.yml` (node tests → JSON-LD + site
 | `public/sitemap.xml` | `sitemap.xml` at the repo root |
 | Durable Object / SQLite dashboard | D1 + the Worker-rendered `/admin` page |
 
-## Baseline (re-measured 2026-11-19, branch `fix/red-main-and-backlog`)
+## Baseline (re-measured 2026-12-10, `origin/main` `7ad0997a`)
 
-The gate below is green: `schema-tool.py validate` passes, `audit-site.py` reports 0 issues over 371 pages, `audit-skills.py` passes, 133 tests pass, `sync-nav.py --check` is clean. The two things that were red on `44e79257` — the `contact-handler.js` regression that 400'd every form submission, and the four `electrician-*` pages/`case-studies` links that failed the audit — are fixed. Re-measure before claiming a green baseline on a later HEAD.
+The gate below is green: `schema-tool.py validate` passes, `audit-site.py` reports 0 issues over 376 pages, `audit-skills.py` passes, 165 tests pass, `sync-nav.py --check` is clean. Re-measure before claiming a green baseline on a later HEAD.
 
-Not fixed, because they are owner-blocked rather than code bugs: no `EMAIL` binding (notification mail is silently dropped), no GA4/GSC/Ads secrets (every event is a no-op), and no capability-sheet PDF.
+Live bindings & secrets now wired: `send_email` (`EMAIL` binding in `wrangler.jsonc` → verified `a.m.y.electricalservice@gmail.com`), `GA4_ID`, `TURNSTILE_SECRET_KEY`, `ADMIN_TOKEN`, `OIDC_CLIENT_ID`, and `capability-sheet.html`. Still owner-blocked: GSC/Ads secrets, GBP API/review replies, and Estimate Pro.
 
 ## Current state
 
-- **371 production HTML pages** (`python3 scripts/audit-site.py`); **328 URLs in `sitemap.xml`**. The delta is deliberate noindex/redirect-source exclusions — never "fix" it by adding them. No `<priority>`/`<changefreq>`. `index` → `/`, `blog/index` → `/blog/`. Changed pages get `<lastmod>` via `scripts/refresh-sitemap-lastmod.py`, which commits `[skip ci]` back to `main` — expect a rebase before you push.
+- **376 production HTML pages** (`python3 scripts/audit-site.py`); **333 URLs in `sitemap.xml`**. The delta is deliberate noindex/redirect-source exclusions — never "fix" it by adding them. No `<priority>`/`<changefreq>`. `index` → `/`, `blog/index` → `/blog/`. Changed pages get `<lastmod>` via `scripts/refresh-sitemap-lastmod.py`, which commits `[skip ci]` back to `main` — expect a rebase before you push.
 - 112 `city-*.html` (3 deliberately `noindex`: `city-edith-norman`, `city-el-sobrante`, `city-health-campadre`), **65** geo service pages (24 EV + 24 panel + **17** rewiring), 92 `blog/*.html`, `testimonials.html`, `gallery.html`, `privacy-policy.html`, `service-areas.html`, `contractors-commercial.html` (B2B lander), and 8 `case-studies/*.html`.
 - The four `electrician-{burbank,glendale,santa-monica,sherman-oaks}.html` pages are **aliases**, like the three older `electrician-*` pages: `noindex, follow` with a canonical to the matching `city-*` page. They exist for the exact-match query, not as indexable duplicates. Do not "fix" their sitemap absence.
 - CSS source `css/src/00-*.css`–`12-*.css` → `scripts/build-css.py` → `css/style.min.css`. Site JS source `js/src/01..03, 05..08` (there is **no `04`**) → `scripts/build-js.py` → `js/site.min.js`. Never edit a `.min.` file.
@@ -34,10 +34,10 @@ Not fixed, because they are owner-blocked rather than code bugs: no `EMAIL` bind
 
 ```bash
 python3 scripts/schema-tool.py validate        # in CI
-python3 scripts/audit-site.py                  # in CI; 371 pages, 0 issues
+python3 scripts/audit-site.py                  # in CI; 376 pages, 0 issues
 python3 scripts/audit-skills.py                # in CI
 python3 scripts/sync-nav.py --check            # in CI; one canonical header
-node --test scripts/test-*.mjs                 # in CI; 133 tests
+node --test scripts/test-*.mjs                 # in CI; 165 tests
 bash scripts/lint.sh                           # ruff + node --check; no rewrites, exits non-zero on findings (--fix for safe ruff fixes)
 python3 scripts/build-css.py && python3 scripts/build-js.py \
   && python3 scripts/build-estimator.py && python3 scripts/build-leadform.py
@@ -127,9 +127,9 @@ Never run `sync-faq-schema.py --apply` — it rewrites answer text (verified 202
 A recurring roadmap asks for price standardisation, CSLB copy fixes, LADWP/ADU authority pages, a 3-way inquiry form, a `/contractors-commercial` page, schema/review work and GA4 conversion events. Check before building:
 
 - **Already shipped**: `/ev-charger-installation-los-angeles`, `adu-electrical.html`, `ladwp-electrical-guide.html`, 65 geo service pages, commercial pages, `meter spot` (6 pages), CALeVIP (5), EVITP (385), load calculations (113). Contact and quote forms already collect `city`, optional file uploads, and the server already captures UTM/gclid/fbclid in `contact-enrich.js:attribution()`.
-- **Genuinely missing**: any `/contractors-commercial` (or B2B) page; Charge Up LA copy (0 pages); a capability-sheet PDF.
-- **Traps**: the inquiry selector is `name="request_type"` with existing values `service` / `estimate` — `lead-store.js` scores `commercial` / `emergency` from regex over `service`+`message`+`request_type`, so new option values must be added to those regexes or B2B leads score as residential. GA4 events already exist with different names (`phone_click`, `form_submit`, `quote_submit`, `estimate_sent`, …) in `js/src/02-analytics.js`; rename only with the dashboards in mind. The GA4/GSC IDs are Worker secrets that are not set, so every event is a no-op today.
-- **Owner-blocked, don't invent workarounds**: email delivery (`contact-handler.js` prefers `env.EMAIL`, then MailChannels — no `EMAIL` binding is declared and both errors are swallowed, so notification mail is dropped; never promise email in visitor copy), GA4/GSC/Ads IDs, GBP API/review replies, Estimate Pro, Ads/LSA, and any edge→LAN EspoCRM call (it runs at `localhost:8081`; keep integrations pull-based).
+- **Genuinely missing**: Charge Up LA copy (0 pages); a downloadable capability-sheet PDF (`capability-sheet.html` exists).
+- **Traps**: the inquiry selector is `name="request_type"` with existing values `service` / `estimate` — `lead-store.js` scores `commercial` / `emergency` from regex over `service`+`message`+`request_type`, so new option values must be added to those regexes or B2B leads score as residential. GA4 events already exist with different names (`phone_click`, `form_submit`, `quote_submit`, `estimate_sent`, …) in `js/src/02-analytics.js`; rename only with the dashboards in mind. `GA4_ID` is set as a Worker secret; GSC/Ads IDs are not set.
+- **Owner-blocked, don't invent workarounds**: GSC/Ads IDs, GBP API/review replies, Estimate Pro, Ads/LSA, and any edge→LAN EspoCRM call (it runs at `localhost:8081`; keep integrations pull-based). (`send_email` `EMAIL` binding is wired in `wrangler.jsonc` to verified `a.m.y.electricalservice@gmail.com`.)
 
 ## Working in this repo
 
