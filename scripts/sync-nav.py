@@ -73,6 +73,7 @@ MORE_COL_2 = [
         # The -cost-la spellings are 301'd away by _redirects; link the final
         # URLs so crawlers do not have to follow a redirect on every page.
         ('blog/ev-charger-installation-cost-los-angeles', 'EV Charger Installation Cost'),
+        ('blog/ladwp-vs-bwp-vs-gwp-ev-charger-rebate-cost-guide', 'LADWP vs. BWP vs. GWP EV Rebates'),
         ('blog/whole-home-rewiring-cost-los-angeles',     'Whole-Home Rewiring Cost'),
         ('blog/panel-upgrade-cost-los-angeles',           'Panel Upgrade Cost'),
     ]),
