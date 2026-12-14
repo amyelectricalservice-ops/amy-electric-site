@@ -43,6 +43,12 @@
       "skillPath": ".agents/skills/link-prospecting/SKILL.md",
       "computedHash": "5b4f99dbe1fc87fa598c348173cd21a0c5050b223daca4698c50412254ab58f5"
     },
+    "publish-project": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/publish-project/SKILL.md",
+      "computedHash": "2c1b8b4385f9468f0b8e9cf5c5f503ab31ab23b6a35dca5387b5872b41ce4937"
+    },
     "seo-audit": {
       "source": "amram/claude-skills (vendored 2026-11-03)",
       "sourceType": "local",

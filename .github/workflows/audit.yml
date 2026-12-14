@@ -5,6 +5,8 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  schedule:
+    - cron: '0 16 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -33,6 +35,11 @@ jobs:
         # broken internal links. Was the pre-push gate only, so a bad page (or a
         # link to /blog/blog/<slug>) shipped green. Runs in under a second.
         run: python3 scripts/audit-site.py
+
+      - name: Strict SEO & Municipal Accuracy Check (Hyper-Local City Pages)
+        run: |
+          python3 scripts/weekly-seo-audit.py --strict-meta --min-words 600 --paths \
+            city-sherman-oaks.html city-studio-city.html city-burbank.html city-glendale.html
 
       - name: Verify One Canonical Header
         # sync-nav.py is the only header generator; inject-layout.py is retired.
