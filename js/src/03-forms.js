@@ -176,7 +176,8 @@
             fd.set('upload_token', upload.token);
           }
           btn.textContent = 'Sending\u2026';
-          return fetch('/api/contact', {
+          var endpoint = form.getAttribute('action') || '/api/contact';
+          return fetch(endpoint, {
             method: 'POST',
             headers: { 'Accept': 'application/json' },
             body: fd
@@ -212,7 +213,7 @@
           // visible so the visitor can retry or use the phone/email fallback.
           showError((err && err.message && /^Uploading|file|Upload/.test(err.message))
             ? err.message + ' You can also call (818) 302-5614.'
-            : "Couldn't send — please try again, or email info@amyelectric.com or call (818) 302-5614.");
+            : "Couldn't send — please try again, or call/text (818) 302-5614 directly or email info@amyelectric.com.");
           resetBtn();
         });
     });
@@ -274,7 +275,7 @@
     }
   }
 
-  document.querySelectorAll('form[action="/api/contact"], #lf-form').forEach(function (f) {
+  document.querySelectorAll('form[action="/api/contact"], form[action="/api/quote-lead"], #lf-form').forEach(function (f) {
     f.addEventListener('focusin', function () { mountTurnstile(f); }, { once: true });
     f.addEventListener('pointerdown', function () { mountTurnstile(f); }, { once: true });
   });

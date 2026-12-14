@@ -72,6 +72,8 @@
   .qe-radio-group { flex-direction: column; }
   .qe-live-value { font-size: 30px; }
   .qe-live.is-pending .qe-live-value { font-size: 20px; }
+  .qe-net-value { font-size: 22px; }
+  .cro-sms-btn { width: 100%; }
   .review-grid { grid-template-columns: 1fr; }
 }
 
