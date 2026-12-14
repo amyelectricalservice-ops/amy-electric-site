@@ -83,6 +83,10 @@
   "triggers": {
     "crons": ["0 16 * * *"]
   },
+  // /api/quote-lead uses existing D1 CRM_DB for backup persistence and reads
+  // runtime secrets (TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM_NUMBER,
+  // AMRAM_ALERT_PHONE, RESEND_API_KEY, ALERT_EMAIL, TURNSTILE_SECRET_KEY).
+  // See docs/ops/quote-lead-secrets.md for `wrangler secret put` commands and optional QUOTE_LEADS_KV.
   "previews": {
     "d1_databases": [
     { "binding": "DB", "database_id": "00000000-0000-0000-0000-000000000000" },

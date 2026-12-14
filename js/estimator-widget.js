@@ -65,6 +65,7 @@
 
   var OUTDOOR = { low: 50, high: 150 };
   var PANEL_UPGRADE_ADDER = { low: 2500, high: 4500 };
+  var LADWP_REBATE_MAX = 1000;
 
   var SERVICES = {
     'ev-charger': { label: 'EV Charger Installation' },
@@ -165,6 +166,20 @@
       };
     }
 
+    if (state.service === 'ev-charger' && state.ladwpRebate) {
+      var netLow = Math.max(0, low - LADWP_REBATE_MAX);
+      var netHigh = Math.max(0, high - LADWP_REBATE_MAX);
+      return {
+        kind: 'estimate',
+        low: low,
+        high: high,
+        parts: parts,
+        rebate: LADWP_REBATE_MAX,
+        netLow: netLow,
+        netHigh: netHigh
+      };
+    }
+
     return { kind: 'estimate', low: low, high: high, parts: parts };
   }
 
@@ -209,6 +224,7 @@
       if (state.panel) bits.push(PANEL_LABELS[state.panel] || state.panel);
       if (state.distance) bits.push('run ' + (DISTANCE_LABELS[state.distance] || state.distance));
       if (state.location === 'outdoor') bits.push('outdoor');
+      if (state.ladwpRebate) bits.push('LADWP rebate included');
     } else if (state.service === 'panel-upgrade') {
       if (state.serviceSize) bits.push(PANEL_LABELS[state.serviceSize] || state.serviceSize);
       if (state.reason) bits.push(REASON_LABELS[state.reason] || state.reason);
@@ -229,6 +245,10 @@
       if (state.panel) out.push('Current panel: ' + (PANEL_LABELS[state.panel] || state.panel));
       if (state.distance) out.push('Panel-to-charger run: ' + (DISTANCE_LABELS[state.distance] || state.distance));
       if (state.location === 'outdoor') out.push('Outdoor mount: weatherproofing included');
+      if (state.ladwpRebate) {
+        var qRebate = buildQuote(state);
+        out.push('LADWP Residential EV rebate toggled (up to $1,000, City of LA only; est. net ' + money(qRebate.netLow) + '-' + money(qRebate.netHigh) + ')');
+      }
     } else if (state.service === 'panel-upgrade') {
       if (state.serviceSize) out.push('Current service: ' + (PANEL_LABELS[state.serviceSize] || state.serviceSize));
       if (state.reason) out.push('Reason: ' + (REASON_LABELS[state.reason] || state.reason));
@@ -266,6 +286,46 @@
     };
   }
 
+  /* Complete estimator state + pricing snapshot for /api/quote-lead. */
+  function estimatorSnapshot(state) {
+    state = state || {};
+    var q = buildQuote(state);
+    var svcLabel = (SERVICES[state.service] || {}).label || state.service || '';
+    var out = {
+      service: state.service || '',
+      serviceLabel: svcLabel,
+      charger: state.charger || '',
+      chargerLabel: CHARGER_LABELS[state.charger] || '',
+      panel: state.panel || state.serviceSize || '',
+      panelLabel: PANEL_LABELS[state.panel || state.serviceSize] || '',
+      distance: state.distance || '',
+      distanceLabel: DISTANCE_LABELS[state.distance] || '',
+      location: state.location || 'indoor',
+      ladwpRebate: Boolean(state.service === 'ev-charger' && state.ladwpRebate),
+      size: state.size || '',
+      serviceSize: state.serviceSize || '',
+      reason: state.reason || '',
+      scopeSummary: scopeSummary(state),
+      grossLow: null,
+      grossHigh: null,
+      netLow: null,
+      netHigh: null,
+      displayRange: 'Custom quote (on-site / phone review)'
+    };
+    if (q.kind === 'estimate' && pricingReady(state)) {
+      out.grossLow = Math.round(q.low);
+      out.grossHigh = Math.round(q.high);
+      if (q.rebate) {
+        out.netLow = Math.round(q.netLow);
+        out.netHigh = Math.round(q.netHigh);
+        out.displayRange = money(q.low) + ' – ' + money(q.high) + ' gross (est. ' + money(q.netLow) + ' – ' + money(q.netHigh) + ' net after LADWP -$1,000 rebate)';
+      } else {
+        out.displayRange = money(q.low) + ' – ' + money(q.high);
+      }
+    }
+    return out;
+  }
+
   /* ----------------------------- browser UI ----------------------------- */
 
   function mount() {
@@ -274,13 +334,25 @@
 
     // No panel/run/size answer until the visitor picks one. See the note at
     // the top of this file — those defaults were inflating quotes.
-    var state = { service: 'ev-charger', charger: 'nema14-50', panel: '', distance: '', location: 'indoor', size: '', serviceSize: '', reason: '' };
+    var state = { service: 'ev-charger', charger: 'nema14-50', panel: '', distance: '', location: 'indoor', ladwpRebate: false, size: '', serviceSize: '', reason: '' };
+
+    if (typeof window !== 'undefined' && window.location && window.location.search && typeof URLSearchParams === 'function') {
+      var preSvc = new URLSearchParams(window.location.search).get('service');
+      if (preSvc && SERVICES[preSvc]) {
+        state.service = preSvc;
+        Array.prototype.forEach.call(rootEl.querySelectorAll('.qe-svc-card'), function (c) {
+          c.classList.toggle('selected', c.getAttribute('data-value') === preSvc);
+        });
+      }
+    }
 
     var steps = rootEl.querySelectorAll('.qe-step');
     var dots = rootEl.querySelectorAll('.qe-dot');
     var labels = rootEl.querySelectorAll('.qe-step-label');
     var live = document.getElementById('qe-live');
+    var liveLabel = document.getElementById('qe-live-label');
     var liveValue = document.getElementById('qe-live-value');
+    var liveNet = document.getElementById('qe-live-net');
     var liveNote = document.getElementById('qe-live-note');
     var liveParts = document.getElementById('qe-live-parts');
     var recap = document.getElementById('qe-recap');
@@ -308,8 +380,13 @@
       if (!live || !liveValue) return;
       var quote = buildQuote(state);
       liveParts.replaceChildren();
+      if (liveNet) {
+        liveNet.hidden = true;
+        liveNet.replaceChildren();
+      }
 
       if (quote.kind === 'custom') {
+        if (liveLabel) liveLabel.textContent = 'Your estimated range';
         liveValue.textContent = 'Custom quote';
         liveNote.textContent = quote.reason + ' Send your details and we will price it after a quick call.';
         live.className = 'qe-live is-custom';
@@ -317,14 +394,33 @@
       }
 
       if (!pricingReady(state)) {
+        if (liveLabel) liveLabel.textContent = 'Your estimated range';
         liveValue.textContent = 'Your range appears here';
         liveNote.textContent = missingAnswer(state);
         live.className = 'qe-live is-pending';
         return;
       }
 
-      liveValue.textContent = money(quote.low) + ' – ' + money(quote.high);
-      liveNote.textContent = 'Indicative range for this scope. We confirm the exact number on site — no surprises.';
+      if (quote.rebate) {
+        if (liveLabel) liveLabel.textContent = 'Estimated gross installation';
+        liveValue.textContent = money(quote.low) + ' – ' + money(quote.high);
+        if (liveNet) {
+          var netLbl = document.createElement('span');
+          netLbl.className = 'qe-net-label';
+          netLbl.textContent = 'Est. net after up to $1,000 LADWP rebate';
+          var netVal = document.createElement('strong');
+          netVal.className = 'qe-net-value';
+          netVal.textContent = money(quote.netLow) + ' – ' + money(quote.netHigh);
+          liveNet.appendChild(netLbl);
+          liveNet.appendChild(netVal);
+          liveNet.hidden = false;
+        }
+        liveNote.textContent = 'Gross install range shown above — net estimate reflects up to $1,000 LADWP rebate (City of LA customers only). Exact price confirmed on site.';
+      } else {
+        if (liveLabel) liveLabel.textContent = 'Your estimated range';
+        liveValue.textContent = money(quote.low) + ' – ' + money(quote.high);
+        liveNote.textContent = 'Indicative range for this scope. We confirm the exact number on site — no surprises.';
+      }
       live.className = 'qe-live';
       var ul = document.createElement('ul');
       ul.className = 'qe-live-list';
@@ -340,6 +436,19 @@
         li.appendChild(txt);
         ul.appendChild(li);
       }
+      if (quote.rebate) {
+        var rLi = document.createElement('li');
+        rLi.className = 'qe-live-rebate-item';
+        var rChk = document.createElement('span');
+        rChk.className = 'qe-check';
+        rChk.setAttribute('aria-hidden', 'true');
+        rChk.textContent = '\u2713';
+        var rTxt = document.createElement('span');
+        rTxt.textContent = 'LADWP Residential EV Charger Rebate (City of LA): up to -$1,000';
+        rLi.appendChild(rChk);
+        rLi.appendChild(rTxt);
+        ul.appendChild(rLi);
+      }
       liveParts.replaceChildren(ul);
     }
 
@@ -347,9 +456,13 @@
       if (recap) recap.textContent = scopeSummary(state);
       if (recapPrice) {
         var quote = buildQuote(state);
-        recapPrice.textContent = quote.kind === 'estimate' && pricingReady(state)
-          ? money(quote.low) + ' – ' + money(quote.high) + ' indicative'
-          : '';
+        if (quote.kind === 'estimate' && pricingReady(state)) {
+          recapPrice.textContent = quote.rebate
+            ? money(quote.low) + ' – ' + money(quote.high) + ' gross · est. ' + money(quote.netLow) + ' – ' + money(quote.netHigh) + ' net after LADWP rebate'
+            : money(quote.low) + ' – ' + money(quote.high) + ' indicative';
+        } else {
+          recapPrice.textContent = '';
+        }
       }
     }
 
@@ -363,6 +476,10 @@
       if (est) {
         var payload = leadEstimate(state);
         est.value = payload ? JSON.stringify(payload) : '';
+      }
+      var st = document.getElementById('quote-state');
+      if (st) {
+        st.value = JSON.stringify(estimatorSnapshot(state));
       }
       renderRecap();
     }
@@ -422,6 +539,16 @@
       });
     }
 
+    // --- LADWP rebate toggle (EV charger only)
+    var ladwpRebate = document.getElementById('qe-ladwp-rebate');
+    if (ladwpRebate) {
+      state.ladwpRebate = !!ladwpRebate.checked;
+      ladwpRebate.addEventListener('change', function () {
+        state.ladwpRebate = ladwpRebate.checked;
+        afterAnswer();
+      });
+    }
+
     // --- step navigation
     rootEl.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-qe]') : null;
@@ -458,8 +585,10 @@
     PANEL: PANEL,
     REWIRING_TIERS: REWIRING_TIERS,
     SERVICES: SERVICES,
+    LADWP_REBATE_MAX: LADWP_REBATE_MAX,
     buildQuote: buildQuote,
     leadEstimate: leadEstimate,
+    estimatorSnapshot: estimatorSnapshot,
     pricingReady: pricingReady,
     missingAnswer: missingAnswer,
     scopeSummary: scopeSummary,

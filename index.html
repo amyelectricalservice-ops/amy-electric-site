@@ -756,6 +756,10 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
             <input type="checkbox" id="qe-outdoor">
             <span>Installing outdoors (weatherproofing may apply)</span>
           </label>
+          <label class="qe-toggle qe-toggle-rebate">
+            <input type="checkbox" id="qe-ladwp-rebate">
+            <span>Include up to $1,000 LADWP Residential EV Charger Rebate<small class="qe-toggle-sub">City of LA LADWP residential customers only (qualifying Level 2 charger &amp; install)</small></span>
+          </label>
         </div>
 
         <div class="qe-scope" data-for="panel-upgrade" hidden>
@@ -797,8 +801,9 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
         </div>
 
         <div class="qe-live is-pending" id="qe-live" aria-live="polite">
-          <div class="qe-live-label">Your estimated range</div>
+          <div class="qe-live-label" id="qe-live-label">Your estimated range</div>
           <div class="qe-live-value" id="qe-live-value">Your range appears here</div>
+          <div class="qe-live-net" id="qe-live-net" hidden></div>
           <div class="qe-live-note" id="qe-live-note">Choose a charger type.</div>
           <div id="qe-live-parts"></div>
         </div>
@@ -818,16 +823,17 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
 
         <div class="cro-proof-bar">
   <div class="cro-proof-copy"><strong>Fastest quote: text a photo of your panel or project</strong>Recent LA jobs: Winnetka 200A service release &amp; Glendale 60A Level 2 EV charger — permitted &amp; inspected.</div>
-  <a class="cro-sms-btn" href="sms:+18183025614?&body=Hi%20AMY%20Electric%2C%20here%20is%20a%20photo%20of%20my%20electrical%20panel%20for%20a%20free%20quote%3A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text Panel Photo</a>
+  <a class="cro-sms-btn" href="sms:+18183025614?&amp;body=Hi%20AMY%20Electric,%20here%20is%20a%20photo%20of%20my%20electrical%20panel%20for%20a%20quote:"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text Panel Photo</a>
 </div>
-<form id="quote-form" class="qe-form" action="/api/contact" method="POST" aria-label="Quote request">
+<form id="quote-form" class="qe-form" action="/api/quote-lead" method="POST" aria-label="Quote request">
           <input type="hidden" name="_timestamp" value="">
           <input type="hidden" name="service" id="quote-service" value="ev-charger">
           <input type="hidden" name="request_type" value="estimate">
           <input type="hidden" name="estimate" id="quote-estimate" value="">
-          <div style="position:absolute;left:-9000px" aria-hidden="true">
+          <input type="hidden" name="estimator_state" id="quote-state" value="">
+          <div style="display:none" aria-hidden="true">
             <label for="quote-website">Website</label>
-            <input type="text" id="quote-website" name="website" tabindex="-1" autocomplete="off">
+            <input type="text" id="quote-website" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
           </div>
           <div class="qe-form-grid">
             <input type="text" id="quote-name" name="name" placeholder="Name" aria-label="Your name" required autocomplete="name" autocapitalize="words" maxlength="100">
@@ -845,7 +851,7 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
           <div class="form-error" id="quote-form-error" style="display:none; color:red; margin-top:8px;" role="alert"></div>
         </form>
         <div class="form-success" id="quote-form-success" style="display:none;">
-          <strong>Thank you!</strong> Your request is in. A licensed electrician will confirm your range and next steps — usually within a few hours.
+          <strong>Got your quote request!</strong> Amram will review your specs and text/call shortly — usually within a few hours.
         </div>
 
         <div class="qe-nav">
@@ -1128,6 +1134,7 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
       <ul>
         <li><a href="ev-charger-installation">EV Charger Installation</a></li>
         <li><a href="panel-upgrade">Panel Upgrades</a></li>
+        <li><a href="federal-pacific-zinsco-panel-replacement">FPE &amp; Zinsco Panel Replacement</a></li>
         <li><a href="electrical-repair">Electrical Repairs</a></li>
         <li><a href="commercial-electrical">Commercial</a></li>
         <li><a href="lighting-installation">Lighting</a></li>
@@ -1178,6 +1185,7 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
       <li><a href="blog/is-your-home-ev-ready-los-angeles">Is Your Home EV Ready?</a></li>
       <li><a href="blog/whole-home-rewiring-cost-los-angeles">Rewiring Cost</a></li>
       <li><a href="blog/ev-charger-installation-cost-los-angeles">EV Charger Cost</a></li>
+      <li><a href="blog/panel-upgrade-cost-los-angeles">200A Panel Upgrade Cost</a></li>
         <li><a href="index#estimator">Free Estimate</a></li>
         <li><a href="service-areas">All Service Areas</a></li>
         <li><a href="privacy-policy">Privacy Policy</a></li>

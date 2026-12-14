@@ -1,5 +1,6 @@
 import { handleLead } from './lead-handler.js';
 import { handleContactEnriched } from './contact-enrich.js';
+import { handleQuoteLead } from './quote-lead-handler.js';
 import { handleLeadFiles, handleAdminApi, handleAdminPage } from './crm-handler.js';
 import { handleScheduled as handleGbpScheduled } from './gbp-agent.js';
 import { runLeadCron } from './crm-cron.js';
@@ -886,6 +887,10 @@ export default {
 
     if (url.pathname === '/api/contact') {
       return handleContactEnriched(request, env, ctx.waitUntil.bind(ctx));
+    }
+
+    if (url.pathname === '/api/quote-lead') {
+      return handleQuoteLead(request, env, ctx.waitUntil.bind(ctx));
     }
 
     if (url.pathname === '/api/lead-files') {

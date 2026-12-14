@@ -183,6 +183,34 @@ describe('widget quotes', () => {
     assert.equal(q.kind, 'custom');
     assert.ok(q.reason && q.reason.length > 20);
   });
+
+  it('EV: LADWP rebate toggle computes net range while preserving gross range', () => {
+    const qNema = W.buildQuote({ service: 'ev-charger', charger: 'nema14-50', panel: '200a', distance: 'short', location: 'indoor', ladwpRebate: true });
+    assert.equal(qNema.low, 350);
+    assert.equal(qNema.high, 900);
+    assert.equal(qNema.rebate, 1000);
+    assert.equal(qNema.netLow, 0);
+    assert.equal(qNema.netHigh, 0);
+
+    const qTesla = W.buildQuote({ service: 'ev-charger', charger: 'tesla-wall', panel: '200a', distance: 'short', location: 'indoor', ladwpRebate: true });
+    assert.equal(qTesla.low, 500);
+    assert.equal(qTesla.high, 1200);
+    assert.equal(qTesla.netLow, 0);
+    assert.equal(qTesla.netHigh, 200);
+
+    const qFull = W.buildQuote({ service: 'ev-charger', charger: 'tesla-wall', panel: '100a', distance: 'long', location: 'outdoor', ladwpRebate: true });
+    assert.equal(qFull.low, 3250);
+    assert.equal(qFull.high, 6150);
+    assert.equal(qFull.netLow, 2250);
+    assert.equal(qFull.netHigh, 5150);
+  });
+
+  it('EV: LADWP rebate off omits rebate/net fields', () => {
+    const q = W.buildQuote({ service: 'ev-charger', charger: 'tesla-wall', panel: '200a', distance: 'short', location: 'indoor', ladwpRebate: false });
+    assert.equal(q.rebate, undefined);
+    assert.equal(q.netLow, undefined);
+    assert.equal(q.netHigh, undefined);
+  });
 });
 
 describe('widget lead payload', () => {
@@ -230,6 +258,14 @@ describe('widget lead payload', () => {
     assert.match(s, /100A/);
     assert.match(s, /over 50 ft/);
     assert.match(s, /outdoor/);
+  });
+
+  it('EV: LADWP rebate adds assumption and recap tag while keeping gross leadEstimate range', () => {
+    const state = { service: 'ev-charger', charger: 'tesla-wall', panel: '200a', distance: 'short', location: 'indoor', ladwpRebate: true };
+    const e = W.leadEstimate(state);
+    assert.deepEqual([e.rangeLow, e.rangeHigh], [500, 1200]);
+    assert.ok(e.assumptions.some((a) => /LADWP Residential EV rebate/i.test(a) && /\$0-\$200/.test(a)));
+    assert.match(W.scopeSummary(state), /LADWP rebate included/);
   });
 });
 
