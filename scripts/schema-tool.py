@@ -84,6 +84,16 @@ def put_html(path, html):
         f.write(html)
 
 
+def _matches_type(obj, type_name):
+    """Return True if JSON-LD object has @type equal to or containing type_name."""
+    if not isinstance(obj, dict):
+        return False
+    t = obj.get("@type")
+    if t == type_name:
+        return True
+    return isinstance(t, list) and type_name in t
+
+
 def find_jsonld(html, type_name):
     """Find all JSON-LD script blocks matching a @type."""
     results = []
@@ -91,11 +101,11 @@ def find_jsonld(html, type_name):
         block = m.group(1).strip()
         try:
             data = json.loads(block)
-            if isinstance(data, dict) and data.get('@type') == type_name:
+            if _matches_type(data, type_name):
                 results.append((m.start(), m.end(), data, block))
             if isinstance(data, dict) and '@graph' in data:
                 for item in data['@graph']:
-                    if isinstance(item, dict) and item.get('@type') == type_name:
+                    if _matches_type(item, type_name):
                         results.append((m.start(), m.end(), data, block))
         except json.JSONDecodeError:
             pass
@@ -193,7 +203,7 @@ def cmd_validate():
         if is_redirect:
             pass
         else:
-            elecs = find_jsonld(html, "Electrician")
+            elecs = find_jsonld(html, "Electrician") or find_jsonld(html, "ElectricalContractor")
             services = find_jsonld(html, "Service")
             if not elecs and not services:
                 issues.append(f"MISSING Electrician/Service schema: {fname}")
@@ -201,7 +211,7 @@ def cmd_validate():
                 _, _, data, _ = elecs[0]
                 if isinstance(data, dict) and '@graph' in data:
                     for item in data['@graph']:
-                        if isinstance(item, dict) and item.get('@type') == 'Electrician':
+                        if _matches_type(item, 'Electrician') or _matches_type(item, 'ElectricalContractor'):
                             data = item
                 if 'openingHoursSpecification' not in data:
                     issues.append(f"INCOMPLETE Electrician (no hours): {fname}")

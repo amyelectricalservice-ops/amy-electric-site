@@ -17,6 +17,17 @@ Push to `main` → `.github/workflows/deploy.yml` (node tests → JSON-LD + site
 | `public/sitemap.xml` | `sitemap.xml` at the repo root |
 | Durable Object / SQLite dashboard | D1 + the Worker-rendered `/admin` page |
 
+## Compliance, UX & SEO Standards
+
+All future agents working on this repository MUST enforce the following standards:
+
+- **Business Identity:** AMY Electric (Founded 2012, Owner: Amram), California C-10 #981578, EVITP Certified #4051604, Phone: (818) 302-5614.
+- **Service Area:** Greater Los Angeles (San Fernando Valley, Westside, Hollywood Hills, Burbank, Glendale, Pasadena).
+- **Zero-Friction Forms:** Never show unnecessary fields (like "Website") to residential users. Only ask for Name, Phone/Email, and optional project notes. Any spam honeypot field must stay hidden from users and screen readers (`display: none`, `tabindex="-1"`, `aria-hidden="true"`, `autocomplete="off"`).
+- **Mobile-First:** All CTAs ("Call Now", "Text Panel Photo", "See Your Price Instantly") must be thumb-friendly (minimum 48px touch target) and verified at `390px` viewport width with zero horizontal overflow.
+- **Utility & Rebate Accuracy:** Distinguish between **LADWP** (City of LA — Sherman Oaks, Van Nuys, Winnetka, Studio City) and local municipal/SCE utilities (Burbank Water & Power, Glendale Water & Power, Pasadena Water & Power, SCE in Santa Monica/Culver City). Never promise LADWP rebates to non-LADWP cities.
+- **Technical SEO & Media:** Service and city pages must include valid `ElectricalContractor` / `LocalBusiness` (or `Electrician`) and `FAQPage` JSON-LD schema. All new images must be `.webp` with descriptive local alt text.
+
 ## Baseline (re-measured 2026-12-10, `origin/main` `7ad0997a`)
 
 The gate below is green: `schema-tool.py validate` passes, `audit-site.py` reports 0 issues over 376 pages, `audit-skills.py` passes, 165 tests pass, `sync-nav.py --check` is clean. Re-measure before claiming a green baseline on a later HEAD.
@@ -139,5 +150,5 @@ A recurring roadmap asks for price standardisation, CSLB copy fixes, LADWP/ADU a
 - Project subagents live in `.opencode/agents/` (`gbp`, `seo`, `geo-linking`, `web-perf`) and plans in `.opencode/plans/`.
 - Dependabot PRs get no repository secrets, so preview/route jobs skip `dependabot[bot]`.
 - `cf` CLI is authenticated separately from `wrangler`. `cf d1 list` reports `num_tables: 0` for every database — `cf d1 get <id>` shows the truth.
-- SEO work lands in `seo-workspace/` (reports, keywords, GSC CSVs). Repo skills live in `.agents/skills/` (hash-pinned in `skills-lock.json`) with `.claude/skills/*` symlinked — validate with `python3 scripts/audit-skills.py` (29 skills). Only the `cloudflare` MCP server is connected; when a skill assumes OpenSEO/DataForSEO, degrade to GSC CSVs `[gsc: file]` → web `[directional: web]` → repo auditors, and never report a number you did not measure.
+- SEO work lands in `seo-workspace/` (reports, keywords, GSC CSVs). Repo skills live in `.agents/skills/` (hash-pinned in `skills-lock.json`) with `.claude/skills/*` symlinked — validate with `python3 scripts/audit-skills.py` (30 skills). Only the `cloudflare` MCP server is connected; when a skill assumes OpenSEO/DataForSEO, degrade to GSC CSVs `[gsc: file]` → web `[directional: web]` → repo auditors, and never report a number you did not measure.
 - `accessibility-audit/`, `audit/`, `reports/` are generated artifacts (assets-ignored). Don't hand-edit them.
