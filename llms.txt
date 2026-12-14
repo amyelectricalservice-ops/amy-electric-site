@@ -30,8 +30,7 @@
 - [Tesla Charger Installation](https://amyelectric.com/tesla-charger-installation): Tesla Wall Connector Gen 3 installation with 60A dedicated circuit, $500–$1,200 including permit.
 - [Comparison: 100A vs 200A Panel](https://amyelectric.com/panel-100a-vs-200a): Which electrical panel size is right for your home.
 - [Comparison: Hardwired vs Plug-In EV Charger](https://amyelectric.com/ev-charger-hardwired-vs-plug-in): Pros and cons of each EV charger type.
-- [Federal Pacific / Zinsco Panel Replacement](https://amyelectric.com/federal-pacific-zinsco-panel-replacement): Recalled-panel replacement with priority scheduling and insurer/escrow paperwork.
-- [Zinsco & Federal Pacific Insurance Panel Replacement](https://amyelectric.com/zinsco-federal-pacific-insurance-replacement): Fast-track 1-day permitted replacement ($2,800–$4,800) with complete underwriter documentation packet for 30-day California home insurance cancellation notices.
+- [Zinsco & Federal Pacific Panel Replacement](https://amyelectric.com/federal-pacific-zinsco-panel-replacement): 1-day permitted replacement (4–8 hours, $2,500–$4,500 standard like-for-like 200A swap) with same-day e-permits and complete insurance underwriter documentation packet for California home insurance cancellation notices.
 - [Commercial Capability Sheet (Printable PDF)](https://amyelectric.com/capability-sheet): One-page vendor qualification sheet for LA general contractors, property managers, and HOA boards (C-10 #981578, EVITP #4051604, COI on request).
 - [Multi-Unit & HOA EV Charging Los Angeles](https://amyelectric.com/multi-unit-hoa-ev-charging-los-angeles): Turnkey apartment, condo, and HOA Level 2 EV charging with EVEMS load management, EVITP #4051604 certification, and LADWP Charge Up LA commercial rebates up to $4,000 per port.
 - [LADWP EV Charger Rebate Guide 2026](https://amyelectric.com/blog/ladwp-ev-charger-rebate-guide-2026): Step-by-step pre-approval walkthrough for the $1,000 rebate.

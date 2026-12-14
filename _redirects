@@ -119,3 +119,10 @@
 
 # Duplicate panel-upgrade signs post -> canonical (301).
 /blog/how-to-tell-if-your-panel-needs-upgrading  /blog/panel-upgrade-signs  301
+
+# Short cost-guide aliases (301).
+/ev-charger-cost  /blog/ev-charger-installation-cost-los-angeles  301
+/panel-upgrade-cost  /blog/panel-upgrade-cost-los-angeles  301
+
+# Duplicate FPE/Zinsco insurance landing page -> canonical (301).
+/zinsco-federal-pacific-insurance-replacement  /federal-pacific-zinsco-panel-replacement  301
