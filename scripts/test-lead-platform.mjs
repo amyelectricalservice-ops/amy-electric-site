@@ -8,7 +8,10 @@ import assert from 'node:assert/strict';
 import {
   scoreLead, normalizePhone, normalizeEmail, buildLead, sha256Hex,
 } from '../lead-store.js';
-import { handleLeadFiles, isAdmin, draftEstimate } from '../crm-handler.js';
+import {
+  handleLeadFiles, handleAdminApi, handleAdminPage,
+  isAdmin, isAdminSession, signSession, verifySession, draftEstimate,
+} from '../crm-handler.js';
 
 function stubDb({ duplicate = null } = {}) {
   const writes = [];
@@ -222,5 +225,183 @@ describe('D1 statement shape', () => {
     const literals = (m[2].match(/'[^']*'/g) || []).length;
     assert.equal(marks + literals, cols.length,
       `columns=${cols.length} placeholders=${marks} literals=${literals}`);
+  });
+});
+
+describe('CRM admin session & API', () => {
+  const SECRET = 'test-admin-secret-token-1234';
+
+  function crmStubDb({ lead = null, files = [], events = [], leads = [] } = {}) {
+    const queries = [];
+    const writes = [];
+    return {
+      queries,
+      writes,
+      prepare(sql) {
+        const clean = sql.replace(/\s+/g, ' ').trim();
+        const stmt = {
+          _args: [],
+          bind(...args) { this._args = args; return this; },
+          async first() {
+            queries.push({ sql: clean, args: this._args });
+            if (/FROM lead_files WHERE id =/.test(clean)) return files[0] || null;
+            if (/FROM leads WHERE id =/.test(clean)) return lead;
+            return {};
+          },
+          async all() {
+            queries.push({ sql: clean, args: this._args });
+            if (/FROM lead_files WHERE lead_id =/.test(clean)) return { results: files };
+            if (/FROM lead_events WHERE lead_id =/.test(clean)) return { results: events };
+            if (/FROM leads/.test(clean)) return { results: leads };
+            return { results: [] };
+          },
+          async run() {
+            writes.push({ sql: clean, args: this._args });
+            return { meta: { changes: 1 } };
+          },
+        };
+        return stmt;
+      },
+    };
+  }
+
+  it('signs, verifies, rejects tampered/expired cookies, and logs out', async () => {
+    const now = 1_700_000_000_000;
+    const val = await signSession(SECRET, now);
+    assert.equal(await verifySession(val, SECRET, now + 60_000), true);
+    assert.equal(await verifySession(val, 'wrong-secret', now + 60_000), false);
+    assert.equal(await verifySession(val, SECRET, now + 13 * 3600 * 1000), false);
+    assert.equal(await verifySession('tampered.value', SECRET, now), false);
+
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: crmStubDb() };
+    const badLogin = await handleAdminApi(new Request('https://amyelectric.com/api/admin/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: 'wrong' }),
+    }), env);
+    assert.equal(badLogin.status, 401);
+
+    const okLogin = await handleAdminApi(new Request('https://amyelectric.com/api/admin/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: SECRET }),
+    }), env);
+    assert.equal(okLogin.status, 200);
+    const setCookie = okLogin.headers.get('Set-Cookie') || '';
+    assert.match(setCookie, /amy_admin_session=\d+\.[a-f0-9]{64}/);
+    assert.match(setCookie, /HttpOnly/);
+    assert.match(setCookie, /SameSite=Strict/);
+    assert.match(setCookie, /Secure/);
+
+    const cookiePair = setCookie.split(';')[0];
+    const statsReq = new Request('https://amyelectric.com/api/admin/stats', {
+      headers: { Cookie: cookiePair },
+    });
+    assert.equal(await isAdminSession(statsReq, env), true);
+    const statsRes = await handleAdminApi(statsReq, env);
+    assert.equal(statsRes.status, 200);
+
+    const logoutRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/logout', {
+      method: 'POST',
+    }), env);
+    assert.equal(logoutRes.status, 200);
+    assert.match(logoutRes.headers.get('Set-Cookie') || '', /Max-Age=0/);
+  });
+
+  it('filters leads by segment, urgency, search query, and duplicate flag', async () => {
+    const db = crmStubDb({ leads: [{ id: 'lead_1', name: 'Jane', file_count: 2 }] });
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: db };
+    const res = await handleAdminApi(new Request(
+      'https://amyelectric.com/api/admin/leads?segment=commercial&urgency=emergency&q=burbank&include_duplicates=0&limit=25',
+      { headers: { Authorization: `Bearer ${SECRET}` } },
+    ), env);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.leads.length, 1);
+    const q = db.queries[0];
+    assert.match(q.sql, /segment = \?/);
+    assert.match(q.sql, /urgency = \?/);
+    assert.match(q.sql, /status != 'duplicate'/);
+    assert.match(q.sql, /LOWER\(name\) LIKE \?/);
+    assert.match(q.sql, /AS file_count/);
+    assert.ok(q.args.includes('%burbank%'));
+  });
+
+  it('returns lead detail with files and events, and 404 when missing', async () => {
+    const sampleLead = { id: 'lead_abc12345', name: 'Alex', status: 'new' };
+    const sampleFiles = [{ id: 'file_aabbccdd', filename: 'panel.jpg', content_type: 'image/jpeg', bytes: 1234 }];
+    const sampleEvents = [{ id: 'evt_1', event: 'crm_note', label: 'Amram', meta: '{"note":"Called"}' }];
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: crmStubDb({ lead: sampleLead, files: sampleFiles, events: sampleEvents }) };
+
+    const res = await handleAdminApi(new Request('https://amyelectric.com/api/admin/lead/lead_abc12345', {
+      headers: { Authorization: `Bearer ${SECRET}` },
+    }), env);
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.lead.id, 'lead_abc12345');
+    assert.equal(data.files.length, 1);
+    assert.equal(data.events.length, 1);
+
+    const missingEnv = { ADMIN_TOKEN: SECRET, CRM_DB: crmStubDb({ lead: null }) };
+    const notFound = await handleAdminApi(new Request('https://amyelectric.com/api/admin/lead/lead_missing1', {
+      headers: { Authorization: `Bearer ${SECRET}` },
+    }), missingEnv);
+    assert.equal(notFound.status, 404);
+  });
+
+  it('saves internal CRM notes into lead_events and rejects empty notes', async () => {
+    const db = crmStubDb({ lead: { id: 'lead_abc12345' } });
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: db };
+
+    const emptyRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/lead/lead_abc12345/notes', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note: '   ' }),
+    }), env);
+    assert.equal(emptyRes.status, 400);
+
+    const okRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/lead/lead_abc12345/notes', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note: 'Quoted $3,200 for 200A upgrade', author: 'Amram' }),
+    }), env);
+    assert.equal(okRes.status, 200);
+    const body = await okRes.json();
+    assert.equal(body.event.event, 'crm_note');
+    assert.equal(body.event.label, 'Amram');
+    assert.equal(db.writes.length, 1);
+    assert.match(db.writes[0].sql, /INSERT INTO lead_events/);
+  });
+
+  it('serves R2 files inline with sandbox CSP when inline=1', async () => {
+    const db = crmStubDb({
+      files: [{ id: 'file_11223344', r2_key: 'leads/panel.jpg', filename: 'panel.jpg', content_type: 'image/jpeg' }],
+    });
+    const r2 = { async get() { return { body: JPEG }; } };
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: db, LEAD_FILES: r2 };
+
+    const inlineRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/file/file_11223344?inline=1', {
+      headers: { Authorization: `Bearer ${SECRET}` },
+    }), env);
+    assert.equal(inlineRes.status, 200);
+    assert.match(inlineRes.headers.get('Content-Disposition') || '', /^inline;/);
+    assert.equal(inlineRes.headers.get('Content-Security-Policy'), 'sandbox');
+
+    const dlRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/file/file_11223344', {
+      headers: { Authorization: `Bearer ${SECRET}` },
+    }), env);
+    assert.equal(dlRes.status, 200);
+    assert.match(dlRes.headers.get('Content-Disposition') || '', /^attachment;/);
+  });
+
+  it('serves /admin login shell with noindex and zero embedded lead PII', async () => {
+    const res = await handleAdminPage();
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    const html = await res.text();
+    assert.match(html, /id="loginForm"/);
+    assert.match(html, /id="boardView"/);
+    assert.match(html, /id="drawerBackdrop"/);
+    assert.doesNotMatch(html, /\?token=/);
   });
 });

@@ -72,6 +72,7 @@ contact-enrich.js
 crm-cron.js
 crm-espocrm.js
 crm-handler.js
+crm-ui.js
 estimator-bundle.js
 estimator-handler.js
 gbp-agent.js

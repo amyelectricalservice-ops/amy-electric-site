@@ -20,6 +20,7 @@ import {
   buildLead, persistLead, linkFiles, recordEvent, markCrm,
   leadStats, sha256Hex, normalizePhone, normalizeEmail, scoreLead, uid,
 } from './lead-store.js';
+import { renderAdminPage } from './crm-ui.js';
 
 function R2(env) {
   return (env && (env.LEAD_FILES || env.BUCKET)) || null;
@@ -77,6 +78,69 @@ export function isAdmin(request, env) {
     }
   }
   return false;
+}
+
+const SESSION_COOKIE = 'amy_admin_session';
+const SESSION_TTL_SEC = 12 * 3600;
+
+function parseCookies(request) {
+  const raw = request.headers.get('Cookie') || '';
+  const out = {};
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k) out[k] = v;
+  }
+  return out;
+}
+
+async function hmacHex(secret, message) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey(
+    'raw', enc.encode(String(secret)),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
+  );
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(String(message)));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+export async function signSession(secret, nowMs = Date.now()) {
+  const exp = Math.floor(nowMs / 1000) + SESSION_TTL_SEC;
+  const sig = await hmacHex(secret, `amy-admin:${exp}`);
+  return `${exp}.${sig}`;
+}
+
+export async function verifySession(cookieValue, secret, nowMs = Date.now()) {
+  if (!cookieValue || !secret) return false;
+  const dot = cookieValue.indexOf('.');
+  if (dot <= 0) return false;
+  const expStr = cookieValue.slice(0, dot);
+  const sig = cookieValue.slice(dot + 1);
+  if (!/^\d+$/.test(expStr) || !/^[a-f0-9]{64}$/.test(sig)) return false;
+  const exp = Number(expStr);
+  if (!Number.isFinite(exp) || exp <= Math.floor(nowMs / 1000)) return false;
+  const expected = await hmacHex(secret, `amy-admin:${exp}`);
+  return timingSafeEqual(sig, expected);
+}
+
+export async function isAdminSession(request, env, nowMs = Date.now()) {
+  if (!env || !env.ADMIN_TOKEN) return false;
+  const cookies = parseCookies(request);
+  return verifySession(cookies[SESSION_COOKIE] || '', env.ADMIN_TOKEN, nowMs);
+}
+
+function sessionCookieHeader(value, isHttps, maxAge = SESSION_TTL_SEC) {
+  const parts = [
+    `${SESSION_COOKIE}=${value}`,
+    'Path=/',
+    'HttpOnly',
+    'SameSite=Strict',
+    `Max-Age=${maxAge}`,
+  ];
+  if (isHttps) parts.push('Secure');
+  return parts.join('; ');
 }
 
 function sniffType(bytes) {
@@ -366,9 +430,33 @@ function csvEscape(v) {
 }
 
 export async function handleAdminApi(request, env) {
-  if (!isAdmin(request, env)) return json({ success: false, message: 'Unauthorized' }, 401);
   const url = new URL(request.url);
   const path = url.pathname;
+  const isHttps = url.protocol === 'https:';
+
+  if (path === '/api/admin/session' && request.method === 'POST') {
+    if (!env || !env.ADMIN_TOKEN) return json({ success: false, message: 'Admin auth not configured' }, 503);
+    let b = {};
+    try { b = await request.json(); } catch { b = {}; }
+    const token = typeof b.token === 'string' ? b.token.trim() : '';
+    if (!token || !timingSafeEqual(token, env.ADMIN_TOKEN)) {
+      return json({ success: false, message: 'Invalid admin token' }, 401);
+    }
+    const cookieVal = await signSession(env.ADMIN_TOKEN);
+    return json({ success: true }, 200, {
+      'Set-Cookie': sessionCookieHeader(cookieVal, isHttps, SESSION_TTL_SEC),
+    });
+  }
+
+  if (path === '/api/admin/logout' && request.method === 'POST') {
+    return json({ success: true }, 200, {
+      'Set-Cookie': sessionCookieHeader('', isHttps, 0),
+    });
+  }
+
+  if (!isAdmin(request, env) && !(await isAdminSession(request, env))) {
+    return json({ success: false, message: 'Unauthorized' }, 401);
+  }
 
   if (path === '/api/admin/stats') {
     const days = Math.min(365, Math.max(1, Number(url.searchParams.get('days')) || 30));
@@ -380,6 +468,11 @@ export async function handleAdminApi(request, env) {
     const limit = Math.min(200, Math.max(1, Number(url.searchParams.get('limit')) || 50));
     const status = url.searchParams.get('status') || '';
     const crm = url.searchParams.get('crm') || '';
+    const segment = url.searchParams.get('segment') || '';
+    const urgency = url.searchParams.get('urgency') || '';
+    const q = (url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 120);
+    const includeDuplicates = url.searchParams.get('include_duplicates') !== '0';
+
     let rows;
     if (crm === 'pending') {
       // Anything not yet delivered to the CRM, oldest first so the local
@@ -389,14 +482,31 @@ export async function handleAdminApi(request, env) {
           WHERE crm_status IN ('pending','failed','skipped') AND duplicate_of = ''
           ORDER BY created_at ASC LIMIT ?`
       ).bind(limit).all();
-    } else if (status) {
-      rows = await DB(env).prepare(
-        `SELECT * FROM leads WHERE status = ? ORDER BY created_at DESC LIMIT ?`
-      ).bind(status, limit).all();
     } else {
+      const where = [];
+      const args = [];
+      if (status) { where.push('status = ?'); args.push(status); }
+      if (segment) { where.push('segment = ?'); args.push(segment); }
+      if (urgency) { where.push('urgency = ?'); args.push(urgency); }
+      if (!includeDuplicates && status !== 'duplicate') {
+        where.push("(duplicate_of = '' OR duplicate_of IS NULL) AND status != 'duplicate'");
+      }
+      if (q) {
+        const pat = `%${q}%`;
+        where.push(
+          "(LOWER(name) LIKE ? OR LOWER(phone) LIKE ? OR LOWER(COALESCE(email,'')) LIKE ? "
+          + "OR LOWER(COALESCE(city,'')) LIKE ? OR LOWER(COALESCE(service,'')) LIKE ? "
+          + "OR LOWER(COALESCE(message,'')) LIKE ?)"
+        );
+        args.push(pat, pat, pat, pat, pat, pat);
+      }
+      const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
       rows = await DB(env).prepare(
-        `SELECT * FROM leads ORDER BY created_at DESC LIMIT ?`
-      ).bind(limit).all();
+        `SELECT leads.*,
+                (SELECT COUNT(*) FROM lead_files lf WHERE lf.lead_id = leads.id AND lf.status != 'deleted') AS file_count
+           FROM leads ${clause}
+          ORDER BY created_at DESC LIMIT ?`
+      ).bind(...args, limit).all();
     }
     return json({ success: true, leads: (rows && rows.results) || [] });
   }
@@ -421,24 +531,77 @@ export async function handleAdminApi(request, env) {
     });
   }
 
-  if (path.startsWith('/api/admin/lead/') && !path.endsWith('/crm') && request.method === 'POST') {
+  if (path.startsWith('/api/admin/lead/') && !path.endsWith('/crm') && !path.endsWith('/notes') && request.method === 'GET') {
     if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
     const id = path.slice('/api/admin/lead/'.length);
+    if (!/^[a-zA-Z0-9_-]{4,64}$/.test(id)) return json({ success: false, message: 'Bad id' }, 400);
+    const lead = await DB(env).prepare('SELECT * FROM leads WHERE id = ?').bind(id).first();
+    if (!lead) return json({ success: false, message: 'Not found' }, 404);
+    const filesRes = await DB(env).prepare(
+      `SELECT id, filename, content_type, bytes, created_at
+         FROM lead_files WHERE lead_id = ? AND status != 'deleted' ORDER BY created_at ASC`
+    ).bind(id).all();
+    const eventsRes = await DB(env).prepare(
+      `SELECT id, event, label, page, meta, created_at
+         FROM lead_events WHERE lead_id = ? ORDER BY created_at DESC LIMIT 50`
+    ).bind(id).all();
+    return json({
+      success: true,
+      lead,
+      files: (filesRes && filesRes.results) || [],
+      events: (eventsRes && eventsRes.results) || [],
+    });
+  }
+
+  if (path.startsWith('/api/admin/lead/') && path.endsWith('/notes') && request.method === 'POST') {
+    if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
+    const id = path.slice('/api/admin/lead/'.length, -'/notes'.length);
+    if (!/^[a-zA-Z0-9_-]{4,64}$/.test(id)) return json({ success: false, message: 'Bad id' }, 400);
+    let b = {};
+    try { b = await request.json(); } catch { b = {}; }
+    const note = typeof b.note === 'string' ? b.note.trim().slice(0, 2000) : '';
+    if (!note) return json({ success: false, message: 'Note is required' }, 400);
+    const existing = await DB(env).prepare('SELECT id FROM leads WHERE id = ?').bind(id).first();
+    if (!existing) return json({ success: false, message: 'Not found' }, 404);
+    const author = typeof b.author === 'string' && b.author.trim() ? b.author.trim().slice(0, 80) : 'Admin';
+    const evtId = uid('evt');
+    const createdAt = new Date().toISOString();
+    const meta = JSON.stringify({ note });
+    await DB(env).prepare(
+      `INSERT INTO lead_events (id, lead_id, event, label, page, meta, created_at)
+       VALUES (?,?,?,?,?,?,?)`
+    ).bind(evtId, id, 'crm_note', author, '/admin', meta, createdAt).run();
+    return json({
+      success: true,
+      event: { id: evtId, lead_id: id, event: 'crm_note', label: author, page: '/admin', meta, created_at: createdAt },
+    });
+  }
+
+  if (path.startsWith('/api/admin/lead/') && !path.endsWith('/crm') && !path.endsWith('/notes') && request.method === 'POST') {
+    if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
+    const id = path.slice('/api/admin/lead/'.length);
+    if (!/^[a-zA-Z0-9_-]{4,64}$/.test(id)) return json({ success: false, message: 'Bad id' }, 400);
     let body = {};
     try { body = await request.json(); } catch { body = {}; }
     const allowed = ['status', 'owner', 'follow_up_at'];
     const pipelineStatuses = new Set(['new', 'contacted', 'qualified', 'quoted', 'won', 'lost', 'duplicate']);
     const sets = [];
     const vals = [];
+    const changed = {};
     for (const k of allowed) {
       if (typeof body[k] !== 'string') continue;
       if (k === 'status' && !pipelineStatuses.has(body[k])) continue;
-      sets.push(`${k} = ?`); vals.push(body[k].slice(0, 200));
+      const v = body[k].trim().slice(0, 200);
+      sets.push(`${k} = ?`); vals.push(v);
+      changed[k] = v;
     }
     if (!sets.length) return json({ success: false, message: 'Nothing to update' }, 400);
     sets.push('updated_at = ?'); vals.push(new Date().toISOString());
     await DB(env).prepare(`UPDATE leads SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, id).run();
-    return json({ success: true });
+    const summary = Object.entries(changed).map(([k, v]) => `${k}: ${v || 'cleared'}`).join(' · ');
+    await recordEvent(env, 'lead_updated', { leadId: id, label: summary, page: '/admin', meta: changed });
+    const updated = await DB(env).prepare('SELECT * FROM leads WHERE id = ?').bind(id).first();
+    return json({ success: true, lead: updated || null });
   }
 
   if (path.startsWith('/api/admin/lead/') && path.endsWith('/crm') && request.method === 'POST') {
@@ -515,14 +678,16 @@ export async function handleAdminApi(request, env) {
     if (!row) return json({ success: false, message: 'Not found' }, 404);
     const obj = await R2(env).get(row.r2_key);
     if (!obj) return json({ success: false, message: 'Object missing' }, 404);
-    return new Response(obj.body, {
-      headers: {
-        'Content-Type': row.content_type,
-        'Content-Disposition': `attachment; filename="${String(row.filename).replace(/"/g, '')}"`,
-        'Cache-Control': 'private, no-store',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    });
+    const inline = url.searchParams.get('inline') === '1';
+    const safeFilename = String(row.filename).replace(/"/g, '');
+    const headers = {
+      'Content-Type': row.content_type,
+      'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename="${safeFilename}"`,
+      'Cache-Control': 'private, no-store',
+      'X-Content-Type-Options': 'nosniff',
+    };
+    if (inline) headers['Content-Security-Policy'] = 'sandbox';
+    return new Response(obj.body, { headers });
   }
 
   if (path === '/api/admin/prospects') {
@@ -645,83 +810,13 @@ export async function weeklyReport(env, days = 7) {
 
 /* ------------------------------------------------------------ dashboard */
 
-const DASH_CSS = `
-:root{--navy:#0b1628;--navy2:#122040;--gold:#f5a623;--ink:#f4f1eb;--muted:#98a6b8;--line:#1e3055}
-*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--navy2);border-bottom:3px solid var(--line);padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-h1{font-size:20px;margin:0;letter-spacing:.02em}h1 span{color:var(--gold)}
-main{max-width:1200px;margin:0 auto;padding:24px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:26px}
-.card{background:var(--navy2);border:1px solid var(--line);border-radius:8px;padding:16px}
-.card b{display:block;font-size:28px;color:var(--gold);line-height:1.1}
-.card span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-table{width:100%;border-collapse:collapse;background:var(--navy2);border-radius:8px;overflow:hidden;font-size:14px}
-th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#0f1b31}
-tr:last-child td{border-bottom:none}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em}
-.hi{background:rgba(245,166,35,.18);color:var(--gold)}.mid{background:rgba(61,214,245,.15);color:#3dd6f5}.lo{background:rgba(152,166,184,.15);color:var(--muted)}
-a{color:var(--gold)}.muted{color:var(--muted);font-size:13px}
-`;
-
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
-}
-
-export async function handleAdminPage(request, env) {
-  if (!isAdmin(request, env)) {
-    return new Response('Unauthorized', {
-      status: 401,
-      headers: { 'WWW-Authenticate': 'Basic realm="AMY Electric admin"' },
-    });
-  }
-  const token = new URL(request.url).searchParams.get('token') || '';
-  const qs = token ? `?token=${encodeURIComponent(token)}` : '';
-  const stats = (await leadStats(env, 30)) || {};
-  const t = stats.totals || {};
-  let leads = [];
-  if (DB(env)) {
-    const rows = await DB(env).prepare(
-      'SELECT * FROM leads ORDER BY created_at DESC LIMIT 40'
-    ).all();
-    leads = rows.results || [];
-  }
-  const rows = leads.map((l) => {
-    const cls = Number(l.score) >= 70 ? 'hi' : Number(l.score) >= 45 ? 'mid' : 'lo';
-    return `<tr>
-      <td>${esc((l.created_at || '').slice(0, 16).replace('T', ' '))}</td>
-      <td>${esc(l.name)}<div class="muted">${esc(l.phone)}</div></td>
-      <td>${esc(l.service || '—')}<div class="muted">${esc(l.city || '')}</div></td>
-      <td><span class="pill ${cls}">${esc(l.score)}</span></td>
-      <td>${esc(l.segment)}<div class="muted">${esc(l.urgency)}</div></td>
-      <td>${esc(l.status)}</td>
-      <td>${esc(l.crm_status)}</td>
-      <td>${esc((l.source_page || '').slice(0, 40))}</td>
-    </tr>`;
-  }).join('');
-
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>AMY Electric — Leads</title>
-<style>${DASH_CSS}</style></head><body>
-<header><h1>AMY Electric <span>Lead Desk</span></h1>
-<div class="muted"><a href="/api/admin/leads.csv${qs}">Download CSV</a> · <a href="/api/admin/report${qs}">Weekly report JSON</a> · 30-day view</div></header>
-<main>
-<div class="cards">
-  <div class="card"><b>${Number(t.total) || 0}</b><span>Leads (30d)</span></div>
-  <div class="card"><b>${Number(t.commercial) || 0}</b><span>Commercial</span></div>
-  <div class="card"><b>${Number(t.emergency) || 0}</b><span>Emergency</span></div>
-  <div class="card"><b>${Math.round(Number(t.avg_score) || 0)}</b><span>Avg score</span></div>
-  <div class="card"><b>${Number(t.won) || 0}</b><span>Won</span></div>
-</div>
-<table><thead><tr><th>When</th><th>Contact</th><th>Project</th><th>Score</th><th>Type</th><th>Status</th><th>CRM</th><th>Source</th></tr></thead>
-<tbody>${rows || '<tr><td colspan="8" class="muted">No leads recorded yet.</td></tr>'}</tbody></table>
-<p class="muted">Uploaded photos and plans are downloadable from the lead record via the admin API.</p>
-</main></body></html>`;
-  return new Response(html, {
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+export async function handleAdminPage() {
+  return new Response(renderAdminPage(), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
   });
 }
 
