@@ -313,7 +313,7 @@ describe('CRM admin session & API', () => {
     const db = crmStubDb({ leads: [{ id: 'lead_1', name: 'Jane', file_count: 2 }] });
     const env = { ADMIN_TOKEN: SECRET, CRM_DB: db };
     const res = await handleAdminApi(new Request(
-      'https://amyelectric.com/api/admin/leads?segment=commercial&urgency=emergency&q=burbank&include_duplicates=0&limit=25',
+      'https://amyelectric.com/api/admin/leads?segment=commercial&urgency=emergency&source=website&q=burbank&include_duplicates=0&limit=25',
       { headers: { Authorization: `Bearer ${SECRET}` } },
     ), env);
     assert.equal(res.status, 200);
@@ -322,10 +322,18 @@ describe('CRM admin session & API', () => {
     const q = db.queries[0];
     assert.match(q.sql, /segment = \?/);
     assert.match(q.sql, /urgency = \?/);
+    assert.match(q.sql, /NOT LIKE 'email:%'/);
     assert.match(q.sql, /status != 'duplicate'/);
     assert.match(q.sql, /LOWER\(name\) LIKE \?/);
     assert.match(q.sql, /AS file_count/);
     assert.ok(q.args.includes('%burbank%'));
+
+    const emailRes = await handleAdminApi(new Request(
+      'https://amyelectric.com/api/admin/leads?source=email',
+      { headers: { Authorization: `Bearer ${SECRET}` } },
+    ), env);
+    assert.equal(emailRes.status, 200);
+    assert.match(db.queries[1].sql, /source_page LIKE 'email:%'/);
   });
 
   it('returns lead detail with files and events, and 404 when missing', async () => {

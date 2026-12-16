@@ -474,6 +474,7 @@ export async function handleAdminApi(request, env) {
     const crm = url.searchParams.get('crm') || '';
     const segment = url.searchParams.get('segment') || '';
     const urgency = url.searchParams.get('urgency') || '';
+    const source = url.searchParams.get('source') || '';
     const q = (url.searchParams.get('q') || '').trim().toLowerCase().slice(0, 120);
     const includeDuplicates = url.searchParams.get('include_duplicates') !== '0';
 
@@ -492,6 +493,11 @@ export async function handleAdminApi(request, env) {
       if (status) { where.push('status = ?'); args.push(status); }
       if (segment) { where.push('segment = ?'); args.push(segment); }
       if (urgency) { where.push('urgency = ?'); args.push(urgency); }
+      if (source === 'website') {
+        where.push("(source_page IS NULL OR source_page NOT LIKE 'email:%')");
+      } else if (source === 'email') {
+        where.push("source_page LIKE 'email:%'");
+      }
       if (!includeDuplicates && status !== 'duplicate') {
         where.push("(duplicate_of = '' OR duplicate_of IS NULL) AND status != 'duplicate'");
       }
@@ -517,10 +523,16 @@ export async function handleAdminApi(request, env) {
 
   if (path === '/api/admin/leads.csv') {
     if (!DB(env)) return new Response('id\n', { headers: { 'Content-Type': 'text/csv' } });
+    const source = url.searchParams.get('source') || '';
+    const whereSql = source === 'website'
+      ? "WHERE (source_page IS NULL OR source_page NOT LIKE 'email:%')"
+      : source === 'email'
+        ? "WHERE source_page LIKE 'email:%'"
+        : '';
     const rows = await DB(env).prepare(
       `SELECT id, created_at, name, phone, email, city, service, segment, urgency, score,
               status, source_page, utm_source, utm_campaign, crm_status, duplicate_of
-         FROM leads ORDER BY created_at DESC LIMIT 5000`
+         FROM leads ${whereSql} ORDER BY created_at DESC LIMIT 5000`
     ).all();
     const cols = ['id', 'created_at', 'name', 'phone', 'email', 'city', 'service', 'segment',
       'urgency', 'score', 'status', 'source_page', 'utm_source', 'utm_campaign', 'crm_status', 'duplicate_of'];

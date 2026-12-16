@@ -84,6 +84,13 @@ button{cursor:pointer}
 .urg-planning{background:rgba(152,166,184,.14);color:var(--muted)}
 .seg-commercial{background:rgba(167,139,250,.18);color:#c4b5fd}
 .seg-residential{background:rgba(152,166,184,.12);color:var(--muted)}
+.src-website{background:var(--cyan-dim);color:var(--cyan)}
+.src-email{background:var(--gold-dim);color:var(--gold)}
+.source-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.source-tab{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--navy2);color:var(--muted);font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.source-tab:hover{border-color:var(--gold);color:var(--ink)}
+.source-tab.active{background:var(--navy3);border-color:var(--gold);color:var(--ink);box-shadow:0 0 0 1px rgba(245,166,35,.35)}
+.source-tab .cnt{background:var(--navy);color:var(--gold);padding:2px 8px;border-radius:999px;font-size:11px}
 .photo-badge{background:rgba(52,211,153,.16);color:var(--ok);font-size:11px;padding:2px 7px;border-radius:999px;font-weight:700}
 .overdue{color:#ff8693;font-weight:700}
 
@@ -267,7 +274,7 @@ const CRM_JS = `
     estimates: [],
     catalog: [],
     stats: null,
-    filters: { status: '', segment: '', urgency: '', q: '', hideDuplicates: true },
+    filters: { source: '', status: '', segment: '', urgency: '', q: '', hideDuplicates: true },
     activeLeadId: null,
     activeDetail: null,
     dragLeadId: null,
@@ -372,10 +379,49 @@ const CRM_JS = `
     $('kpiCardWon').classList.toggle('active', state.filters.status === 'won');
   }
 
-  function renderStatusTabs() {
-    const counts = { '': state.leads.length };
-    for (const s of STATUSES) counts[s] = 0;
+  function leadChannel(l) {
+    return String((l && l.source_page) || '').startsWith('email:') ? 'email' : 'website';
+  }
+
+  function sourceBadgeHtml(l) {
+    const ch = leadChannel(l);
+    return ch === 'email'
+      ? '<span class="pill src-email">Email</span>'
+      : '<span class="pill src-website">Website</span>';
+  }
+
+  function renderSourceTabs() {
+    let web = 0;
+    let email = 0;
     for (const l of state.leads) {
+      if (state.filters.hideDuplicates && (l.status === 'duplicate' || l.duplicate_of)) continue;
+      if (leadChannel(l) === 'email') email += 1;
+      else web += 1;
+    }
+    const items = [
+      { key: '', label: 'All Sources', count: web + email },
+      { key: 'website', label: 'Website Leads', count: web },
+      { key: 'email', label: 'Email Leads (info@)', count: email },
+    ];
+    $('sourceTabs').innerHTML = items.map((it) =>
+      '<button type="button" class="source-tab' + (state.filters.source === it.key ? ' active' : '') + '" data-source="' + it.key + '">'
+      + esc(it.label) + ' <span class="cnt">' + it.count + '</span></button>'
+    ).join('');
+    const csvLink = $('csvExportLink');
+    if (csvLink) {
+      csvLink.href = state.filters.source ? ('/api/admin/leads.csv?source=' + encodeURIComponent(state.filters.source)) : '/api/admin/leads.csv';
+    }
+  }
+
+  function renderStatusTabs() {
+    const scoped = state.leads.filter((l) => {
+      if (state.filters.source && leadChannel(l) !== state.filters.source) return false;
+      if (state.filters.hideDuplicates && !state.filters.status && (l.status === 'duplicate' || l.duplicate_of)) return false;
+      return true;
+    });
+    const counts = { '': scoped.length };
+    for (const s of STATUSES) counts[s] = 0;
+    for (const l of scoped) {
       const c = canonicalStatus(l.status);
       if (counts[c] != null) counts[c] += 1;
     }
@@ -388,6 +434,7 @@ const CRM_JS = `
 
   function filteredLeads() {
     return state.leads.filter((l) => {
+      if (state.filters.source && leadChannel(l) !== state.filters.source) return false;
       if (state.filters.status && canonicalStatus(l.status) !== state.filters.status) return false;
       if (state.filters.segment && l.segment !== state.filters.segment) return false;
       if (state.filters.urgency && l.urgency !== state.filters.urgency) return false;
@@ -438,7 +485,8 @@ const CRM_JS = `
         + '<span class="pill urg-' + esc(l.urgency) + '">' + esc(l.urgency) + '</span></td>'
         + '<td data-label="Status"><select class="inline-status" data-inline-status="' + esc(l.id) + '" aria-label="Pipeline status">' + opts + '</select>' + stepMeta + '</td>'
         + '<td data-label="Follow-up">' + fmtFollowUp(l.follow_up_at) + '</td>'
-        + '<td data-label="Source" class="muted">' + esc((l.source_page || '/').slice(0, 34)) + '</td>'
+        + '<td data-label="Source">' + sourceBadgeHtml(l)
+        + '<div class="cell-sub">' + esc(String(l.source_page || '/').replace(/^email:/, '').slice(0, 34)) + '</div></td>'
         + '</tr>';
     }).join('');
     wrap.innerHTML = '<div class="table-wrap"><table><thead><tr>'
@@ -463,6 +511,7 @@ const CRM_JS = `
           + '<span class="pill ' + scoreClass(l.score) + '">' + esc(l.score) + '</span></div>'
           + '<div class="muted">' + esc(serviceLabel(l.service)) + (l.city ? ' · ' + esc(l.city) : '') + '</div>'
           + '<div class="kcard-meta">'
+          + sourceBadgeHtml(l)
           + '<span class="pill urg-' + esc(l.urgency) + '">' + esc(l.urgency) + '</span>'
           + '<span class="pill seg-' + esc(l.segment) + '">' + esc(l.segment) + '</span>'
           + photos + '</div>'
@@ -522,6 +571,7 @@ const CRM_JS = `
 
   function render() {
     renderKpis();
+    renderSourceTabs();
     renderStatusTabs();
     const list = filteredLeads();
     $('tableView').classList.toggle('hidden', state.view !== 'table');
@@ -529,6 +579,7 @@ const CRM_JS = `
     $('estimatesView').classList.toggle('hidden', state.view !== 'estimates');
     const isEstView = state.view === 'estimates';
     document.querySelector('.kpis').classList.toggle('hidden', isEstView);
+    $('sourceTabs').classList.toggle('hidden', isEstView);
     document.querySelector('.filters').classList.toggle('hidden', isEstView);
     $('btnViewTable').classList.toggle('active', state.view === 'table');
     $('btnViewBoard').classList.toggle('active', state.view === 'board');
@@ -951,6 +1002,13 @@ const CRM_JS = `
   $('urgFilter').addEventListener('change', (e) => { state.filters.urgency = e.target.value; render(); });
   $('hideDupes').addEventListener('change', (e) => { state.filters.hideDuplicates = e.target.checked; loadData().catch(() => {}); });
 
+  $('sourceTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-source]');
+    if (!btn) return;
+    state.filters.source = btn.getAttribute('data-source') || '';
+    render();
+  });
+
   $('statusTabs').addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-status]');
     if (!btn) return;
@@ -1288,7 +1346,7 @@ export function renderAdminPage() {
         <button id="btnViewBoard" type="button">Board</button>
         <button id="btnViewEstimates" type="button">Estimates</button>
       </div>
-      <a href="/api/admin/leads.csv" class="btn btn-sm btn-ghost">CSV</a>
+      <a id="csvExportLink" href="/api/admin/leads.csv" class="btn btn-sm btn-ghost">CSV</a>
       <button id="btnRefresh" type="button" class="btn btn-sm">Refresh</button>
       <button id="btnLogout" type="button" class="btn btn-sm btn-ghost">Sign Out</button>
     </div>
@@ -1302,6 +1360,8 @@ export function renderAdminPage() {
       <div class="kpi"><b id="kpiScore">0</b><span>Avg Score</span></div>
       <button type="button" id="kpiCardWon" class="kpi"><b id="kpiWon">0</b><span>Won</span></button>
     </section>
+
+    <section id="sourceTabs" class="source-tabs" aria-label="Lead source filter"></section>
 
     <section class="filters" aria-label="Filters">
       <div id="statusTabs" class="status-tabs"></div>
