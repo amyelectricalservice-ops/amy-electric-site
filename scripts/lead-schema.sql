@@ -179,3 +179,26 @@ CREATE TABLE IF NOT EXISTS crm_estimates (
 
 CREATE INDEX IF NOT EXISTS idx_crm_estimates_lead ON crm_estimates(lead_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_crm_estimates_token ON crm_estimates(public_token);
+
+-- Reusable line-item catalog for the Joist-style Estimate Builder.
+CREATE TABLE IF NOT EXISTS estimate_catalog (
+  id          TEXT PRIMARY KEY,
+  category    TEXT NOT NULL DEFAULT 'general',
+  description TEXT NOT NULL,
+  detail      TEXT,
+  unit_price  REAL NOT NULL DEFAULT 0,
+  created_at  TEXT NOT NULL,
+  updated_at  TEXT NOT NULL
+);
+
+INSERT OR IGNORE INTO estimate_catalog (id, category, description, detail, unit_price, created_at, updated_at) VALUES
+  ('cat_panel_200a', 'panel', '200A Main Service Panel Upgrade', 'Furnish and install new 200A UL-listed copper-bus main panel, new circuit breakers, grounding electrodes & bonding, circuit directory labeling, and testing.', 3500, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_panel_zinsco', 'panel', 'Zinsco / FPE Breaker Panel Replacement (100A/125A)', 'Remove hazardous Zinsco or Federal Pacific panel, furnish & install new UL-listed copper-bus breaker panel with new breakers, circuit labeling, grounding verification, and safety testing.', 2250, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_subpanel_100a', 'panel', '100A Garage / Back-to-Back Subpanel', 'Furnish and install 100A subpanel with feeder, breaker, ground/neutral separation, and labeling.', 1450, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_ev_tesla', 'ev', 'Tesla Wall Connector Installation (Level 2)', 'Furnish and install dedicated 60A 240V EV circuit, mount customer-supplied Tesla Wall Connector, configure ampacity, and test.', 850, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_ev_nema1450', 'ev', 'NEMA 14-50 EV Outlet Installation (50A)', 'Furnish and install dedicated 50A 240V circuit with commercial-grade Hubbell/Bryant NEMA 14-50 receptacle and GFCI breaker per NEC 625.', 500, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_ev_hardwired', 'ev', 'Hardwired J1772 / Universal Level 2 EVSE', 'Furnish and install dedicated 240V EV circuit, mount & hardwire customer-supplied EVSE, and test.', 850, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_permit_ladbs', 'permit', 'LADBS Electrical Permit, Inspection & Insurance Docs', 'Obtain electrical permit, schedule city inspection, and provide before/after photos, signed permit card, and licensed C-10 invoice for insurance compliance.', 450, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_hoa_coi', 'permit', 'Building / HOA Shutoff Coordination & COI', 'Coordinate shutoff window with building management/HOA and provide Certificate of Insurance (COI).', 150, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_circuit_20a', 'circuits', 'Dedicated 20A / 120V Branch Circuit', 'Run new dedicated 20A 12AWG copper circuit from panel to equipment location with breaker and receptacle.', 450, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z'),
+  ('cat_diag_repair', 'repair', 'Electrical Troubleshooting & Diagnostic', 'Licensed C-10 diagnostic, circuit tracing, thermal/voltage testing, and written repair recommendation.', 195, '2026-12-16T00:00:00Z', '2026-12-16T00:00:00Z');
