@@ -1,6 +1,12 @@
 {
   "version": 1,
   "skills": {
+    "amy-local-seo-audit": {
+      "source": "local",
+      "sourceType": "local",
+      "skillPath": ".agents/skills/amy-local-seo-audit/SKILL.md",
+      "computedHash": "78fcd3e6087ced9ff2d2b22ca690fbb6d2e1f83c74c20e410705efa1ed029fc2"
+    },
     "cf-cli": {
       "source": "cloudflare/skills",
       "sourceType": "github",
