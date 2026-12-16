@@ -71,6 +71,75 @@ export function buildJoistEmailText(est, origin = 'https://amyelectric.com') {
   ].join('\n');
 }
 
+export function buildApprovalClientEmail(est, signer, origin = 'https://amyelectric.com') {
+  const link = `${origin.replace(/\/$/, '')}/quote/${est.public_token}`;
+  const approvedDate = (est.approved_at || new Date().toISOString()).slice(0, 10);
+  const total = fmtUsd(est.total_cents);
+  let items = [];
+  try { items = JSON.parse(est.items_json || '[]'); } catch { items = []; }
+  const scopeLines = items.map((it) => `- ${it.description}: ${fmtUsd(Math.round((Number(it.qty) || 1) * (Number(it.unit_price) || 0) * 100))}`).join('\n');
+  const subject = `Approved Estimate #${est.estimate_num} — AMY Electric`;
+  const text = [
+    `Hi ${est.client_name || signer || 'there'},`,
+    '',
+    `Thank you for approving Estimate #${est.estimate_num} for ${est.project_title || 'your electrical project'}.`,
+    '',
+    `Approved By: ${signer || est.client_name}`,
+    `Date: ${approvedDate}`,
+    `Approved Total: ${total}`,
+    '',
+    scopeLines ? `Scope Summary:\n${scopeLines}\n` : '',
+    `View or print your approved estimate anytime:`,
+    link,
+    '',
+    'We will reach out shortly to confirm your installation schedule. If you need anything sooner, call or text (818) 302-5614.',
+    '',
+    'Thank you,',
+    'Amram Edry',
+    'AMY Electric · CA C-10 #981578 · EVITP #4051604',
+    '(818) 302-5614 · amyelectric.com',
+  ].filter((l) => l !== null).join('\n');
+  const html = `<div style="font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:600px;color:#1b2434;line-height:1.55">
+    <div style="background:#0b1628;color:#fff;padding:18px 22px;border-bottom:4px solid #f5a623;border-radius:8px 8px 0 0">
+      <strong style="font-size:18px">AMY <span style="color:#f5a623">Electric</span></strong> · Estimate #${esc(est.estimate_num)} Approved
+    </div>
+    <div style="padding:20px 22px;border:1px solid #dce3ef;border-top:none;border-radius:0 0 8px 8px;background:#fff">
+      <p>Hi ${esc(est.client_name || signer || 'there')},</p>
+      <p>Thank you for approving <strong>Estimate #${esc(est.estimate_num)}</strong> for <strong>${esc(est.project_title || 'your electrical project')}</strong>.</p>
+      <p style="background:#f0fdf4;border:1px solid #86efac;padding:12px 14px;border-radius:8px">
+        <strong>Approved By:</strong> ${esc(signer || est.client_name)}<br>
+        <strong>Date:</strong> ${esc(approvedDate)}<br>
+        <strong>Total:</strong> ${esc(total)}
+      </p>
+      <p><a href="${esc(link)}" style="display:inline-block;background:#f5a623;color:#0b1628;font-weight:700;padding:10px 18px;border-radius:8px;text-decoration:none">View / Print Approved Estimate</a></p>
+      <p style="color:#5b677d;font-size:13px">We will contact you shortly to confirm scheduling. Questions? Call or text (818) 302-5614.<br>AMY Electric · CA C-10 #981578 · EVITP #4051604</p>
+    </div>
+  </div>`;
+  return { subject, text, html };
+}
+
+export function buildApprovalAlertEmail(est, signer, origin = 'https://amyelectric.com') {
+  const link = `${origin.replace(/\/$/, '')}/quote/${est.public_token}`;
+  const adminLink = `${origin.replace(/\/$/, '')}/admin${est.lead_id ? `?lead=${encodeURIComponent(est.lead_id)}` : ''}`;
+  const total = fmtUsd(est.total_cents);
+  const subject = `[APPROVED] Estimate #${est.estimate_num} — ${est.client_name} (${total})`;
+  const text = [
+    `Estimate #${est.estimate_num} has been APPROVED online and saved to the jobs database.`,
+    '',
+    `Client: ${est.client_name}`,
+    `Signed By: ${signer}`,
+    `Email: ${est.client_email || '—'}`,
+    `Phone: ${est.client_phone || '—'}`,
+    `Address: ${est.client_address || '—'}`,
+    `Project: ${est.project_title}`,
+    `Total: ${total}`,
+    '',
+    `Estimate link: ${link}`,
+    `Open in CRM: ${adminLink}`,
+  ].join('\n');
+  return { subject, text };
+}
+
 const EST_CSS = `
 :root{--navy:#0b1628;--navy2:#132347;--gold:#f5a623;--ink:#1b2434;--muted:#5b677d;--line:#dce3ef;--bg:#f1f4f9;--ok:#0f9d58}
 *{box-sizing:border-box}
@@ -78,7 +147,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-ap
 .bar{background:var(--navy);color:#fff;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
 .bar-brand{font-weight:800;font-size:16px;letter-spacing:.02em}.bar-brand span{color:var(--gold)}
 .bar-actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none}
 .btn:hover{border-color:var(--gold)}
 .btn-gold{background:var(--gold);border-color:var(--gold);color:#0b1628}
 .btn-gold:hover{background:#ffba42}
@@ -118,11 +187,18 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 .approve-row input{flex:1;min-width:220px;min-height:44px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
 .foot{padding:16px 32px;background:#f8fafd;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media (max-width:680px){
+  .bar{position:static;padding:10px 14px}
   .head,.body,.foot{padding:20px 16px}
   .meta{text-align:left}
   .info-grid{grid-template-columns:1fr}
   .sheet{margin:0;border-radius:0;border:none}
-  th,td{padding:10px 6px;font-size:13.5px}
+  .table-scroll{overflow-x:visible}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tbody tr{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:#fcfdff}
+  td{padding:4px 0;border:none;text-align:left!important;white-space:normal!important}
+  td.r{display:flex;justify-content:space-between;font-size:13.5px}
+  td.r::before{content:attr(data-label);color:var(--muted);font-weight:600}
 }
 @media print{
   body{background:#fff}
@@ -146,9 +222,9 @@ export function renderClientEstimatePage(est, { isAdmin = false } = {}) {
     const lineCents = Math.round(qty * rate * 100);
     return `<tr>
       <td><div class="item-desc">${esc(it.description)}</div>${it.detail ? `<div class="item-det">${esc(it.detail)}</div>` : ''}</td>
-      <td class="r">${esc(qty)}</td>
-      <td class="r">${esc(fmtUsd(Math.round(rate * 100)))}</td>
-      <td class="r"><strong>${esc(fmtUsd(lineCents))}</strong></td>
+      <td class="r" data-label="Qty">${esc(qty)}</td>
+      <td class="r" data-label="Rate">${esc(fmtUsd(Math.round(rate * 100)))}</td>
+      <td class="r" data-label="Amount"><strong>${esc(fmtUsd(lineCents))}</strong></td>
     </tr>`;
   }).join('');
 
@@ -159,10 +235,11 @@ export function renderClientEstimatePage(est, { isAdmin = false } = {}) {
     ? `<div class="tot-row dep"><span>Deposit Due Upon Approval</span><span>${esc(fmtUsd(est.deposit_cents))}</span></div>`
     : '';
 
+  const approvedDate = (est.approved_at || '').slice(0, 10);
   const approveHtml = isApproved
     ? `<div class="approve-box done">
          <strong>Estimate Approved</strong>
-         <p style="margin:6px 0 0;font-size:14px">Approved by <strong>${esc(est.approved_by || est.client_name)}</strong> on ${esc((est.approved_at || '').slice(0, 10))}. We will reach out shortly to confirm your installation date.</p>
+         <p style="margin:6px 0 0;font-size:14px">Approved by <strong>${esc(est.approved_by || est.client_name)}</strong>${approvedDate ? ` on ${esc(approvedDate)}` : ''}. We will reach out shortly to confirm your installation date.</p>
        </div>`
     : `<div id="approveBox" class="approve-box no-print">
          <strong>Ready to move forward?</strong>

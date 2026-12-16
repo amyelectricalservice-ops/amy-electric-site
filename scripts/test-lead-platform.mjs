@@ -481,6 +481,8 @@ describe('CRM admin session & API', () => {
     assert.doesNotMatch(viewHtml, /Edit Estimate/);
     assert.ok(db.writes.some((w) => /UPDATE leads SET estimate_json = \?/.test(w.sql)));
 
+    const sentEmails = [];
+    env.EMAIL = { async send(msg) { sentEmails.push(msg); } };
     const approveRes = await handlePublicEstimate(new Request(`${created.share_url}/approve`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -489,7 +491,11 @@ describe('CRM admin session & API', () => {
     assert.equal(approveRes.status, 200);
     const approved = await approveRes.json();
     assert.equal(approved.success, true);
-    assert.ok(db.writes.some((w) => /UPDATE leads SET status = 'won'/.test(w.sql)));
+    assert.ok(approved.job_id && approved.job_id.startsWith('job_'));
+    assert.ok(db.writes.some((w) => /INSERT INTO jobs/.test(w.sql)));
+    assert.ok(db.writes.some((w) => /UPDATE leads SET status = 'won', crm_status = 'pending'/.test(w.sql)));
+    assert.equal(sentEmails.length, 1);
+    assert.match(sentEmails[0].subject, /\[APPROVED\] Estimate #25756/);
 
     const delRes = await handleAdminApi(new Request(`https://amyelectric.com/api/admin/estimates/${created.estimate.id}`, {
       method: 'DELETE',
