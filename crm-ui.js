@@ -7,6 +7,7 @@
 
 const CRM_CSS = `
 :root{
+  color-scheme:dark;
   --navy:#0b1628;--navy2:#122040;--navy3:#182b52;--gold:#f5a623;--gold-dim:rgba(245,166,35,.16);
   --ink:#f4f1eb;--muted:#98a6b8;--line:#22365d;--danger:#ff5c6c;--danger-dim:rgba(255,92,108,.16);
   --cyan:#3dd6f5;--cyan-dim:rgba(61,214,245,.15);--ok:#34d399;--ok-dim:rgba(52,211,153,.16);
@@ -96,16 +97,16 @@ tbody tr:hover{background:rgba(245,166,35,.06)}
 tbody tr:last-child td{border-bottom:none}
 .inline-status{min-height:34px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font-size:13px}
 .cell-title{font-weight:600;color:var(--ink)}
-.cell-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.cell-sub{font-size:12px;color:var(--muted);margin-top:2px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty-state{padding:42px 20px;text-align:center;color:var(--muted)}
 
 /* Kanban board */
-.board{display:grid;grid-template-columns:repeat(6,minmax(240px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(6,minmax(195px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px;align-items:start}
 .col{background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);min-height:260px;display:flex;flex-direction:column}
 .col.drag-over{border-color:var(--gold);background:rgba(245,166,35,.07)}
 .col-head{padding:12px 12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .col-head .cnt{background:var(--navy);color:var(--gold);padding:2px 8px;border-radius:999px;font-size:12px}
-.col-body{padding:10px;display:flex;flex-direction:column;gap:10px;flex:1}
+.col-body{padding:10px;display:flex;flex-direction:column;gap:10px;flex:1;max-height:70vh;overflow-y:auto}
 .kcard{background:var(--navy);border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;transition:border-color .15s,transform .1s}
 .kcard:hover{border-color:var(--gold)}
 .kcard.dragging{opacity:.45}
@@ -176,7 +177,8 @@ tbody tr:last-child td{border-bottom:none}
 .est-summary{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--navy);border:1px solid var(--gold);border-radius:8px;font-size:16px;font-weight:700}
 .est-summary b{font-size:22px;color:var(--gold)}
 @media (max-width:640px){
-  .est-item-top{grid-template-columns:1fr 64px 92px 36px}
+  .est-item-top{grid-template-columns:80px 1fr 44px}
+  .est-item-top .est-desc{grid-column:1/-1}
 }
 
 /* Toast */
@@ -346,6 +348,22 @@ const CRM_JS = `
     });
   }
 
+  function formatMessagePreview(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const idx = s.indexOf('{');
+    if (idx >= 0 && idx < 40) {
+      try {
+        const obj = JSON.parse(s.slice(idx));
+        if (obj && typeof obj === 'object') {
+          const parts = [obj.service, obj.summary, obj.city, obj.range].filter(Boolean);
+          if (parts.length) return parts.join(' · ');
+        }
+      } catch {}
+    }
+    return s;
+  }
+
   function renderTable(list) {
     const wrap = $('tableView');
     if (!list.length) {
@@ -355,12 +373,13 @@ const CRM_JS = `
     const rows = list.map((l) => {
       const photos = Number(l.file_count) > 0 ? ' <span class="photo-badge">' + Number(l.file_count) + ' file' + (Number(l.file_count) > 1 ? 's' : '') + '</span>' : '';
       const opts = ALL_STATUSES.map((s) => '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + s + '</option>').join('');
+      const preview = formatMessagePreview(l.message);
       return '<tr data-id="' + esc(l.id) + '">'
         + '<td data-label="When">' + esc(fmtWhen(l.created_at)) + '</td>'
         + '<td class="col-primary"><div class="cell-title">' + esc(l.name || 'Unnamed') + '</div>'
         + '<div class="cell-sub">' + esc(l.phone || '—') + (l.city ? ' · ' + esc(l.city) : '') + '</div></td>'
-        + '<td data-label="Project"><div>' + esc(l.service || 'General') + photos + '</div>'
-        + '<div class="cell-sub">' + esc((l.message || '').slice(0, 64)) + '</div></td>'
+        + '<td data-label="Project"><div>' + esc(serviceLabel(l.service)) + photos + '</div>'
+        + '<div class="cell-sub" title="' + esc(preview) + '">' + esc(preview) + '</div></td>'
         + '<td data-label="Score"><span class="pill ' + scoreClass(l.score) + '">' + esc(l.score) + '</span></td>'
         + '<td data-label="Type"><span class="pill seg-' + esc(l.segment) + '">' + esc(l.segment) + '</span> '
         + '<span class="pill urg-' + esc(l.urgency) + '">' + esc(l.urgency) + '</span></td>'
@@ -454,6 +473,9 @@ const CRM_JS = `
     $('tableView').classList.toggle('hidden', state.view !== 'table');
     $('boardView').classList.toggle('hidden', state.view !== 'board');
     $('estimatesView').classList.toggle('hidden', state.view !== 'estimates');
+    const isEstView = state.view === 'estimates';
+    document.querySelector('.kpis').classList.toggle('hidden', isEstView);
+    document.querySelector('.filters').classList.toggle('hidden', isEstView);
     $('btnViewTable').classList.toggle('active', state.view === 'table');
     $('btnViewBoard').classList.toggle('active', state.view === 'board');
     $('btnViewEstimates').classList.toggle('active', state.view === 'estimates');
@@ -796,6 +818,7 @@ const CRM_JS = `
     }
     renderEstItems();
     $('estModalBackdrop').classList.remove('hidden');
+    $('estForm').scrollTop = 0;
   }
 
   function closeEstModal() {

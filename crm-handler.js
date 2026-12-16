@@ -21,7 +21,10 @@ import {
   leadStats, sha256Hex, normalizePhone, normalizeEmail, scoreLead, uid,
 } from './lead-store.js';
 import { renderAdminPage } from './crm-ui.js';
-import { computeEstimateTotals, renderClientEstimatePage, buildJoistEmailText } from './estimate-view.js';
+import {
+  computeEstimateTotals, renderClientEstimatePage, buildJoistEmailText,
+  buildApprovalClientEmail, buildApprovalAlertEmail,
+} from './estimate-view.js';
 
 function R2(env) {
   return (env && (env.LEAD_FILES || env.BUCKET)) || null;
@@ -675,6 +678,12 @@ export async function handleAdminApi(request, env) {
     return json({ success: true });
   }
 
+  if (path === '/api/admin/jobs' && request.method === 'GET') {
+    if (!DB(env)) return json({ success: true, jobs: [] });
+    const rows = await DB(env).prepare('SELECT * FROM jobs ORDER BY created_at DESC LIMIT 100').all();
+    return json({ success: true, jobs: (rows && rows.results) || [] });
+  }
+
   if (path === '/api/admin/jobs' && request.method === 'POST') {
     let b = {};
     try { b = await request.json(); } catch { b = {}; }
@@ -864,27 +873,31 @@ export async function handleAdminApi(request, env) {
       const itemsJson = JSON.stringify(calc.items);
 
       let est = null;
+      let newlyApproved = false;
       if (b.id && /^est_[a-zA-Z0-9_-]{4,40}$/.test(String(b.id))) {
         const existing = await DB(env).prepare('SELECT * FROM crm_estimates WHERE id = ?').bind(b.id).first();
         if (existing) {
+          const approvedBy = status === 'approved' ? (existing.approved_by || clientName) : existing.approved_by;
+          const approvedAt = status === 'approved' ? (existing.approved_at || now) : existing.approved_at;
+          newlyApproved = status === 'approved' && existing.status !== 'approved';
           await DB(env).prepare(
             `UPDATE crm_estimates
                 SET updated_at = ?, expires_at = ?, status = ?, client_name = ?, client_email = ?,
                     client_phone = ?, client_address = ?, project_title = ?, items_json = ?,
                     subtotal_cents = ?, tax_rate = ?, tax_cents = ?, total_cents = ?,
-                    deposit_cents = ?, notes = ?, terms = ?
+                    deposit_cents = ?, notes = ?, terms = ?, approved_by = ?, approved_at = ?
               WHERE id = ?`
           ).bind(
             now, expiresAt, status, clientName, clientEmail, clientPhone, clientAddress,
             projectTitle, itemsJson, calc.subtotalCents, calc.taxRate, calc.taxCents,
-            calc.totalCents, calc.depositCents, notes, terms, existing.id,
+            calc.totalCents, calc.depositCents, notes, terms, approvedBy || null, approvedAt || null, existing.id,
           ).run();
           est = {
             ...existing, updated_at: now, expires_at: expiresAt, status, client_name: clientName,
             client_email: clientEmail, client_phone: clientPhone, client_address: clientAddress,
             project_title: projectTitle, items_json: itemsJson, subtotal_cents: calc.subtotalCents,
             tax_rate: calc.taxRate, tax_cents: calc.taxCents, total_cents: calc.totalCents,
-            deposit_cents: calc.depositCents, notes, terms,
+            deposit_cents: calc.depositCents, notes, terms, approved_by: approvedBy || null, approved_at: approvedAt || null,
           };
           if (leadId) {
             await recordEvent(env, 'estimate_updated', {
@@ -900,17 +913,21 @@ export async function handleAdminApi(request, env) {
         const estimateNum = Number(maxRow && maxRow.n ? maxRow.n : 25755) + 1;
         const id = uid('est');
         const publicToken = crypto.randomUUID().replace(/-/g, '').slice(0, 24);
+        const approvedBy = status === 'approved' ? clientName : null;
+        const approvedAt = status === 'approved' ? now : null;
+        newlyApproved = status === 'approved';
         await DB(env).prepare(
           `INSERT INTO crm_estimates (
             id, estimate_num, public_token, lead_id, created_at, updated_at, expires_at, status,
             client_name, client_email, client_phone, client_address, project_title, items_json,
-            subtotal_cents, tax_rate, tax_cents, total_cents, deposit_cents, notes, terms
-          ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+            subtotal_cents, tax_rate, tax_cents, total_cents, deposit_cents, notes, terms,
+            approved_by, approved_at
+          ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
         ).bind(
           id, estimateNum, publicToken, leadId, now, now, expiresAt, status,
           clientName, clientEmail, clientPhone, clientAddress, projectTitle, itemsJson,
           calc.subtotalCents, calc.taxRate, calc.taxCents, calc.totalCents, calc.depositCents,
-          notes, terms,
+          notes, terms, approvedBy, approvedAt,
         ).run();
         est = {
           id, estimate_num: estimateNum, public_token: publicToken, lead_id: leadId,
@@ -919,6 +936,7 @@ export async function handleAdminApi(request, env) {
           client_address: clientAddress, project_title: projectTitle, items_json: itemsJson,
           subtotal_cents: calc.subtotalCents, tax_rate: calc.taxRate, tax_cents: calc.taxCents,
           total_cents: calc.totalCents, deposit_cents: calc.depositCents, notes, terms,
+          approved_by: approvedBy, approved_at: approvedAt,
         };
         if (leadId) {
           await recordEvent(env, 'estimate_created', {
@@ -926,6 +944,11 @@ export async function handleAdminApi(request, env) {
             meta: { id, total_cents: calc.totalCents },
           });
         }
+      }
+
+      if (newlyApproved) {
+        await upsertApprovedJob(env, est, est.approved_by || clientName, now);
+        await deliverApprovalEmails(env, est, est.approved_by || clientName, url.origin);
       }
 
       const shareUrl = `${url.origin}/quote/${est.public_token}`;
@@ -1038,6 +1061,133 @@ export async function handleAdminPage() {
   });
 }
 
+async function upsertApprovedJob(env, est, signer, now) {
+  if (!DB(env)) return null;
+  const jobId = `job_${est.id}`;
+  try {
+    await DB(env).prepare(
+      `INSERT INTO jobs (id, lead_id, created_at, updated_at, status, service, quoted_cents, revenue_cents, notes)
+       VALUES (?,?,?,?,?,?,?,?,?)
+       ON CONFLICT(id) DO UPDATE SET
+         updated_at = excluded.updated_at,
+         service = excluded.service,
+         quoted_cents = excluded.quoted_cents,
+         notes = excluded.notes`
+    ).bind(
+      jobId,
+      est.lead_id || null,
+      now,
+      now,
+      'scheduled',
+      String(est.project_title || '').slice(0, 120),
+      Math.max(0, Math.round(Number(est.total_cents) || 0)),
+      0,
+      `Approved Estimate #${est.estimate_num} by ${signer} (${est.client_address || 'LA'})`.slice(0, 1000),
+    ).run();
+    return jobId;
+  } catch (err) {
+    console.warn('upsertApprovedJob failed:', err && err.message);
+    return null;
+  }
+}
+
+async function sendApprovalEmailViaProvider(env, { to, subject, text, html, replyTo, isContractor = false }) {
+  if (!to) return { ok: false, channel: 'none' };
+  if (env && env.RESEND_API_KEY) {
+    try {
+      const payload = {
+        from: env.RESEND_FROM_EMAIL || 'AMY Electric <quotes@amyelectric.com>',
+        to: [to],
+        subject,
+        text,
+        ...(html ? { html } : {}),
+        ...(replyTo ? { reply_to: replyTo } : {}),
+      };
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      return { ok: res.ok, channel: 'resend', status: res.status };
+    } catch {
+      return { ok: false, channel: 'resend' };
+    }
+  }
+  if (isContractor && env && env.EMAIL && typeof env.EMAIL.send === 'function') {
+    const fromAddr = 'noreply@amyelectric.com';
+    try {
+      const { EmailMessage } = await import('cloudflare:email');
+      const raw = [
+        `From: AMY Electric <${fromAddr}>`,
+        `To: ${to}`,
+        `Subject: ${subject}`,
+        `Date: ${new Date().toUTCString()}`,
+        `Message-ID: <${crypto.randomUUID()}@amyelectric.com>`,
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=utf-8',
+        '',
+        text,
+      ].join('\r\n');
+      await env.EMAIL.send(new EmailMessage(fromAddr, to, raw));
+      return { ok: true, channel: 'cf-email' };
+    } catch (err) {
+      if (err && (err.code === 'ERR_MODULE_NOT_FOUND' || err.code === 'ERR_UNSUPPORTED_ESM_URL_SCHEME' || /cloudflare:/.test(String(err)))) {
+        await env.EMAIL.send({ to, from: fromAddr, subject, text, content: text });
+        return { ok: true, channel: 'cf-email' };
+      }
+      return { ok: false, channel: 'cf-email' };
+    }
+  }
+  try {
+    const content = [{ type: 'text/plain', value: text }];
+    if (html) content.push({ type: 'text/html', value: html });
+    const res = await fetch('https://api.mailchannels.net/tx/v1/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        personalizations: [{ to: [{ email: to }] }],
+        from: { email: 'noreply@amyelectric.com', name: 'AMY Electric' },
+        subject,
+        content,
+      }),
+    });
+    return { ok: res.ok, channel: 'mailchannels', status: res.status };
+  } catch {
+    return { ok: false, channel: 'mailchannels' };
+  }
+}
+
+export async function deliverApprovalEmails(env, est, signer, origin) {
+  const results = { client: null, contractor: null };
+  const tasks = [];
+  if (est.client_email) {
+    const clientMsg = buildApprovalClientEmail(est, signer, origin);
+    tasks.push(
+      sendApprovalEmailViaProvider(env, {
+        to: est.client_email,
+        subject: clientMsg.subject,
+        text: clientMsg.text,
+        html: clientMsg.html,
+        replyTo: 'info@amyelectric.com',
+        isContractor: false,
+      }).then((r) => { results.client = r; }),
+    );
+  }
+  const contractorTo = (env && (env.ALERT_EMAIL || env.LEAD_NOTIFY_TO)) || 'a.m.y.electricalservice@gmail.com';
+  const alertMsg = buildApprovalAlertEmail(est, signer, origin);
+  tasks.push(
+    sendApprovalEmailViaProvider(env, {
+      to: contractorTo,
+      subject: alertMsg.subject,
+      text: alertMsg.text,
+      replyTo: est.client_email || undefined,
+      isContractor: true,
+    }).then((r) => { results.contractor = r; }),
+  );
+  await Promise.allSettled(tasks);
+  return results;
+}
+
 export async function handlePublicEstimate(request, env) {
   if (!DB(env)) return new Response('Service unavailable', { status: 503 });
   const url = new URL(request.url);
@@ -1061,15 +1211,21 @@ export async function handlePublicEstimate(request, env) {
     await DB(env).prepare(
       `UPDATE crm_estimates SET status = 'approved', approved_by = ?, approved_at = ?, updated_at = ? WHERE id = ?`
     ).bind(signer, now, now, est.id).run();
+    const updatedEst = { ...est, status: 'approved', approved_by: signer, approved_at: now };
+    const jobId = await upsertApprovedJob(env, updatedEst, signer, now);
     if (est.lead_id) {
       await recordEvent(env, 'estimate_approved', {
         leadId: est.lead_id, label: `Estimate #${est.estimate_num} approved by ${signer}`, page: `/quote/${token}`,
+        meta: { job_id: jobId, total_cents: est.total_cents },
       });
       try {
-        await DB(env).prepare(`UPDATE leads SET status = 'won', updated_at = ? WHERE id = ?`).bind(now, est.lead_id).run();
+        await DB(env).prepare(
+          `UPDATE leads SET status = 'won', crm_status = 'pending', updated_at = ? WHERE id = ?`
+        ).bind(now, est.lead_id).run();
       } catch { /* non-fatal */ }
     }
-    return json({ success: true, approved_at: now });
+    const emailResults = await deliverApprovalEmails(env, updatedEst, signer, url.origin);
+    return json({ success: true, approved_at: now, job_id: jobId, email: emailResults });
   }
 
   if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
