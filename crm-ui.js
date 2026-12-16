@@ -170,9 +170,10 @@ tbody tr:last-child td{border-bottom:none}
   .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:768px){
-  .topbar{padding:12px 14px}
-  .top-controls{width:100%;justify-content:space-between}
-  .search-wrap{max-width:none;min-width:100%;order:-1}
+  .topbar{padding:12px 14px;flex-direction:column;align-items:stretch;gap:10px}
+  .top-controls{width:100%;justify-content:flex-start;flex:none}
+  .search-wrap{max-width:none;min-width:100%;flex:1 1 100%;order:-1}
+  .btn-sm,.seg-toggle button,.tab,.filter-selects .select{min-height:44px}
   .main{padding:14px 12px 50px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .kpi{padding:12px}.kpi b{font-size:22px}
