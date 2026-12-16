@@ -1,7 +1,7 @@
 import { handleLead } from './lead-handler.js';
 import { handleContactEnriched } from './contact-enrich.js';
 import { handleQuoteLead } from './quote-lead-handler.js';
-import { handleLeadFiles, handleAdminApi, handleAdminPage } from './crm-handler.js';
+import { handleLeadFiles, handleAdminApi, handleAdminPage, handlePublicEstimate } from './crm-handler.js';
 import { handleScheduled as handleGbpScheduled } from './gbp-agent.js';
 import { runLeadCron } from './crm-cron.js';
 import { handlePhotoRequest } from './photo-handler.js';
@@ -906,6 +906,10 @@ export default {
 
     if (url.pathname === '/admin' || url.pathname === '/admin/') {
       return handleAdminPage(request, env);
+    }
+
+    if (url.pathname.startsWith('/quote/')) {
+      return handlePublicEstimate(request, env);
     }
 
     if (url.pathname === '/api/lead') {

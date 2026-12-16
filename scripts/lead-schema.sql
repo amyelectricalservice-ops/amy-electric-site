@@ -149,3 +149,33 @@ CREATE TABLE IF NOT EXISTS prospects (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_prospects_permit ON prospects(source, permit_ref);
 CREATE INDEX IF NOT EXISTS idx_prospects_status ON prospects(status, score DESC);
+
+-- Joist-style client estimates created from the /admin Lead Desk.
+CREATE TABLE IF NOT EXISTS crm_estimates (
+  id              TEXT PRIMARY KEY,
+  estimate_num    INTEGER NOT NULL,
+  public_token    TEXT NOT NULL UNIQUE,
+  lead_id         TEXT,
+  created_at      TEXT NOT NULL,
+  updated_at      TEXT NOT NULL,
+  expires_at      TEXT,
+  status          TEXT NOT NULL DEFAULT 'draft',  -- draft | sent | viewed | approved | declined
+  client_name     TEXT NOT NULL,
+  client_email    TEXT,
+  client_phone    TEXT,
+  client_address  TEXT,
+  project_title   TEXT NOT NULL,
+  items_json      TEXT NOT NULL,                  -- JSON array: [{description, detail, qty, unit_price}]
+  subtotal_cents  INTEGER NOT NULL DEFAULT 0,
+  tax_rate        REAL NOT NULL DEFAULT 0,
+  tax_cents       INTEGER NOT NULL DEFAULT 0,
+  total_cents     INTEGER NOT NULL DEFAULT 0,
+  deposit_cents   INTEGER NOT NULL DEFAULT 0,
+  notes           TEXT,
+  terms           TEXT,
+  approved_by     TEXT,
+  approved_at     TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_crm_estimates_lead ON crm_estimates(lead_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_crm_estimates_token ON crm_estimates(public_token);
