@@ -73,6 +73,7 @@ crm-cron.js
 crm-espocrm.js
 crm-handler.js
 crm-ui.js
+estimate-view.js
 estimator-bundle.js
 estimator-handler.js
 gbp-agent.js

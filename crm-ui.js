@@ -162,6 +162,23 @@ tbody tr:last-child td{border-bottom:none}
 .lightbox img{max-width:95vw;max-height:82vh;border-radius:8px;box-shadow:var(--shadow)}
 .lightbox-bar{margin-top:12px;display:flex;gap:12px;align-items:center}
 
+/* Estimate Builder Modal */
+.modal-backdrop{position:fixed;inset:0;z-index:55;background:rgba(5,10,20,.78);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal{width:100%;max-width:760px;max-height:92vh;background:var(--navy2);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;box-shadow:var(--shadow);overflow:hidden}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:#0f1b31}
+.modal-head h2{margin:0;font-size:18px}
+.modal-body{padding:18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.est-item-row{background:var(--navy);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.est-item-top{display:grid;grid-template-columns:1fr 74px 110px 38px;gap:8px;align-items:center}
+.est-card{background:var(--navy2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.est-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.est-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.est-summary{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--navy);border:1px solid var(--gold);border-radius:8px;font-size:16px;font-weight:700}
+.est-summary b{font-size:22px;color:var(--gold)}
+@media (max-width:640px){
+  .est-item-top{grid-template-columns:1fr 64px 92px 36px}
+}
+
 /* Toast */
 .toast{position:fixed;bottom:20px;right:20px;z-index:70;background:var(--navy3);border:1px solid var(--gold);color:var(--ink);padding:10px 16px;border-radius:8px;box-shadow:var(--shadow);font-size:14px;font-weight:600}
 
@@ -490,6 +507,23 @@ const CRM_JS = `
         }).join('') + '</div>'
       : '<div class="muted">No activity recorded yet.</div>';
 
+    const estimatesHtml = (d.estimates && d.estimates.length)
+      ? d.estimates.map((est) => {
+          const shareUrl = location.origin + '/quote/' + est.public_token;
+          const total = '$' + ((Number(est.total_cents) || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          return '<div class="est-card">'
+            + '<div class="est-card-top"><strong>Estimate #' + esc(est.estimate_num) + ' · ' + esc(total) + '</strong>'
+            + '<span class="pill ' + (est.status === 'approved' ? 'score-hi' : 'score-mid') + '">' + esc(est.status) + '</span></div>'
+            + '<div class="muted">' + esc(est.project_title) + '</div>'
+            + '<div class="est-card-actions">'
+            + '<button type="button" class="btn btn-sm" data-edit-est="' + esc(est.id) + '">Edit</button>'
+            + '<a class="btn btn-sm btn-primary" target="_blank" rel="noopener" href="' + esc(shareUrl) + '">Client View / PDF</a>'
+            + '<button type="button" class="btn btn-sm btn-ghost" data-copy-link="' + esc(shareUrl) + '">Copy Link</button>'
+            + '<button type="button" class="btn btn-sm btn-ghost" data-copy-email="' + esc(est.id) + '">Copy Joist Email</button>'
+            + '</div></div>';
+        }).join('')
+      : '<div class="muted">No formal estimates created yet.</div>';
+
     $('drawerTitle').textContent = l.name || 'Unnamed Lead';
     $('drawerBadges').innerHTML = '<span class="pill ' + scoreClass(l.score) + '">Score ' + esc(l.score) + '</span>'
       + '<span class="pill seg-' + esc(l.segment) + '">' + esc(l.segment) + '</span>'
@@ -501,6 +535,10 @@ const CRM_JS = `
       + '<a class="qa-btn' + (tel ? '' : ' qa-disabled') + '" href="' + (tel ? 'sms:' + esc(tel) : '#') + '">Text</a>'
       + '<a class="qa-btn' + (l.email ? '' : ' qa-disabled') + '" href="' + (l.email ? 'mailto:' + esc(l.email) : '#') + '">Email</a>'
       + '</div>'
+      + '<div class="section"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
+      + '<h3 style="margin:0">Joist-Style Estimates</h3>'
+      + '<button type="button" id="btnBuildEst" class="btn btn-sm btn-primary">+ Build Estimate</button></div>'
+      + estimatesHtml + '</div>'
       + '<div class="section"><h3>Pipeline</h3>'
       + '<form id="pipeForm" class="pipe-grid">'
       + '<div class="field"><label for="dStatus">Status</label><select id="dStatus" class="select">' + statusOpts + '</select></div>'
@@ -558,6 +596,111 @@ const CRM_JS = `
     state.activeLeadId = null;
     state.activeDetail = null;
     $('drawerBackdrop').classList.add('hidden');
+  }
+
+  /* ---- Joist-Style Estimate Builder ---- */
+  let estDraft = { id: null, items: [] };
+
+  function defaultItemsForLead(l) {
+    const svc = String((l && l.service) || '').toLowerCase();
+    const msg = String((l && l.message) || '').toLowerCase();
+    if (svc.includes('panel') || /zinsco|fpe|federal pacific|panel/.test(msg)) {
+      return [
+        { description: 'Electrical Panel Replacement (UL-Listed Copper Bus)', detail: 'Remove existing panel, furnish & install new UL-listed breaker panel with new circuit breakers, grounding verification, circuit directory labeling, and testing.', qty: 1, unit_price: 2250 },
+        { description: 'LADBS Permit, City Inspection & Insurance Documentation', detail: 'Pull electrical permit, schedule city inspection, and provide before/after photos + signed permit card for insurance compliance.', qty: 1, unit_price: 450 },
+        { description: 'Utility / HOA Shutoff Coordination & COI', detail: 'Coordinate power shutoff window with utility or building management and provide Certificate of Insurance if required.', qty: 1, unit_price: 150 },
+      ];
+    }
+    if (svc.includes('ev') || svc.includes('tesla')) {
+      return [
+        { description: 'Level 2 EV Charger Circuit & Installation', detail: 'Furnish & install dedicated 240V EV charging circuit from panel to garage location, mount customer-supplied charger / NEMA 14-50 receptacle, and test.', qty: 1, unit_price: 850 },
+        { description: 'Electrical Permit & Inspection', detail: 'File electrical permit and coordinate final city inspection.', qty: 1, unit_price: 250 },
+      ];
+    }
+    return [
+      { description: 'Electrical Service & Installation', detail: 'Scope per site walk-through and NEC / California Electrical Code compliance.', qty: 1, unit_price: 450 },
+    ];
+  }
+
+  function renderEstItems() {
+    const box = $('estItemsBox');
+    box.innerHTML = estDraft.items.map((it, idx) =>
+      '<div class="est-item-row" data-idx="' + idx + '">'
+      + '<div class="est-item-top">'
+      + '<input type="text" class="input est-desc" value="' + esc(it.description) + '" placeholder="Line item title">'
+      + '<input type="number" step="1" min="1" class="input est-qty" value="' + esc(it.qty) + '" placeholder="Qty">'
+      + '<input type="number" step="0.01" min="0" class="input est-rate" value="' + esc(it.unit_price) + '" placeholder="Rate $">'
+      + '<button type="button" class="btn btn-sm btn-ghost est-del" data-del-idx="' + idx + '" aria-label="Remove item">&times;</button>'
+      + '</div>'
+      + '<textarea class="textarea est-det" style="min-height:54px" placeholder="Scope details (materials, permits, inclusions...)">' + esc(it.detail || '') + '</textarea>'
+      + '</div>'
+    ).join('');
+    recalcEstTotal();
+  }
+
+  function syncEstItemsFromDom() {
+    const rows = document.querySelectorAll('#estItemsBox .est-item-row');
+    estDraft.items = [...rows].map((row) => ({
+      description: row.querySelector('.est-desc').value,
+      detail: row.querySelector('.est-det').value,
+      qty: Number(row.querySelector('.est-qty').value) || 1,
+      unit_price: Number(row.querySelector('.est-rate').value) || 0,
+    }));
+  }
+
+  function recalcEstTotal() {
+    syncEstItemsFromDom();
+    const sub = estDraft.items.reduce((s, it) => s + (it.qty * it.unit_price), 0);
+    const taxRate = Number($('estTax').value) || 0;
+    const total = sub + (sub * taxRate / 100);
+    $('estTotalDisplay').textContent = '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function openEstModal(existingEst) {
+    const l = (state.activeDetail && state.activeDetail.lead) || {};
+    estDraft.id = existingEst ? existingEst.id : null;
+    $('estModalTitle').textContent = existingEst ? ('Edit Estimate #' + existingEst.estimate_num) : 'New Joist-Style Estimate';
+    $('estClientName').value = existingEst ? existingEst.client_name : (l.name || '');
+    $('estClientEmail').value = existingEst ? (existingEst.client_email || '') : (l.email || '');
+    $('estClientPhone').value = existingEst ? (existingEst.client_phone || '') : (l.phone || '');
+    $('estClientAddress').value = existingEst ? (existingEst.client_address || '') : (l.city || '');
+    $('estProjectTitle').value = existingEst ? existingEst.project_title : ((l.service || 'Electrical') + ' — ' + (l.city || 'Los Angeles'));
+    $('estStatus').value = existingEst ? existingEst.status : 'sent';
+    $('estExpires').value = existingEst && existingEst.expires_at
+      ? existingEst.expires_at.slice(0, 10)
+      : new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+    $('estTax').value = existingEst ? (existingEst.tax_rate || 0) : 0;
+    $('estDeposit').value = existingEst ? ((Number(existingEst.deposit_cents) || 0) / 100) : 0;
+    $('estNotes').value = existingEst
+      ? (existingEst.notes || '')
+      : 'Estimated power outage: 4–6 hours on day of installation. All work performed by licensed C-10 electricians (AMY Electric, CA C-10 #981578).';
+    $('estTerms').value = existingEst
+      ? (existingEst.terms || '')
+      : 'Estimate valid for 30 days. Drywall/stucco painting excluded unless itemized above. 1-year workmanship warranty. Per CA B&P Code 7159, down payment shall not exceed 10% of contract price or $1,000, whichever is less.';
+    if (existingEst) {
+      try { estDraft.items = JSON.parse(existingEst.items_json || '[]'); } catch { estDraft.items = []; }
+    } else {
+      estDraft.items = defaultItemsForLead(l);
+    }
+    renderEstItems();
+    $('estModalBackdrop').classList.remove('hidden');
+  }
+
+  function closeEstModal() {
+    $('estModalBackdrop').classList.add('hidden');
+  }
+
+  function formatJoistEmail(est) {
+    const link = location.origin + '/quote/' + est.public_token;
+    const total = '$' + ((Number(est.total_cents) || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return 'Subject: Your Estimate #' + est.estimate_num + ' from AMY Electric\\n\\n'
+      + 'Hi ' + (est.client_name || 'there') + ',\\n\\n'
+      + 'We are excited about the possibility of working with you on ' + (est.project_title || 'your electrical project') + '.\\n\\n'
+      + 'You can review, print, or approve your itemized Estimate on a secure webpage by following the link below:\\n\\n'
+      + 'Review Estimate #' + est.estimate_num + ':\\n' + link + '\\n\\n'
+      + 'Estimate Total: ' + total + '\\n\\n'
+      + 'If you have any questions, reply to this email or call/text (818) 302-5614.\\n\\n'
+      + 'Thank you,\\nAmram Edry\\nAMY Electric · CA C-10 #981578 · EVITP #4051604\\n(818) 302-5614 · amyelectric.com';
   }
 
   // Event bindings
@@ -647,6 +790,76 @@ const CRM_JS = `
       $('lightboxName').textContent = lbImg.getAttribute('data-name') || '';
       $('lightboxDl').href = lbImg.getAttribute('data-dl') || '#';
       $('lightbox').classList.remove('hidden');
+      return;
+    }
+    if (e.target.id === 'btnBuildEst') {
+      openEstModal(null);
+      return;
+    }
+    const editEstBtn = e.target.closest('button[data-edit-est]');
+    if (editEstBtn) {
+      const estId = editEstBtn.getAttribute('data-edit-est');
+      const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId);
+      if (found) openEstModal(found);
+      return;
+    }
+    const copyLinkBtn = e.target.closest('button[data-copy-link]');
+    if (copyLinkBtn) {
+      navigator.clipboard.writeText(copyLinkBtn.getAttribute('data-copy-link')).then(() => toast('Share link copied'));
+      return;
+    }
+    const copyEmailBtn = e.target.closest('button[data-copy-email]');
+    if (copyEmailBtn) {
+      const estId = copyEmailBtn.getAttribute('data-copy-email');
+      const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId);
+      if (found) navigator.clipboard.writeText(formatJoistEmail(found)).then(() => toast('Joist email copied to clipboard'));
+      return;
+    }
+    const delIdxBtn = e.target.closest('button[data-del-idx]');
+    if (delIdxBtn) {
+      syncEstItemsFromDom();
+      estDraft.items.splice(Number(delIdxBtn.getAttribute('data-del-idx')), 1);
+      renderEstItems();
+    }
+  });
+
+  $('btnAddEstItem').addEventListener('click', () => {
+    syncEstItemsFromDom();
+    estDraft.items.push({ description: '', detail: '', qty: 1, unit_price: 0 });
+    renderEstItems();
+  });
+  $('estItemsBox').addEventListener('input', recalcEstTotal);
+  $('estTax').addEventListener('input', recalcEstTotal);
+  $('estModalClose').addEventListener('click', closeEstModal);
+  $('estModalBackdrop').addEventListener('click', (e) => { if (e.target === $('estModalBackdrop')) closeEstModal(); });
+
+  $('estForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    syncEstItemsFromDom();
+    const payload = {
+      id: estDraft.id || undefined,
+      lead_id: state.activeLeadId || null,
+      client_name: $('estClientName').value.trim(),
+      client_email: $('estClientEmail').value.trim(),
+      client_phone: $('estClientPhone').value.trim(),
+      client_address: $('estClientAddress').value.trim(),
+      project_title: $('estProjectTitle').value.trim(),
+      status: $('estStatus').value,
+      expires_at: $('estExpires').value,
+      tax_rate: Number($('estTax').value) || 0,
+      deposit_dollars: Number($('estDeposit').value) || 0,
+      notes: $('estNotes').value.trim(),
+      terms: $('estTerms').value.trim(),
+      items: estDraft.items,
+    };
+    try {
+      const res = await api('/api/admin/estimates', { method: 'POST', body: JSON.stringify(payload) });
+      closeEstModal();
+      toast('Saved Estimate #' + res.estimate.estimate_num);
+      if (state.activeLeadId) await openDrawer(state.activeLeadId);
+      await loadData();
+    } catch (err) {
+      toast('Estimate error: ' + err.message);
     }
   });
 
@@ -840,6 +1053,41 @@ export function renderAdminPage() {
     <span id="lightboxName" class="muted"></span>
     <a id="lightboxDl" href="#" class="btn btn-sm btn-primary">Download</a>
     <button id="lightboxClose" type="button" class="btn btn-sm">Close</button>
+  </div>
+</div>
+
+<div id="estModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="estModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="estModalTitle">New Joist-Style Estimate</h2>
+      <button id="estModalClose" type="button" class="drawer-close" aria-label="Close">&times;</button>
+    </div>
+    <form id="estForm" class="modal-body">
+      <div class="pipe-grid">
+        <div class="field"><label for="estClientName">Client Name</label><input id="estClientName" class="input" required></div>
+        <div class="field"><label for="estClientEmail">Client Email</label><input id="estClientEmail" type="email" class="input"></div>
+        <div class="field"><label for="estClientPhone">Client Phone</label><input id="estClientPhone" class="input"></div>
+        <div class="field"><label for="estClientAddress">Property Address</label><input id="estClientAddress" class="input" placeholder="e.g. 7135 Hollywood Blvd, LA"></div>
+        <div class="field full"><label for="estProjectTitle">Project Title</label><input id="estProjectTitle" class="input" required></div>
+        <div class="field"><label for="estStatus">Estimate Status</label><select id="estStatus" class="select"><option value="draft">Draft</option><option value="sent">Sent (Ready for Client)</option><option value="viewed">Viewed</option><option value="approved">Approved</option><option value="declined">Declined</option></select></div>
+        <div class="field"><label for="estExpires">Valid Until</label><input id="estExpires" type="date" class="input"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span class="muted" style="text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.08em">Line Items (Title · Qty · Rate $)</span>
+          <button id="btnAddEstItem" type="button" class="btn btn-sm">+ Add Line Item</button>
+        </div>
+        <div id="estItemsBox"></div>
+      </div>
+      <div class="pipe-grid">
+        <div class="field"><label for="estTax">Tax Rate (%)</label><input id="estTax" type="number" step="0.01" min="0" max="25" class="input" value="0"></div>
+        <div class="field"><label for="estDeposit">Deposit Due ($ · CA max 10%/$1k)</label><input id="estDeposit" type="number" step="1" min="0" class="input" value="0"></div>
+      </div>
+      <div class="est-summary"><span>Estimate Total</span><b id="estTotalDisplay">$0.00</b></div>
+      <div class="field"><label for="estNotes">Scope Notes & Timeline</label><textarea id="estNotes" class="textarea"></textarea></div>
+      <div class="field"><label for="estTerms">Terms & Conditions</label><textarea id="estTerms" class="textarea"></textarea></div>
+      <button type="submit" class="btn btn-primary btn-block">Save Estimate & Generate Client Link</button>
+    </form>
   </div>
 </div>
 

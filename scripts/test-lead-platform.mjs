@@ -9,9 +9,10 @@ import {
   scoreLead, normalizePhone, normalizeEmail, buildLead, sha256Hex,
 } from '../lead-store.js';
 import {
-  handleLeadFiles, handleAdminApi, handleAdminPage,
+  handleLeadFiles, handleAdminApi, handleAdminPage, handlePublicEstimate,
   isAdmin, isAdminSession, signSession, verifySession, draftEstimate,
 } from '../crm-handler.js';
+import { computeEstimateTotals, buildJoistEmailText } from '../estimate-view.js';
 
 function stubDb({ duplicate = null } = {}) {
   const writes = [];
@@ -402,6 +403,79 @@ describe('CRM admin session & API', () => {
     assert.match(html, /id="loginForm"/);
     assert.match(html, /id="boardView"/);
     assert.match(html, /id="drawerBackdrop"/);
+    assert.match(html, /id="estModalBackdrop"/);
     assert.doesNotMatch(html, /\?token=/);
+  });
+
+  it('computes Joist estimate totals, creates estimates, serves /quote/:token, and approves', async () => {
+    const calc = computeEstimateTotals([
+      { description: 'Zinsco Panel Replacement', qty: 1, unit_price: 2250 },
+      { description: 'LADBS Permit & Docs', qty: 1, unit_price: 450 },
+    ], 0, 250);
+    assert.equal(calc.subtotalCents, 270000);
+    assert.equal(calc.totalCents, 270000);
+    assert.equal(calc.depositCents, 25000);
+
+    let savedEst = null;
+    const db = {
+      writes: [],
+      prepare(sql) {
+        const clean = sql.replace(/\s+/g, ' ').trim();
+        return {
+          _args: [],
+          bind(...args) { this._args = args; return this; },
+          async first() {
+            if (/MAX\(estimate_num\)/.test(clean)) return { n: 25755 };
+            if (/FROM crm_estimates WHERE public_token =/.test(clean)) return savedEst;
+            return null;
+          },
+          async all() { return { results: savedEst ? [savedEst] : [] }; },
+          async run() {
+            db.writes.push({ sql: clean, args: this._args });
+            return { meta: { changes: 1 } };
+          },
+        };
+      },
+    };
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: db };
+
+    const createRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/estimates', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        lead_id: 'lead_email_wynn_wygal_20261214',
+        client_name: 'Wynn Wygal',
+        client_email: 'wynnwygal@gmail.com',
+        client_address: '7135 Hollywood Blvd, Los Angeles, CA',
+        project_title: 'Zinsco Panel Replacement',
+        status: 'sent',
+        items: [{ description: 'Zinsco Replacement', detail: '100A UL-listed', qty: 1, unit_price: 2850 }],
+      }),
+    }), env);
+    assert.equal(createRes.status, 200);
+    const created = await createRes.json();
+    assert.equal(created.estimate.estimate_num, 25756);
+    assert.equal(created.estimate.total_cents, 285000);
+    assert.match(created.share_url, /^https:\/\/amyelectric\.com\/quote\/[a-f0-9]{24}$/);
+    assert.match(buildJoistEmailText(created.estimate), /Estimate #25756/);
+    savedEst = created.estimate;
+
+    const viewRes = await handlePublicEstimate(new Request(created.share_url), env);
+    assert.equal(viewRes.status, 200);
+    assert.equal(viewRes.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    const viewHtml = await viewRes.text();
+    assert.match(viewHtml, /Estimate #25756/);
+    assert.match(viewHtml, /Wynn Wygal/);
+    assert.match(viewHtml, /\$2,850\.00/);
+
+    const approveRes = await handlePublicEstimate(new Request(`${created.share_url}/approve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Wynn Wygal' }),
+    }), env);
+    assert.equal(approveRes.status, 200);
+    const approved = await approveRes.json();
+    assert.equal(approved.success, true);
+    assert.ok(db.writes.some((w) => /UPDATE leads SET status = 'won'/.test(w.sql)));
   });
 });

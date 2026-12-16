@@ -21,6 +21,7 @@ import {
   leadStats, sha256Hex, normalizePhone, normalizeEmail, scoreLead, uid,
 } from './lead-store.js';
 import { renderAdminPage } from './crm-ui.js';
+import { computeEstimateTotals, renderClientEstimatePage, buildJoistEmailText } from './estimate-view.js';
 
 function R2(env) {
   return (env && (env.LEAD_FILES || env.BUCKET)) || null;
@@ -545,11 +546,19 @@ export async function handleAdminApi(request, env) {
       `SELECT id, event, label, page, meta, created_at
          FROM lead_events WHERE lead_id = ? ORDER BY created_at DESC LIMIT 50`
     ).bind(id).all();
+    let estimates = [];
+    try {
+      const estRes = await DB(env).prepare(
+        `SELECT * FROM crm_estimates WHERE lead_id = ? ORDER BY created_at DESC LIMIT 20`
+      ).bind(id).all();
+      estimates = (estRes && estRes.results) || [];
+    } catch { estimates = []; }
     return json({
       success: true,
       lead,
       files: (filesRes && filesRes.results) || [],
       events: (eventsRes && eventsRes.results) || [],
+      estimates,
     });
   }
 
@@ -750,6 +759,124 @@ export async function handleAdminApi(request, env) {
     }) });
   }
 
+  if (path === '/api/admin/estimates') {
+    if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
+    if (request.method === 'GET') {
+      const leadId = url.searchParams.get('lead_id') || '';
+      const rows = leadId
+        ? await DB(env).prepare('SELECT * FROM crm_estimates WHERE lead_id = ? ORDER BY created_at DESC LIMIT 50').bind(leadId).all()
+        : await DB(env).prepare('SELECT * FROM crm_estimates ORDER BY created_at DESC LIMIT 100').all();
+      return json({ success: true, estimates: (rows && rows.results) || [] });
+    }
+    if (request.method === 'POST') {
+      let b = {};
+      try { b = await request.json(); } catch { b = {}; }
+      const clientName = String(b.client_name || '').trim().slice(0, 160);
+      const projectTitle = String(b.project_title || '').trim().slice(0, 200);
+      if (!clientName || !projectTitle) {
+        return json({ success: false, message: 'client_name and project_title are required' }, 400);
+      }
+      const calc = computeEstimateTotals(b.items, b.tax_rate, b.deposit_dollars);
+      if (!calc.items.length) {
+        return json({ success: false, message: 'At least one line item is required' }, 400);
+      }
+      const allowedStatus = new Set(['draft', 'sent', 'viewed', 'approved', 'declined']);
+      const status = allowedStatus.has(b.status) ? b.status : 'draft';
+      const now = new Date().toISOString();
+      const expiresAt = String(b.expires_at || '').trim().slice(0, 32)
+        || new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+      const leadId = b.lead_id ? String(b.lead_id).trim().slice(0, 64) : null;
+      const clientEmail = String(b.client_email || '').trim().slice(0, 160);
+      const clientPhone = String(b.client_phone || '').trim().slice(0, 40);
+      const clientAddress = String(b.client_address || '').trim().slice(0, 240);
+      const notes = String(b.notes || '').trim().slice(0, 4000);
+      const terms = String(b.terms || '').trim().slice(0, 4000);
+      const itemsJson = JSON.stringify(calc.items);
+
+      let est = null;
+      if (b.id && /^est_[a-zA-Z0-9_-]{4,40}$/.test(String(b.id))) {
+        const existing = await DB(env).prepare('SELECT * FROM crm_estimates WHERE id = ?').bind(b.id).first();
+        if (existing) {
+          await DB(env).prepare(
+            `UPDATE crm_estimates
+                SET updated_at = ?, expires_at = ?, status = ?, client_name = ?, client_email = ?,
+                    client_phone = ?, client_address = ?, project_title = ?, items_json = ?,
+                    subtotal_cents = ?, tax_rate = ?, tax_cents = ?, total_cents = ?,
+                    deposit_cents = ?, notes = ?, terms = ?
+              WHERE id = ?`
+          ).bind(
+            now, expiresAt, status, clientName, clientEmail, clientPhone, clientAddress,
+            projectTitle, itemsJson, calc.subtotalCents, calc.taxRate, calc.taxCents,
+            calc.totalCents, calc.depositCents, notes, terms, existing.id,
+          ).run();
+          est = {
+            ...existing, updated_at: now, expires_at: expiresAt, status, client_name: clientName,
+            client_email: clientEmail, client_phone: clientPhone, client_address: clientAddress,
+            project_title: projectTitle, items_json: itemsJson, subtotal_cents: calc.subtotalCents,
+            tax_rate: calc.taxRate, tax_cents: calc.taxCents, total_cents: calc.totalCents,
+            deposit_cents: calc.depositCents, notes, terms,
+          };
+          if (leadId) {
+            await recordEvent(env, 'estimate_updated', {
+              leadId, label: `Estimate #${est.estimate_num} (${status})`, page: '/admin',
+              meta: { id: est.id, total_cents: est.total_cents },
+            });
+          }
+        }
+      }
+
+      if (!est) {
+        const maxRow = await DB(env).prepare('SELECT COALESCE(MAX(estimate_num), 25755) AS n FROM crm_estimates').first();
+        const estimateNum = Number(maxRow && maxRow.n ? maxRow.n : 25755) + 1;
+        const id = uid('est');
+        const publicToken = crypto.randomUUID().replace(/-/g, '').slice(0, 24);
+        await DB(env).prepare(
+          `INSERT INTO crm_estimates (
+            id, estimate_num, public_token, lead_id, created_at, updated_at, expires_at, status,
+            client_name, client_email, client_phone, client_address, project_title, items_json,
+            subtotal_cents, tax_rate, tax_cents, total_cents, deposit_cents, notes, terms
+          ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`
+        ).bind(
+          id, estimateNum, publicToken, leadId, now, now, expiresAt, status,
+          clientName, clientEmail, clientPhone, clientAddress, projectTitle, itemsJson,
+          calc.subtotalCents, calc.taxRate, calc.taxCents, calc.totalCents, calc.depositCents,
+          notes, terms,
+        ).run();
+        est = {
+          id, estimate_num: estimateNum, public_token: publicToken, lead_id: leadId,
+          created_at: now, updated_at: now, expires_at: expiresAt, status,
+          client_name: clientName, client_email: clientEmail, client_phone: clientPhone,
+          client_address: clientAddress, project_title: projectTitle, items_json: itemsJson,
+          subtotal_cents: calc.subtotalCents, tax_rate: calc.taxRate, tax_cents: calc.taxCents,
+          total_cents: calc.totalCents, deposit_cents: calc.depositCents, notes, terms,
+        };
+        if (leadId) {
+          await recordEvent(env, 'estimate_created', {
+            leadId, label: `Estimate #${estimateNum} created`, page: '/admin',
+            meta: { id, total_cents: calc.totalCents },
+          });
+        }
+      }
+
+      if (leadId && status === 'sent') {
+        try {
+          await DB(env).prepare(
+            `UPDATE leads SET status = 'quoted', updated_at = ?
+              WHERE id = ? AND status IN ('new','contacted','qualified')`
+          ).bind(now, leadId).run();
+        } catch { /* non-fatal */ }
+      }
+
+      const shareUrl = `${url.origin}/quote/${est.public_token}`;
+      return json({
+        success: true,
+        estimate: est,
+        share_url: shareUrl,
+        email_text: buildJoistEmailText(est, url.origin),
+      });
+    }
+  }
+
   if (path === '/api/admin/draft-estimate' && request.method === 'POST') {
     let b = {};
     try { b = await request.json(); } catch { b = {}; }
@@ -812,6 +939,63 @@ export async function weeklyReport(env, days = 7) {
 
 export async function handleAdminPage() {
   return new Response(renderAdminPage(), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
+}
+
+export async function handlePublicEstimate(request, env) {
+  if (!DB(env)) return new Response('Service unavailable', { status: 503 });
+  const url = new URL(request.url);
+  const rest = url.pathname.slice('/quote/'.length);
+  const isApprove = rest.endsWith('/approve');
+  const token = isApprove ? rest.slice(0, -'/approve'.length) : rest.replace(/\/$/, '');
+  if (!/^[a-f0-9]{16,48}$/.test(token)) {
+    return new Response('Estimate not found.', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
+  }
+  const est = await DB(env).prepare('SELECT * FROM crm_estimates WHERE public_token = ?').bind(token).first();
+  if (!est) {
+    return new Response('Estimate not found.', { status: 404, headers: { 'X-Robots-Tag': 'noindex, nofollow' } });
+  }
+
+  if (isApprove && request.method === 'POST') {
+    let b = {};
+    try { b = await request.json(); } catch { b = {}; }
+    const signer = String(b.name || '').trim().slice(0, 120);
+    if (!signer) return json({ success: false, message: 'Please enter your full name.' }, 400);
+    const now = new Date().toISOString();
+    await DB(env).prepare(
+      `UPDATE crm_estimates SET status = 'approved', approved_by = ?, approved_at = ?, updated_at = ? WHERE id = ?`
+    ).bind(signer, now, now, est.id).run();
+    if (est.lead_id) {
+      await recordEvent(env, 'estimate_approved', {
+        leadId: est.lead_id, label: `Estimate #${est.estimate_num} approved by ${signer}`, page: `/quote/${token}`,
+      });
+      try {
+        await DB(env).prepare(`UPDATE leads SET status = 'won', updated_at = ? WHERE id = ?`).bind(now, est.lead_id).run();
+      } catch { /* non-fatal */ }
+    }
+    return json({ success: true, approved_at: now });
+  }
+
+  if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
+  if (est.status === 'sent') {
+    const now = new Date().toISOString();
+    try {
+      await DB(env).prepare(`UPDATE crm_estimates SET status = 'viewed', updated_at = ? WHERE id = ?`).bind(now, est.id).run();
+      est.status = 'viewed';
+      if (est.lead_id) {
+        await recordEvent(env, 'estimate_viewed', {
+          leadId: est.lead_id, label: `Client viewed Estimate #${est.estimate_num}`, page: `/quote/${token}`,
+        });
+      }
+    } catch { /* non-fatal */ }
+  }
+
+  return new Response(renderClientEstimatePage(est), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',
