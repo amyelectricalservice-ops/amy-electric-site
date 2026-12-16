@@ -314,8 +314,8 @@ export async function leadStats(env, days = 30) {
     `SELECT COUNT(*) AS total,
             SUM(CASE WHEN segment = 'commercial' THEN 1 ELSE 0 END) AS commercial,
             SUM(CASE WHEN urgency = 'emergency' THEN 1 ELSE 0 END) AS emergency,
-            SUM(CASE WHEN status IN ('quoted','won') THEN 1 ELSE 0 END) AS quoted,
-            SUM(CASE WHEN status = 'won' THEN 1 ELSE 0 END) AS won,
+            SUM(CASE WHEN status IN ('quoted','approved','permit','scheduled','in-progress','inspection','invoiced','completed','won') THEN 1 ELSE 0 END) AS quoted,
+            SUM(CASE WHEN status IN ('approved','permit','scheduled','in-progress','inspection','invoiced','completed','won') THEN 1 ELSE 0 END) AS won,
             AVG(score) AS avg_score
        FROM leads WHERE created_at >= ? AND status != 'duplicate'`, since);
   const spend = await one(

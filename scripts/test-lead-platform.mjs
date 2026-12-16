@@ -493,7 +493,7 @@ describe('CRM admin session & API', () => {
     assert.equal(approved.success, true);
     assert.ok(approved.job_id && approved.job_id.startsWith('job_'));
     assert.ok(db.writes.some((w) => /INSERT INTO jobs/.test(w.sql)));
-    assert.ok(db.writes.some((w) => /UPDATE leads SET status = 'won', crm_status = 'pending'/.test(w.sql)));
+    assert.ok(db.writes.some((w) => /UPDATE leads SET status = 'approved', crm_status = 'pending'/.test(w.sql)));
     assert.equal(sentEmails.length, 1);
     assert.match(sentEmails[0].subject, /\[APPROVED\] Estimate #25756/);
 
@@ -540,5 +540,13 @@ describe('CRM admin session & API', () => {
     assert.match(updateWrite.sql, /email_norm = \?/);
     assert.ok(updateWrite.args.includes('8185559900'));
     assert.ok(updateWrite.args.includes('neil@example.com'));
+
+    const stepRes = await handleAdminApi(new Request('https://amyelectric.com/api/admin/lead/lead_1', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'inspection' }),
+    }), env);
+    assert.equal(stepRes.status, 200);
+    assert.ok(db.writes.some((w) => /UPDATE jobs SET status = \?/.test(w.sql) && w.args.includes('inspection')));
   });
 });

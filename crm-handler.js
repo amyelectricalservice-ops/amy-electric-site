@@ -599,7 +599,11 @@ export async function handleAdminApi(request, env) {
       'status', 'owner', 'follow_up_at',
       'name', 'phone', 'email', 'city', 'service', 'segment', 'urgency', 'message',
     ];
-    const pipelineStatuses = new Set(['new', 'contacted', 'qualified', 'quoted', 'won', 'lost', 'duplicate']);
+    const pipelineStatuses = new Set([
+      'new', 'contacted', 'qualified', 'site-visit', 'quoted', 'approved',
+      'permit', 'scheduled', 'in-progress', 'inspection', 'invoiced',
+      'completed', 'won', 'lost', 'duplicate',
+    ]);
     const segments = new Set(['residential', 'commercial']);
     const urgencies = new Set(['emergency', 'same-day', 'standard', 'planning']);
     const sets = [];
@@ -625,6 +629,18 @@ export async function handleAdminApi(request, env) {
     if (!sets.length) return json({ success: false, message: 'Nothing to update' }, 400);
     sets.push('updated_at = ?'); vals.push(new Date().toISOString());
     await DB(env).prepare(`UPDATE leads SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, id).run();
+    if (changed.status) {
+      const jobStages = new Set(['approved', 'permit', 'scheduled', 'in-progress', 'inspection', 'invoiced', 'completed', 'lost']);
+      if (jobStages.has(changed.status)) {
+        const nowIso = new Date().toISOString();
+        const completedAt = changed.status === 'completed' ? nowIso : null;
+        try {
+          await DB(env).prepare(
+            `UPDATE jobs SET status = ?, completed_at = COALESCE(?, completed_at), updated_at = ? WHERE lead_id = ?`
+          ).bind(changed.status, completedAt, nowIso, id).run();
+        } catch { /* non-fatal */ }
+      }
+    }
     const summary = Object.entries(changed)
       .map(([k, v]) => `${k}: ${k === 'message' ? 'updated' : (v || 'cleared')}`)
       .join(' · ')
@@ -1220,7 +1236,7 @@ export async function handlePublicEstimate(request, env) {
       });
       try {
         await DB(env).prepare(
-          `UPDATE leads SET status = 'won', crm_status = 'pending', updated_at = ? WHERE id = ?`
+          `UPDATE leads SET status = 'approved', crm_status = 'pending', updated_at = ? WHERE id = ?`
         ).bind(now, est.lead_id).run();
       } catch { /* non-fatal */ }
     }
