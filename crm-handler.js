@@ -759,6 +759,14 @@ export async function handleAdminApi(request, env) {
     }) });
   }
 
+  if (path.startsWith('/api/admin/estimates/') && request.method === 'DELETE') {
+    if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
+    const id = path.slice('/api/admin/estimates/'.length);
+    if (!/^est_[a-zA-Z0-9_-]{4,40}$/.test(id)) return json({ success: false, message: 'Bad id' }, 400);
+    await DB(env).prepare('DELETE FROM crm_estimates WHERE id = ?').bind(id).run();
+    return json({ success: true });
+  }
+
   if (path === '/api/admin/estimates') {
     if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
     if (request.method === 'GET') {
@@ -982,7 +990,8 @@ export async function handlePublicEstimate(request, env) {
   }
 
   if (request.method !== 'GET') return new Response('Method not allowed', { status: 405 });
-  if (est.status === 'sent') {
+  const viewerIsAdmin = isAdmin(request, env) || await isAdminSession(request, env);
+  if (est.status === 'sent' && !viewerIsAdmin) {
     const now = new Date().toISOString();
     try {
       await DB(env).prepare(`UPDATE crm_estimates SET status = 'viewed', updated_at = ? WHERE id = ?`).bind(now, est.id).run();

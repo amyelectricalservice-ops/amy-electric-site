@@ -98,7 +98,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-ap
 .client-name{font-size:18px;font-weight:700;margin:0 0 4px}
 .info-grid p{margin:2px 0;font-size:14px;color:var(--muted)}
 .proj-title{font-size:17px;font-weight:700;margin:0 0 14px;color:var(--navy)}
-table{width:100%;border-collapse:collapse;margin-bottom:20px}
+.table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;margin-bottom:0}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 10px;border-bottom:2px solid var(--navy);background:#f8fafd}
 th.r,td.r{text-align:right;white-space:nowrap}
 td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -121,6 +122,7 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   .meta{text-align:left}
   .info-grid{grid-template-columns:1fr}
   .sheet{margin:0;border-radius:0;border:none}
+  th,td{padding:10px 6px;font-size:13.5px}
 }
 @media print{
   body{background:#fff}
@@ -223,12 +225,14 @@ export function renderClientEstimatePage(est) {
 
     <div class="proj-title">${esc(est.project_title)}</div>
 
+    <div class="table-scroll">
     <table>
       <thead>
         <tr><th>Description</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>
       </thead>
       <tbody>${rowsHtml}</tbody>
     </table>
+    </div>
 
     <div class="totals">
       <div class="tot-row"><span>Subtotal</span><span>${esc(fmtUsd(est.subtotal_cents))}</span></div>

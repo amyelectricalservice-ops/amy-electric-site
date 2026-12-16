@@ -511,6 +511,11 @@ const CRM_JS = `
       ? d.estimates.map((est) => {
           const shareUrl = location.origin + '/quote/' + est.public_token;
           const total = '$' + ((Number(est.total_cents) || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const mailHref = est.client_email
+            ? 'mailto:' + encodeURIComponent(est.client_email)
+              + '?subject=' + encodeURIComponent('Your Estimate #' + est.estimate_num + ' from AMY Electric')
+              + '&body=' + encodeURIComponent(formatJoistEmailBody(est))
+            : '';
           return '<div class="est-card">'
             + '<div class="est-card-top"><strong>Estimate #' + esc(est.estimate_num) + ' · ' + esc(total) + '</strong>'
             + '<span class="pill ' + (est.status === 'approved' ? 'score-hi' : 'score-mid') + '">' + esc(est.status) + '</span></div>'
@@ -518,8 +523,10 @@ const CRM_JS = `
             + '<div class="est-card-actions">'
             + '<button type="button" class="btn btn-sm" data-edit-est="' + esc(est.id) + '">Edit</button>'
             + '<a class="btn btn-sm btn-primary" target="_blank" rel="noopener" href="' + esc(shareUrl) + '">Client View / PDF</a>'
+            + (mailHref ? '<a class="btn btn-sm" href="' + esc(mailHref) + '">Email Client</a>' : '')
             + '<button type="button" class="btn btn-sm btn-ghost" data-copy-link="' + esc(shareUrl) + '">Copy Link</button>'
-            + '<button type="button" class="btn btn-sm btn-ghost" data-copy-email="' + esc(est.id) + '">Copy Joist Email</button>'
+            + '<button type="button" class="btn btn-sm btn-ghost" data-copy-email="' + esc(est.id) + '">Copy Email</button>'
+            + '<button type="button" class="btn btn-sm btn-ghost" style="color:#ff8693" data-del-est="' + esc(est.id) + '">Delete</button>'
             + '</div></div>';
         }).join('')
       : '<div class="muted">No formal estimates created yet.</div>';
@@ -600,6 +607,24 @@ const CRM_JS = `
 
   /* ---- Joist-Style Estimate Builder ---- */
   let estDraft = { id: null, items: [] };
+  const SERVICE_TITLES = {
+    'panel-upgrade': 'Electrical Panel Upgrade',
+    'ev-charger': 'EV Charger Installation',
+    'tesla-charger': 'Tesla Wall Connector Installation',
+    'ev-tesla-wall': 'Tesla Wall Connector Installation',
+    'rewiring': 'Whole-Home Rewiring',
+    'commercial': 'Commercial Electrical Installation',
+    'lighting': 'Lighting Installation',
+    'outlet-switch': 'Outlet & Switch Installation',
+    'electrical-repair': 'Electrical Troubleshooting & Repair',
+    'dedicated-circuit': 'Dedicated Circuit Installation',
+    'generator': 'Backup Generator Installation',
+    'safety-inspection': 'Electrical Safety Inspection',
+  };
+  function serviceLabel(slug) {
+    const key = String(slug || '').trim().toLowerCase();
+    return SERVICE_TITLES[key] || (key ? key.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) : 'Electrical Service');
+  }
 
   function defaultItemsForLead(l) {
     const svc = String((l && l.service) || '').toLowerCase();
@@ -664,7 +689,7 @@ const CRM_JS = `
     $('estClientEmail').value = existingEst ? (existingEst.client_email || '') : (l.email || '');
     $('estClientPhone').value = existingEst ? (existingEst.client_phone || '') : (l.phone || '');
     $('estClientAddress').value = existingEst ? (existingEst.client_address || '') : (l.city || '');
-    $('estProjectTitle').value = existingEst ? existingEst.project_title : ((l.service || 'Electrical') + ' — ' + (l.city || 'Los Angeles'));
+    $('estProjectTitle').value = existingEst ? existingEst.project_title : (serviceLabel(l.service) + ' — ' + (l.city || 'Los Angeles'));
     $('estStatus').value = existingEst ? existingEst.status : 'sent';
     $('estExpires').value = existingEst && existingEst.expires_at
       ? existingEst.expires_at.slice(0, 10)
@@ -690,17 +715,20 @@ const CRM_JS = `
     $('estModalBackdrop').classList.add('hidden');
   }
 
-  function formatJoistEmail(est) {
+  function formatJoistEmailBody(est) {
     const link = location.origin + '/quote/' + est.public_token;
     const total = '$' + ((Number(est.total_cents) || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return 'Subject: Your Estimate #' + est.estimate_num + ' from AMY Electric\\n\\n'
-      + 'Hi ' + (est.client_name || 'there') + ',\\n\\n'
+    return 'Hi ' + (est.client_name || 'there') + ',\\n\\n'
       + 'We are excited about the possibility of working with you on ' + (est.project_title || 'your electrical project') + '.\\n\\n'
       + 'You can review, print, or approve your itemized Estimate on a secure webpage by following the link below:\\n\\n'
       + 'Review Estimate #' + est.estimate_num + ':\\n' + link + '\\n\\n'
       + 'Estimate Total: ' + total + '\\n\\n'
       + 'If you have any questions, reply to this email or call/text (818) 302-5614.\\n\\n'
       + 'Thank you,\\nAmram Edry\\nAMY Electric · CA C-10 #981578 · EVITP #4051604\\n(818) 302-5614 · amyelectric.com';
+  }
+
+  function formatJoistEmail(est) {
+    return 'Subject: Your Estimate #' + est.estimate_num + ' from AMY Electric\\n\\n' + formatJoistEmailBody(est);
   }
 
   // Event bindings
@@ -813,6 +841,15 @@ const CRM_JS = `
       const estId = copyEmailBtn.getAttribute('data-copy-email');
       const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId);
       if (found) navigator.clipboard.writeText(formatJoistEmail(found)).then(() => toast('Joist email copied to clipboard'));
+      return;
+    }
+    const delEstBtn = e.target.closest('button[data-del-est]');
+    if (delEstBtn) {
+      const estId = delEstBtn.getAttribute('data-del-est');
+      if (!confirm('Delete this estimate? This cannot be undone.')) return;
+      api('/api/admin/estimates/' + encodeURIComponent(estId), { method: 'DELETE' })
+        .then(() => { toast('Estimate deleted'); if (state.activeLeadId) openDrawer(state.activeLeadId); })
+        .catch((err) => toast('Delete failed: ' + err.message));
       return;
     }
     const delIdxBtn = e.target.closest('button[data-del-idx]');
@@ -948,6 +985,7 @@ const CRM_JS = `
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       if (!$('lightbox').classList.contains('hidden')) $('lightbox').classList.add('hidden');
+      else if (!$('estModalBackdrop').classList.contains('hidden')) closeEstModal();
       else if (!$('drawerBackdrop').classList.contains('hidden')) closeDrawer();
     }
   });

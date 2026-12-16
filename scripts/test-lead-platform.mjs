@@ -467,6 +467,15 @@ describe('CRM admin session & API', () => {
     assert.match(viewHtml, /Estimate #25756/);
     assert.match(viewHtml, /Wynn Wygal/);
     assert.match(viewHtml, /\$2,850\.00/);
+    assert.equal(savedEst.status, 'viewed');
+
+    // Admin preview must NOT flip a sent estimate to viewed
+    savedEst.status = 'sent';
+    const adminViewRes = await handlePublicEstimate(new Request(created.share_url, {
+      headers: { Authorization: `Bearer ${SECRET}` },
+    }), env);
+    assert.equal(adminViewRes.status, 200);
+    assert.equal(savedEst.status, 'sent');
 
     const approveRes = await handlePublicEstimate(new Request(`${created.share_url}/approve`, {
       method: 'POST',
@@ -477,5 +486,12 @@ describe('CRM admin session & API', () => {
     const approved = await approveRes.json();
     assert.equal(approved.success, true);
     assert.ok(db.writes.some((w) => /UPDATE leads SET status = 'won'/.test(w.sql)));
+
+    const delRes = await handleAdminApi(new Request(`https://amyelectric.com/api/admin/estimates/${created.estimate.id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${SECRET}` },
+    }), env);
+    assert.equal(delRes.status, 200);
+    assert.ok(db.writes.some((w) => /DELETE FROM crm_estimates WHERE id = \?/.test(w.sql)));
   });
 });
