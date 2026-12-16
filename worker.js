@@ -875,7 +875,10 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.protocol === 'http:' || request.headers.get('x-forwarded-proto') === 'http') {
+    const reqHost = (request.headers.get('host') || url.hostname || '').split(':')[0];
+    const isLocalHost = reqHost === 'localhost' || reqHost === '127.0.0.1'
+      || url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    if (!isLocalHost && (url.protocol === 'http:' || request.headers.get('x-forwarded-proto') === 'http')) {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
     }
