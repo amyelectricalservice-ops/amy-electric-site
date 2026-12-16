@@ -215,11 +215,14 @@ const CRM_JS = `
   const state = {
     view: 'table',
     leads: [],
+    estimates: [],
+    catalog: [],
     stats: null,
     filters: { status: '', segment: '', urgency: '', q: '', hideDuplicates: true },
     activeLeadId: null,
     activeDetail: null,
     dragLeadId: null,
+    deepLinkHandled: false,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -401,29 +404,94 @@ const CRM_JS = `
     }).join('') + '</div>';
   }
 
+  function renderEstimatesDb() {
+    const wrap = $('estimatesView');
+    const q = (state.filters.q || '').toLowerCase();
+    const list = state.estimates.filter((e) => {
+      if (!q) return true;
+      return [e.estimate_num, e.client_name, e.client_email, e.client_address, e.project_title, e.status]
+        .join(' ').toLowerCase().includes(q);
+    });
+    const head = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">'
+      + '<div class="muted">' + list.length + ' estimate' + (list.length === 1 ? '' : 's') + ' in database</div>'
+      + '<button type="button" id="btnNewStandaloneEst" class="btn btn-sm btn-primary">+ New Estimate</button></div>';
+    if (!list.length) {
+      wrap.innerHTML = head + '<div class="table-wrap"><div class="empty-state">No estimates yet. Click "+ New Estimate" or open any lead to build one.</div></div>';
+      return;
+    }
+    const rows = list.map((est) => {
+      const shareUrl = location.origin + '/quote/' + est.public_token;
+      const total = '$' + ((Number(est.total_cents) || 0) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const mailHref = est.client_email
+        ? 'mailto:' + encodeURIComponent(est.client_email)
+          + '?subject=' + encodeURIComponent('Your Estimate #' + est.estimate_num + ' from AMY Electric')
+          + '&body=' + encodeURIComponent(formatJoistEmailBody(est))
+        : '';
+      return '<tr>'
+        + '<td data-label="#"><strong>#' + esc(est.estimate_num) + '</strong><div class="cell-sub">' + esc(fmtWhen(est.created_at)) + '</div></td>'
+        + '<td class="col-primary"><div class="cell-title">' + esc(est.client_name) + '</div>'
+        + '<div class="cell-sub">' + esc(est.client_email || est.client_phone || '—') + (est.client_address ? ' · ' + esc(est.client_address) : '') + '</div></td>'
+        + '<td data-label="Project">' + esc(est.project_title) + '</td>'
+        + '<td data-label="Total"><strong>' + esc(total) + '</strong></td>'
+        + '<td data-label="Status"><span class="pill ' + (est.status === 'approved' ? 'score-hi' : 'score-mid') + '">' + esc(est.status) + '</span></td>'
+        + '<td data-label="Actions"><div style="display:flex;gap:6px;flex-wrap:wrap">'
+        + '<button type="button" class="btn btn-sm" data-edit-est="' + esc(est.id) + '">Edit</button>'
+        + '<a class="btn btn-sm btn-primary" target="_blank" rel="noopener" href="' + esc(shareUrl) + '">View / PDF</a>'
+        + (mailHref ? '<a class="btn btn-sm" href="' + esc(mailHref) + '">Email</a>' : '')
+        + '<button type="button" class="btn btn-sm btn-ghost" data-copy-link="' + esc(shareUrl) + '">Copy Link</button>'
+        + '<button type="button" class="btn btn-sm btn-ghost" style="color:#ff8693" data-del-est="' + esc(est.id) + '">Delete</button>'
+        + '</div></td></tr>';
+    }).join('');
+    wrap.innerHTML = head + '<div class="table-wrap"><table><thead><tr>'
+      + '<th>Estimate</th><th>Client</th><th>Project</th><th>Total</th><th>Status</th><th>Actions</th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
   function render() {
     renderKpis();
     renderStatusTabs();
     const list = filteredLeads();
     $('tableView').classList.toggle('hidden', state.view !== 'table');
     $('boardView').classList.toggle('hidden', state.view !== 'board');
+    $('estimatesView').classList.toggle('hidden', state.view !== 'estimates');
     $('btnViewTable').classList.toggle('active', state.view === 'table');
     $('btnViewBoard').classList.toggle('active', state.view === 'board');
+    $('btnViewEstimates').classList.toggle('active', state.view === 'estimates');
     if (state.view === 'table') renderTable(list);
-    else renderBoard(list);
+    else if (state.view === 'board') renderBoard(list);
+    else renderEstimatesDb();
   }
 
   async function loadData() {
     const qs = new URLSearchParams({ limit: '200' });
     if (state.filters.q) qs.set('q', state.filters.q);
     if (state.filters.hideDuplicates) qs.set('include_duplicates', '0');
-    const [statsRes, leadsRes] = await Promise.all([
+    const [statsRes, leadsRes, estRes, catRes] = await Promise.all([
       api('/api/admin/stats?days=30'),
       api('/api/admin/leads?' + qs.toString()),
+      api('/api/admin/estimates').catch(() => ({ estimates: [] })),
+      api('/api/admin/estimate-catalog').catch(() => ({ items: [] })),
     ]);
     state.stats = statsRes.stats || null;
     state.leads = leadsRes.leads || [];
+    state.estimates = estRes.estimates || [];
+    state.catalog = catRes.items || [];
     render();
+    if (!state.deepLinkHandled) {
+      state.deepLinkHandled = true;
+      const params = new URLSearchParams(location.search);
+      const editEstId = params.get('edit_est');
+      const leadId = params.get('lead');
+      if (editEstId) {
+        history.replaceState({}, '', '/admin');
+        if (leadId) await openDrawer(leadId);
+        const found = state.estimates.find((x) => x.id === editEstId);
+        if (found) openEstModal(found);
+      } else if (leadId) {
+        history.replaceState({}, '', '/admin');
+        await openDrawer(leadId);
+      }
+    }
   }
 
   async function updateLeadStatus(id, newStatus) {
@@ -553,16 +621,23 @@ const CRM_JS = `
       + '<div class="field full"><label for="dFollow">Follow-up Due</label><input id="dFollow" type="datetime-local" class="input" value="' + esc(toDatetimeLocal(l.follow_up_at)) + '"></div>'
       + '<div class="full"><button type="submit" class="btn btn-primary btn-block">Save Pipeline Changes</button></div>'
       + '</form></div>'
-      + '<div class="section"><h3>Project & Contact</h3>'
-      + '<div class="kv-grid">'
-      + '<div><b>Phone</b>' + esc(l.phone || '—') + '</div>'
-      + '<div><b>Email</b>' + esc(l.email || '—') + '</div>'
-      + '<div><b>City</b>' + esc(l.city || '—') + '</div>'
-      + '<div><b>Service</b>' + esc(l.service || '—') + '</div>'
-      + '<div><b>Request Type</b>' + esc(l.request_type || '—') + '</div>'
-      + '<div><b>Submitted</b>' + esc((l.created_at || '').slice(0, 16).replace('T', ' ')) + '</div>'
-      + '</div>'
-      + (l.message ? '<div class="msg-box">' + esc(l.message) + '</div>' : '')
+      + '<div class="section"><h3>Contact & Project Details</h3>'
+      + '<form id="contactForm" class="pipe-grid">'
+      + '<div class="field"><label for="cName">Name</label><input id="cName" class="input" required value="' + esc(l.name || '') + '"></div>'
+      + '<div class="field"><label for="cPhone">Phone</label><input id="cPhone" class="input" value="' + esc(l.phone || '') + '" placeholder="(818) 555-0100"></div>'
+      + '<div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" class="input" value="' + esc(l.email || '') + '"></div>'
+      + '<div class="field"><label for="cCity">City / Property Address</label><input id="cCity" class="input" value="' + esc(l.city || '') + '" placeholder="Address or City"></div>'
+      + '<div class="field"><label for="cService">Service</label><input id="cService" class="input" value="' + esc(l.service || '') + '"></div>'
+      + '<div class="field"><label for="cSegment">Segment</label><select id="cSegment" class="select">'
+      + '<option value="residential"' + (l.segment === 'residential' ? ' selected' : '') + '>Residential</option>'
+      + '<option value="commercial"' + (l.segment === 'commercial' ? ' selected' : '') + '>Commercial</option></select></div>'
+      + '<div class="field"><label for="cUrgency">Urgency</label><select id="cUrgency" class="select">'
+      + ['emergency','same-day','standard','planning'].map((u) => '<option value="' + u + '"' + (l.urgency === u ? ' selected' : '') + '>' + u + '</option>').join('')
+      + '</select></div>'
+      + '<div class="field"><label>Submitted</label><div class="input" style="display:flex;align-items:center;opacity:.8">' + esc((l.created_at || '').slice(0, 16).replace('T', ' ')) + '</div></div>'
+      + '<div class="field full"><label for="cMessage">Project Details / Scope Notes</label><textarea id="cMessage" class="textarea">' + esc(l.message || '') + '</textarea></div>'
+      + '<div class="full"><button type="submit" class="btn btn-block">Save Contact Info</button></div>'
+      + '</form>'
       + (reasons.length ? '<div class="reasons">' + reasons.map((r) => '<span class="reason-chip">' + esc(r) + '</span>').join('') + '</div>' : '')
       + renderEstimateBlock(l.estimate_json)
       + '</div>'
@@ -658,9 +733,19 @@ const CRM_JS = `
       + '<button type="button" class="btn btn-sm btn-ghost est-del" data-del-idx="' + idx + '" aria-label="Remove item">&times;</button>'
       + '</div>'
       + '<textarea class="textarea est-det" style="min-height:54px" placeholder="Scope details (materials, permits, inclusions...)">' + esc(it.detail || '') + '</textarea>'
+      + '<div style="display:flex;justify-content:flex-end"><button type="button" class="btn btn-sm btn-ghost" data-save-cat="' + idx + '">&#9733; Save to Catalog DB</button></div>'
       + '</div>'
     ).join('');
     recalcEstTotal();
+  }
+
+  function renderCatalogPicker() {
+    const sel = $('estCatalogPicker');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">+ Quick-add from Price Catalog (' + state.catalog.length + ' items)...</option>'
+      + state.catalog.map((c) =>
+        '<option value="' + esc(c.id) + '">' + esc(c.description) + ' ($' + Number(c.unit_price || 0).toLocaleString('en-US') + ')</option>'
+      ).join('');
   }
 
   function syncEstItemsFromDom() {
@@ -684,6 +769,8 @@ const CRM_JS = `
   function openEstModal(existingEst) {
     const l = (state.activeDetail && state.activeDetail.lead) || {};
     estDraft.id = existingEst ? existingEst.id : null;
+    estDraft.leadId = existingEst ? (existingEst.lead_id || null) : (state.activeLeadId || null);
+    renderCatalogPicker();
     $('estModalTitle').textContent = existingEst ? ('Edit Estimate #' + existingEst.estimate_num) : 'New Joist-Style Estimate';
     $('estClientName').value = existingEst ? existingEst.client_name : (l.name || '');
     $('estClientEmail').value = existingEst ? (existingEst.client_email || '') : (l.email || '');
@@ -759,6 +846,7 @@ const CRM_JS = `
   $('btnRefresh').addEventListener('click', () => loadData().then(() => toast('Refreshed')).catch((e) => toast(e.message)));
   $('btnViewTable').addEventListener('click', () => { state.view = 'table'; render(); });
   $('btnViewBoard').addEventListener('click', () => { state.view = 'board'; render(); });
+  $('btnViewEstimates').addEventListener('click', () => { state.view = 'estimates'; render(); });
 
   let searchTimer = null;
   $('searchInput').addEventListener('input', (e) => {
@@ -824,10 +912,17 @@ const CRM_JS = `
       openEstModal(null);
       return;
     }
+    if (e.target.id === 'btnNewStandaloneEst') {
+      state.activeLeadId = null;
+      state.activeDetail = null;
+      openEstModal(null);
+      return;
+    }
     const editEstBtn = e.target.closest('button[data-edit-est]');
     if (editEstBtn) {
       const estId = editEstBtn.getAttribute('data-edit-est');
-      const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId);
+      const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId)
+        || state.estimates.find((x) => x.id === estId);
       if (found) openEstModal(found);
       return;
     }
@@ -839,7 +934,8 @@ const CRM_JS = `
     const copyEmailBtn = e.target.closest('button[data-copy-email]');
     if (copyEmailBtn) {
       const estId = copyEmailBtn.getAttribute('data-copy-email');
-      const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId);
+      const found = ((state.activeDetail && state.activeDetail.estimates) || []).find((x) => x.id === estId)
+        || state.estimates.find((x) => x.id === estId);
       if (found) navigator.clipboard.writeText(formatJoistEmail(found)).then(() => toast('Joist email copied to clipboard'));
       return;
     }
@@ -848,8 +944,27 @@ const CRM_JS = `
       const estId = delEstBtn.getAttribute('data-del-est');
       if (!confirm('Delete this estimate? This cannot be undone.')) return;
       api('/api/admin/estimates/' + encodeURIComponent(estId), { method: 'DELETE' })
-        .then(() => { toast('Estimate deleted'); if (state.activeLeadId) openDrawer(state.activeLeadId); })
+        .then(async () => {
+          toast('Estimate deleted');
+          if (state.activeLeadId) await openDrawer(state.activeLeadId);
+          await loadData();
+        })
         .catch((err) => toast('Delete failed: ' + err.message));
+      return;
+    }
+    const saveCatBtn = e.target.closest('button[data-save-cat]');
+    if (saveCatBtn) {
+      syncEstItemsFromDom();
+      const it = estDraft.items[Number(saveCatBtn.getAttribute('data-save-cat'))];
+      if (!it || !it.description.trim()) { toast('Enter a line item title first'); return; }
+      api('/api/admin/estimate-catalog', {
+        method: 'POST',
+        body: JSON.stringify({ description: it.description, detail: it.detail, unit_price: it.unit_price, category: 'custom' }),
+      }).then((res) => {
+        if (res.item) state.catalog.push(res.item);
+        renderCatalogPicker();
+        toast('Saved to Price Catalog DB');
+      }).catch((err) => toast('Catalog error: ' + err.message));
       return;
     }
     const delIdxBtn = e.target.closest('button[data-del-idx]');
@@ -865,6 +980,23 @@ const CRM_JS = `
     estDraft.items.push({ description: '', detail: '', qty: 1, unit_price: 0 });
     renderEstItems();
   });
+  $('estCatalogPicker').addEventListener('change', (e) => {
+    const id = e.target.value;
+    if (!id) return;
+    const item = state.catalog.find((c) => c.id === id);
+    if (item) {
+      syncEstItemsFromDom();
+      estDraft.items.push({
+        description: item.description,
+        detail: item.detail || '',
+        qty: 1,
+        unit_price: Number(item.unit_price) || 0,
+      });
+      renderEstItems();
+      toast('Added from catalog');
+    }
+    e.target.value = '';
+  });
   $('estItemsBox').addEventListener('input', recalcEstTotal);
   $('estTax').addEventListener('input', recalcEstTotal);
   $('estModalClose').addEventListener('click', closeEstModal);
@@ -875,7 +1007,7 @@ const CRM_JS = `
     syncEstItemsFromDom();
     const payload = {
       id: estDraft.id || undefined,
-      lead_id: state.activeLeadId || null,
+      lead_id: estDraft.leadId || state.activeLeadId || null,
       client_name: $('estClientName').value.trim(),
       client_email: $('estClientEmail').value.trim(),
       client_phone: $('estClientPhone').value.trim(),
@@ -892,7 +1024,7 @@ const CRM_JS = `
     try {
       const res = await api('/api/admin/estimates', { method: 'POST', body: JSON.stringify(payload) });
       closeEstModal();
-      toast('Saved Estimate #' + res.estimate.estimate_num);
+      toast('Saved Estimate #' + res.estimate.estimate_num + ' & synced contact');
       if (state.activeLeadId) await openDrawer(state.activeLeadId);
       await loadData();
     } catch (err) {
@@ -956,6 +1088,31 @@ const CRM_JS = `
         render();
         await openDrawer(state.activeLeadId);
         toast('Lead saved');
+      } catch (err) {
+        toast('Save failed: ' + err.message);
+      }
+    }
+    if (e.target.id === 'contactForm') {
+      const payload = {
+        name: $('cName').value.trim(),
+        phone: $('cPhone').value.trim(),
+        email: $('cEmail').value.trim(),
+        city: $('cCity').value.trim(),
+        service: $('cService').value.trim(),
+        segment: $('cSegment').value,
+        urgency: $('cUrgency').value,
+        message: $('cMessage').value.trim(),
+      };
+      try {
+        const res = await api('/api/admin/lead/' + encodeURIComponent(state.activeLeadId), {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        const idx = state.leads.findIndex((x) => x.id === state.activeLeadId);
+        if (idx >= 0 && res.lead) state.leads[idx] = { ...state.leads[idx], ...res.lead };
+        render();
+        await openDrawer(state.activeLeadId);
+        toast('Contact info saved');
       } catch (err) {
         toast('Save failed: ' + err.message);
       }
@@ -1032,6 +1189,7 @@ export function renderAdminPage() {
       <div class="seg-toggle" role="group" aria-label="View mode">
         <button id="btnViewTable" type="button" class="active">Table</button>
         <button id="btnViewBoard" type="button">Board</button>
+        <button id="btnViewEstimates" type="button">Estimates</button>
       </div>
       <a href="/api/admin/leads.csv" class="btn btn-sm btn-ghost">CSV</a>
       <button id="btnRefresh" type="button" class="btn btn-sm">Refresh</button>
@@ -1069,6 +1227,7 @@ export function renderAdminPage() {
 
     <section id="tableView"></section>
     <section id="boardView" class="hidden"></section>
+    <section id="estimatesView" class="hidden"></section>
   </main>
 </div>
 
@@ -1111,9 +1270,14 @@ export function renderAdminPage() {
         <div class="field"><label for="estExpires">Valid Until</label><input id="estExpires" type="date" class="input"></div>
       </div>
       <div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
           <span class="muted" style="text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:.08em">Line Items (Title · Qty · Rate $)</span>
           <button id="btnAddEstItem" type="button" class="btn btn-sm">+ Add Line Item</button>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <select id="estCatalogPicker" class="select" aria-label="Quick-add from Price Catalog">
+            <option value="">+ Quick-add from Price Catalog...</option>
+          </select>
         </div>
         <div id="estItemsBox"></div>
       </div>

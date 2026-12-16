@@ -592,22 +592,40 @@ export async function handleAdminApi(request, env) {
     if (!/^[a-zA-Z0-9_-]{4,64}$/.test(id)) return json({ success: false, message: 'Bad id' }, 400);
     let body = {};
     try { body = await request.json(); } catch { body = {}; }
-    const allowed = ['status', 'owner', 'follow_up_at'];
+    const allowed = [
+      'status', 'owner', 'follow_up_at',
+      'name', 'phone', 'email', 'city', 'service', 'segment', 'urgency', 'message',
+    ];
     const pipelineStatuses = new Set(['new', 'contacted', 'qualified', 'quoted', 'won', 'lost', 'duplicate']);
+    const segments = new Set(['residential', 'commercial']);
+    const urgencies = new Set(['emergency', 'same-day', 'standard', 'planning']);
     const sets = [];
     const vals = [];
     const changed = {};
     for (const k of allowed) {
       if (typeof body[k] !== 'string') continue;
-      if (k === 'status' && !pipelineStatuses.has(body[k])) continue;
-      const v = body[k].trim().slice(0, 200);
+      const maxLen = k === 'message' ? 4000 : 200;
+      const v = body[k].trim().slice(0, maxLen);
+      if (k === 'status' && !pipelineStatuses.has(v)) continue;
+      if (k === 'segment' && !segments.has(v)) continue;
+      if (k === 'urgency' && !urgencies.has(v)) continue;
+      if (k === 'name' && !v) continue;
       sets.push(`${k} = ?`); vals.push(v);
       changed[k] = v;
+      if (k === 'phone') {
+        sets.push('phone_norm = ?'); vals.push(normalizePhone(v));
+      }
+      if (k === 'email') {
+        sets.push('email_norm = ?'); vals.push(normalizeEmail(v));
+      }
     }
     if (!sets.length) return json({ success: false, message: 'Nothing to update' }, 400);
     sets.push('updated_at = ?'); vals.push(new Date().toISOString());
     await DB(env).prepare(`UPDATE leads SET ${sets.join(', ')} WHERE id = ?`).bind(...vals, id).run();
-    const summary = Object.entries(changed).map(([k, v]) => `${k}: ${v || 'cleared'}`).join(' · ');
+    const summary = Object.entries(changed)
+      .map(([k, v]) => `${k}: ${k === 'message' ? 'updated' : (v || 'cleared')}`)
+      .join(' · ')
+      .slice(0, 190);
     await recordEvent(env, 'lead_updated', { leadId: id, label: summary, page: '/admin', meta: changed });
     const updated = await DB(env).prepare('SELECT * FROM leads WHERE id = ?').bind(id).first();
     return json({ success: true, lead: updated || null });
@@ -759,6 +777,50 @@ export async function handleAdminApi(request, env) {
     }) });
   }
 
+  if (path.startsWith('/api/admin/estimate-catalog/') && request.method === 'DELETE') {
+    if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
+    const id = path.slice('/api/admin/estimate-catalog/'.length);
+    if (!/^[a-zA-Z0-9_-]{3,64}$/.test(id)) return json({ success: false, message: 'Bad id' }, 400);
+    await DB(env).prepare('DELETE FROM estimate_catalog WHERE id = ?').bind(id).run();
+    return json({ success: true });
+  }
+
+  if (path === '/api/admin/estimate-catalog') {
+    if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
+    if (request.method === 'GET') {
+      try {
+        const rows = await DB(env).prepare(
+          'SELECT * FROM estimate_catalog ORDER BY category ASC, description ASC LIMIT 200'
+        ).all();
+        return json({ success: true, items: (rows && rows.results) || [] });
+      } catch {
+        return json({ success: true, items: [] });
+      }
+    }
+    if (request.method === 'POST') {
+      let b = {};
+      try { b = await request.json(); } catch { b = {}; }
+      const description = String(b.description || '').trim().slice(0, 200);
+      if (!description) return json({ success: false, message: 'description is required' }, 400);
+      const category = String(b.category || 'general').trim().slice(0, 40);
+      const detail = String(b.detail || '').trim().slice(0, 1000);
+      const unitPrice = Math.max(0, Math.min(1000000, Math.round((Number(b.unit_price) || 0) * 100) / 100));
+      const now = new Date().toISOString();
+      const id = b.id && /^[a-zA-Z0-9_-]{3,64}$/.test(String(b.id)) ? String(b.id) : uid('cat');
+      await DB(env).prepare(
+        `INSERT INTO estimate_catalog (id, category, description, detail, unit_price, created_at, updated_at)
+         VALUES (?,?,?,?,?,?,?)
+         ON CONFLICT(id) DO UPDATE SET
+           category = excluded.category, description = excluded.description,
+           detail = excluded.detail, unit_price = excluded.unit_price, updated_at = excluded.updated_at`
+      ).bind(id, category, description, detail, unitPrice, now, now).run();
+      return json({
+        success: true,
+        item: { id, category, description, detail, unit_price: unitPrice, updated_at: now },
+      });
+    }
+  }
+
   if (path.startsWith('/api/admin/estimates/') && request.method === 'DELETE') {
     if (!DB(env)) return json({ success: false, message: 'No database' }, 503);
     const id = path.slice('/api/admin/estimates/'.length);
@@ -866,16 +928,37 @@ export async function handleAdminApi(request, env) {
         }
       }
 
-      if (leadId && status === 'sent') {
+      const shareUrl = `${url.origin}/quote/${est.public_token}`;
+      if (leadId) {
         try {
-          await DB(env).prepare(
-            `UPDATE leads SET status = 'quoted', updated_at = ?
-              WHERE id = ? AND status IN ('new','contacted','qualified')`
-          ).bind(now, leadId).run();
+          const estSummary = JSON.stringify({
+            estimate_num: est.estimate_num,
+            total_cents: est.total_cents,
+            low: Math.round(est.total_cents / 100),
+            high: Math.round(est.total_cents / 100),
+            status: est.status,
+            summary: est.project_title,
+            share_url: shareUrl,
+          });
+          const syncSets = ['estimate_json = ?', 'updated_at = ?'];
+          const syncVals = [estSummary, now];
+          if (clientName) { syncSets.push('name = ?'); syncVals.push(clientName); }
+          if (clientPhone) {
+            syncSets.push('phone = ?', 'phone_norm = ?');
+            syncVals.push(clientPhone, normalizePhone(clientPhone));
+          }
+          if (clientEmail) {
+            syncSets.push('email = ?', 'email_norm = ?');
+            syncVals.push(clientEmail, normalizeEmail(clientEmail));
+          }
+          if (clientAddress) { syncSets.push('city = ?'); syncVals.push(clientAddress); }
+          if (status === 'sent') {
+            syncSets.push("status = CASE WHEN status IN ('new','contacted','qualified') THEN 'quoted' ELSE status END");
+          }
+          await DB(env).prepare(`UPDATE leads SET ${syncSets.join(', ')} WHERE id = ?`).bind(...syncVals, leadId).run();
         } catch { /* non-fatal */ }
       }
 
-      const shareUrl = `${url.origin}/quote/${est.public_token}`;
       return json({
         success: true,
         estimate: est,
@@ -1004,7 +1087,7 @@ export async function handlePublicEstimate(request, env) {
     } catch { /* non-fatal */ }
   }
 
-  return new Response(renderClientEstimatePage(est), {
+  return new Response(renderClientEstimatePage(est, { isAdmin: viewerIsAdmin }), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',

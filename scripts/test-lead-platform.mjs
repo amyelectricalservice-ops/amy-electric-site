@@ -469,13 +469,17 @@ describe('CRM admin session & API', () => {
     assert.match(viewHtml, /\$2,850\.00/);
     assert.equal(savedEst.status, 'viewed');
 
-    // Admin preview must NOT flip a sent estimate to viewed
+    // Admin preview must NOT flip a sent estimate to viewed, and shows Edit Estimate button
     savedEst.status = 'sent';
     const adminViewRes = await handlePublicEstimate(new Request(created.share_url, {
       headers: { Authorization: `Bearer ${SECRET}` },
     }), env);
     assert.equal(adminViewRes.status, 200);
     assert.equal(savedEst.status, 'sent');
+    const adminHtml = await adminViewRes.text();
+    assert.match(adminHtml, /Edit Estimate/);
+    assert.doesNotMatch(viewHtml, /Edit Estimate/);
+    assert.ok(db.writes.some((w) => /UPDATE leads SET estimate_json = \?/.test(w.sql)));
 
     const approveRes = await handlePublicEstimate(new Request(`${created.share_url}/approve`, {
       method: 'POST',
@@ -493,5 +497,42 @@ describe('CRM admin session & API', () => {
     }), env);
     assert.equal(delRes.status, 200);
     assert.ok(db.writes.some((w) => /DELETE FROM crm_estimates WHERE id = \?/.test(w.sql)));
+  });
+
+  it('supports estimate catalog CRUD and full contact editing on /api/admin/lead/:id', async () => {
+    const db = crmStubDb({ lead: { id: 'lead_1', name: 'Neil Hansen' } });
+    const env = { ADMIN_TOKEN: SECRET, CRM_DB: db };
+
+    const catSave = await handleAdminApi(new Request('https://amyelectric.com/api/admin/estimate-catalog', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ category: 'panel', description: '200A Upgrade', detail: 'Full swap', unit_price: 3500 }),
+    }), env);
+    assert.equal(catSave.status, 200);
+    const catBody = await catSave.json();
+    assert.equal(catBody.item.unit_price, 3500);
+    assert.ok(db.writes.some((w) => /INSERT INTO estimate_catalog/.test(w.sql)));
+
+    const contactEdit = await handleAdminApi(new Request('https://amyelectric.com/api/admin/lead/lead_1', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${SECRET}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Neil Hansen',
+        phone: '(818) 555-9900',
+        email: 'Neil@Example.com',
+        city: 'Pacific View Dr, Hollywood Hills 90068',
+        service: 'panel-upgrade',
+        segment: 'residential',
+        urgency: 'same-day',
+        message: '100A FPE replacement quote',
+      }),
+    }), env);
+    assert.equal(contactEdit.status, 200);
+    const updateWrite = db.writes.find((w) => /UPDATE leads SET/.test(w.sql));
+    assert.ok(updateWrite, 'expected UPDATE leads');
+    assert.match(updateWrite.sql, /phone_norm = \?/);
+    assert.match(updateWrite.sql, /email_norm = \?/);
+    assert.ok(updateWrite.args.includes('8185559900'));
+    assert.ok(updateWrite.args.includes('neil@example.com'));
   });
 });

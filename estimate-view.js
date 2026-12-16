@@ -132,12 +132,13 @@ td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 }
 `;
 
-export function renderClientEstimatePage(est) {
+export function renderClientEstimatePage(est, { isAdmin = false } = {}) {
   let items = [];
   try { items = JSON.parse(est.items_json || '[]'); } catch { items = []; }
   const createdDate = (est.created_at || '').slice(0, 10);
   const expiresDate = (est.expires_at || '').slice(0, 10);
   const isApproved = est.status === 'approved';
+  const editHref = `/admin?edit_est=${encodeURIComponent(est.id)}${est.lead_id ? `&lead=${encodeURIComponent(est.lead_id)}` : ''}`;
 
   const rowsHtml = items.map((it) => {
     const qty = Number(it.qty) || 1;
@@ -186,8 +187,9 @@ export function renderClientEstimatePage(est) {
 <div class="bar no-print">
   <div class="bar-brand">AMY <span>Electric</span> · Estimate #${esc(est.estimate_num)}</div>
   <div class="bar-actions">
+    ${isAdmin ? `<a class="btn btn-gold" href="${esc(editHref)}">Edit Estimate</a>` : ''}
     <a class="btn" href="tel:18183025614">Call (818) 302-5614</a>
-    <button type="button" class="btn btn-gold" onclick="window.print()">Print / Save PDF</button>
+    <button type="button" class="btn ${isAdmin ? '' : 'btn-gold'}" onclick="window.print()">Print / Save PDF</button>
   </div>
 </div>
 
