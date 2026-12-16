@@ -95,14 +95,26 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 tbody tr{cursor:pointer;transition:background .12s}
 tbody tr:hover{background:rgba(245,166,35,.06)}
 tbody tr:last-child td{border-bottom:none}
-.inline-status{min-height:34px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font-size:13px}
+.inline-status{min-height:34px;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--navy);color:var(--ink);font-size:13px;width:100%;max-width:165px}
+.step-mini{margin-top:5px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.step-bar{flex:1;height:5px;background:var(--navy);border-radius:999px;overflow:hidden;min-width:56px}
+.step-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ok));border-radius:999px}
+.stepper{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.step-btn{display:flex;align-items:center;gap:7px;min-height:38px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:var(--navy2);color:var(--muted);font-size:12px;font-weight:600;text-align:left;transition:border-color .15s,background .15s}
+.step-btn:hover{border-color:var(--gold);color:var(--ink)}
+.step-btn .sn{width:20px;height:20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--navy);color:var(--muted);flex:none}
+.step-btn.done{border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1);color:#a7f3d0}
+.step-btn.done .sn{background:var(--ok);color:#0b1628}
+.step-btn.active{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);box-shadow:0 0 0 1px rgba(245,166,35,.35)}
+.step-btn.active .sn{background:var(--gold);color:#0b1628}
+.step-btn.lost{border-color:rgba(255,92,108,.45);background:var(--danger-dim);color:#ff8693}
 .cell-title{font-weight:600;color:var(--ink)}
 .cell-sub{font-size:12px;color:var(--muted);margin-top:2px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty-state{padding:42px 20px;text-align:center;color:var(--muted)}
 
 /* Kanban board */
-.board{display:grid;grid-template-columns:repeat(6,minmax(195px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px;align-items:start}
-.col{background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);min-height:260px;display:flex;flex-direction:column}
+.board{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px;align-items:flex-start}
+.col{flex:0 0 215px;background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);min-height:260px;display:flex;flex-direction:column}
 .col.drag-over{border-color:var(--gold);background:rgba(245,166,35,.07)}
 .col-head{padding:12px 12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .col-head .cnt{background:var(--navy);color:var(--gold);padding:2px 8px;border-radius:999px;font-size:12px}
@@ -212,8 +224,43 @@ tbody tr:last-child td{border-bottom:none}
 
 const CRM_JS = `
 (function(){
-  const STATUSES = ['new','contacted','qualified','quoted','won','lost'];
+  const JOB_STEPS = [
+    { key: 'new', label: 'New Lead' },
+    { key: 'contacted', label: 'Contacted' },
+    { key: 'site-visit', label: 'Site Visit' },
+    { key: 'quoted', label: 'Estimate Sent' },
+    { key: 'approved', label: 'Approved' },
+    { key: 'permit', label: 'Permit / Utility' },
+    { key: 'scheduled', label: 'Scheduled' },
+    { key: 'in-progress', label: 'In Progress' },
+    { key: 'inspection', label: 'Inspection' },
+    { key: 'invoiced', label: 'Invoiced' },
+    { key: 'completed', label: 'Completed' },
+  ];
+  const STATUSES = [...JOB_STEPS.map((s) => s.key), 'lost'];
   const ALL_STATUSES = [...STATUSES, 'duplicate'];
+  const STATUS_LABELS = Object.fromEntries([
+    ...JOB_STEPS.map((s) => [s.key, s.label]),
+    ['qualified', 'Site Visit'],
+    ['won', 'Completed'],
+    ['lost', 'Lost'],
+    ['duplicate', 'Duplicate'],
+  ]);
+  function canonicalStatus(st) {
+    if (st === 'won') return 'completed';
+    if (st === 'qualified') return 'site-visit';
+    return st || 'new';
+  }
+  function stepIndex(st) {
+    const c = canonicalStatus(st);
+    return JOB_STEPS.findIndex((s) => s.key === c);
+  }
+  function statusOptionsHtml(current) {
+    const cur = canonicalStatus(current);
+    return ALL_STATUSES.map((s) =>
+      '<option value="' + s + '"' + (cur === s ? ' selected' : '') + '>' + esc(STATUS_LABELS[s] || s) + '</option>'
+    ).join('');
+  }
   const state = {
     view: 'table',
     leads: [],
@@ -329,9 +376,10 @@ const CRM_JS = `
     const counts = { '': state.leads.length };
     for (const s of STATUSES) counts[s] = 0;
     for (const l of state.leads) {
-      if (counts[l.status] != null) counts[l.status] += 1;
+      const c = canonicalStatus(l.status);
+      if (counts[c] != null) counts[c] += 1;
     }
-    const tabs = [{ key: '', label: 'All' }, ...STATUSES.map((s) => ({ key: s, label: s[0].toUpperCase() + s.slice(1) }))];
+    const tabs = [{ key: '', label: 'All' }, ...STATUSES.map((s) => ({ key: s, label: STATUS_LABELS[s] || s }))];
     $('statusTabs').innerHTML = tabs.map((t) =>
       '<button type="button" class="tab' + (state.filters.status === t.key ? ' active' : '') + '" data-status="' + t.key + '">'
       + esc(t.label) + ' <span class="cnt">' + (counts[t.key] || 0) + '</span></button>'
@@ -340,7 +388,7 @@ const CRM_JS = `
 
   function filteredLeads() {
     return state.leads.filter((l) => {
-      if (state.filters.status && l.status !== state.filters.status) return false;
+      if (state.filters.status && canonicalStatus(l.status) !== state.filters.status) return false;
       if (state.filters.segment && l.segment !== state.filters.segment) return false;
       if (state.filters.urgency && l.urgency !== state.filters.urgency) return false;
       if (state.filters.hideDuplicates && !state.filters.status && (l.status === 'duplicate' || l.duplicate_of)) return false;
@@ -372,7 +420,12 @@ const CRM_JS = `
     }
     const rows = list.map((l) => {
       const photos = Number(l.file_count) > 0 ? ' <span class="photo-badge">' + Number(l.file_count) + ' file' + (Number(l.file_count) > 1 ? 's' : '') + '</span>' : '';
-      const opts = ALL_STATUSES.map((s) => '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + s + '</option>').join('');
+      const opts = statusOptionsHtml(l.status);
+      const sIdx = stepIndex(l.status);
+      const pct = sIdx >= 0 ? Math.round(((sIdx + 1) / JOB_STEPS.length) * 100) : 0;
+      const stepMeta = sIdx >= 0
+        ? '<div class="step-mini"><span class="step-bar"><i style="width:' + pct + '%"></i></span><span>' + (sIdx + 1) + '/' + JOB_STEPS.length + '</span></div>'
+        : '';
       const preview = formatMessagePreview(l.message);
       return '<tr data-id="' + esc(l.id) + '">'
         + '<td data-label="When">' + esc(fmtWhen(l.created_at)) + '</td>'
@@ -383,7 +436,7 @@ const CRM_JS = `
         + '<td data-label="Score"><span class="pill ' + scoreClass(l.score) + '">' + esc(l.score) + '</span></td>'
         + '<td data-label="Type"><span class="pill seg-' + esc(l.segment) + '">' + esc(l.segment) + '</span> '
         + '<span class="pill urg-' + esc(l.urgency) + '">' + esc(l.urgency) + '</span></td>'
-        + '<td data-label="Status"><select class="inline-status" data-inline-status="' + esc(l.id) + '" aria-label="Pipeline status">' + opts + '</select></td>'
+        + '<td data-label="Status"><select class="inline-status" data-inline-status="' + esc(l.id) + '" aria-label="Pipeline status">' + opts + '</select>' + stepMeta + '</td>'
         + '<td data-label="Follow-up">' + fmtFollowUp(l.follow_up_at) + '</td>'
         + '<td data-label="Source" class="muted">' + esc((l.source_page || '/').slice(0, 34)) + '</td>'
         + '</tr>';
@@ -397,17 +450,18 @@ const CRM_JS = `
     const byStatus = {};
     for (const s of STATUSES) byStatus[s] = [];
     for (const l of list) {
-      if (byStatus[l.status]) byStatus[l.status].push(l);
+      const c = canonicalStatus(l.status);
+      if (byStatus[c]) byStatus[c].push(l);
     }
     $('boardView').innerHTML = '<div class="board">' + STATUSES.map((s) => {
       const items = byStatus[s];
       const cards = items.map((l) => {
         const photos = Number(l.file_count) > 0 ? '<span class="photo-badge">' + Number(l.file_count) + ' file' + (Number(l.file_count) > 1 ? 's' : '') + '</span>' : '';
-        const opts = STATUSES.map((st) => '<option value="' + st + '"' + (st === l.status ? ' selected' : '') + '>' + st + '</option>').join('');
+        const opts = STATUSES.map((st) => '<option value="' + st + '"' + (st === canonicalStatus(l.status) ? ' selected' : '') + '>' + esc(STATUS_LABELS[st] || st) + '</option>').join('');
         return '<div class="kcard" draggable="true" data-id="' + esc(l.id) + '">'
           + '<div class="kcard-top"><div class="kcard-name">' + esc(l.name || 'Unnamed') + '</div>'
           + '<span class="pill ' + scoreClass(l.score) + '">' + esc(l.score) + '</span></div>'
-          + '<div class="muted">' + esc(l.service || 'General') + (l.city ? ' · ' + esc(l.city) : '') + '</div>'
+          + '<div class="muted">' + esc(serviceLabel(l.service)) + (l.city ? ' · ' + esc(l.city) : '') + '</div>'
           + '<div class="kcard-meta">'
           + '<span class="pill urg-' + esc(l.urgency) + '">' + esc(l.urgency) + '</span>'
           + '<span class="pill seg-' + esc(l.segment) + '">' + esc(l.segment) + '</span>'
@@ -417,7 +471,7 @@ const CRM_JS = `
           + '</div></div>';
       }).join('');
       return '<div class="col" data-col-status="' + s + '">'
-        + '<div class="col-head"><span>' + esc(s) + '</span><span class="cnt">' + items.length + '</span></div>'
+        + '<div class="col-head"><span>' + esc(STATUS_LABELS[s] || s) + '</span><span class="cnt">' + items.length + '</span></div>'
         + '<div class="col-body">' + (cards || '<div class="muted" style="text-align:center;padding:18px 6px">No leads</div>') + '</div>'
         + '</div>';
     }).join('') + '</div>';
@@ -563,7 +617,19 @@ const CRM_JS = `
     const tel = cleanTel(l.phone);
     let reasons = [];
     try { reasons = JSON.parse(l.score_reasons || '[]'); } catch { reasons = []; }
-    const statusOpts = ALL_STATUSES.map((s) => '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + s + '</option>').join('');
+    const statusOpts = statusOptionsHtml(l.status);
+    const curStepIdx = stepIndex(l.status);
+    const stepperHtml = '<div class="stepper">' + JOB_STEPS.map((st, idx) => {
+      const isDone = curStepIdx >= 0 && idx < curStepIdx;
+      const isActive = idx === curStepIdx;
+      const cls = isActive ? ' active' : isDone ? ' done' : '';
+      return '<button type="button" class="step-btn' + cls + '" data-step-status="' + st.key + '">'
+        + '<span class="sn">' + (isDone ? '&#10003;' : (idx + 1)) + '</span>'
+        + '<span>' + esc(st.label) + '</span></button>';
+    }).join('')
+      + '<button type="button" class="step-btn' + (l.status === 'lost' ? ' lost' : '') + '" data-step-status="lost">'
+      + '<span class="sn">&times;</span><span>Lost</span></button>'
+      + '</div>';
 
     const filesHtml = (d.files && d.files.length)
       ? '<div class="photo-grid">' + d.files.map((f) => {
@@ -632,6 +698,9 @@ const CRM_JS = `
       + '<a class="qa-btn' + (tel ? '' : ' qa-disabled') + '" href="' + (tel ? 'sms:' + esc(tel) : '#') + '">Text</a>'
       + '<a class="qa-btn' + (l.email ? '' : ' qa-disabled') + '" href="' + (l.email ? 'mailto:' + esc(l.email) : '#') + '">Email</a>'
       + '</div>'
+      + '<div class="section"><h3>Job Workflow Steps'
+      + (curStepIdx >= 0 ? ' (Step ' + (curStepIdx + 1) + ' of ' + JOB_STEPS.length + ' · ' + esc(JOB_STEPS[curStepIdx].label) + ')' : ' (' + esc(STATUS_LABELS[l.status] || l.status) + ')')
+      + '</h3>' + stepperHtml + '</div>'
       + '<div class="section"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
       + '<h3 style="margin:0">Joist-Style Estimates</h3>'
       + '<button type="button" id="btnBuildEst" class="btn btn-sm btn-primary">+ Build Estimate</button></div>'
@@ -905,7 +974,7 @@ const CRM_JS = `
     render();
   });
   $('kpiCardWon').addEventListener('click', () => {
-    state.filters.status = state.filters.status === 'won' ? '' : 'won';
+    state.filters.status = state.filters.status === 'approved' ? '' : 'approved';
     render();
   });
 
@@ -929,6 +998,11 @@ const CRM_JS = `
       $('lightboxName').textContent = lbImg.getAttribute('data-name') || '';
       $('lightboxDl').href = lbImg.getAttribute('data-dl') || '#';
       $('lightbox').classList.remove('hidden');
+      return;
+    }
+    const stepBtn = e.target.closest('button[data-step-status]');
+    if (stepBtn && state.activeLeadId) {
+      updateLeadStatus(state.activeLeadId, stepBtn.getAttribute('data-step-status'));
       return;
     }
     if (e.target.id === 'btnBuildEst') {
