@@ -36,13 +36,13 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--navy2);
-  border: 1px solid rgba(255,255,255,.08);
-  transition: border-color .2s, transform .2s;
+  border: 1px solid rgba(255,255,255,.1);
+  transition: border-color .2s ease, box-shadow .2s ease;
   cursor: pointer;
 }
 .gallery-item:hover {
   border-color: var(--gold);
-  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.45);
 }
 .gallery-item img,
 .gallery-item picture {

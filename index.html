@@ -455,9 +455,9 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
           <span class="badge"><span class="dot"></span> 4.9★ on Google · 87 Reviews</span>
         </div>
         <div class="hero-ctas">
-          <a href="tel:18183025614" class="btn btn-gold">☎ Call (818) 302-5614</a>
+          <a href="tel:18183025614" class="btn btn-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (818) 302-5614</a>
           <a href="#estimator" class="btn btn-outline">Get My Price in 60 Seconds</a>
-          <a href="book" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);">📅 Book a Time</a>
+          <a href="book" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book a Time</a>
         </div>
       </div>
       <div class="hero-img">
@@ -625,9 +625,13 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
         </ul>
       </div>
       <div class="why-img">
-        <div style="padding: 40px; text-align:center;">
-          <div style="font-size:80px; margin-bottom:16px;">⚡</div>
-          <div style="font-family:var(--cond); font-size:18px; font-weight:700; color: var(--white);">Serving Greater LA<br>Since 2012</div>
+        <picture>
+          <source srcset="img/gallery/gallery-ev-eviq-wall-400w.webp 400w, img/gallery/gallery-ev-eviq-wall-800w.webp 800w, img/gallery/gallery-ev-eviq-wall-1200w.webp 1200w" sizes="(max-width: 900px) 100vw, 520px" type="image/webp">
+          <img src="img/gallery/gallery-ev-eviq-wall-1200w.jpg" alt="Cleanly mounted hardwired Level 2 EV charger with EMT conduit installed by AMY Electric in Los Angeles" width="1200" height="900" loading="lazy" decoding="async">
+        </picture>
+        <div class="why-img-badge">
+          <strong>Serving Greater LA Since 2012</strong>
+          <span>CSLB C-10 #981578 · EVITP #4051604</span>
         </div>
       </div>
     </div>
@@ -676,8 +680,9 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
   <div id="estimator" style="scroll-margin-top: 100px;"></div>
   <div class="wrap" style="max-width: 760px;">
     <div class="section-label">Quick Quote</div>
-    <div class="rebate-banner" role="status" style="margin: 0 auto 16px; max-width: 560px; padding: 10px 16px; background: rgba(201,168,76,.12); border: 1px solid var(--gold); border-radius: 8px; color: var(--white); font-size: 14px; line-height: 1.4;">
-      ⚡ <strong>LADWP rebate:</strong> up to $1,000 back on a qualifying Level 2 home charger install. We handle the paperwork.
+    <div class="rebate-banner" role="status">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span><strong>LADWP rebate:</strong> up to $1,000 back on a qualifying Level 2 home charger install. We handle the paperwork.</span>
     </div>
     <h2>See Your Price Instantly</h2>
     <p>Pick your project and answer two or three quick questions to see an honest range — before we ask for a single contact detail.</p>
@@ -977,59 +982,47 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
       <h2>Electrical Project Profiles</h2>
       <p style="max-width:620px; margin:0; color:var(--gray);">Real completed projects across Greater LA — EV charger installations, panel upgrades, rewiring, and commercial work with permits pulled and inspected. <a href="case-studies/" style="color:var(--gold); font-weight:600;">View all case studies →</a></p>
     </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap:24px;">
+    <div class="project-grid">
       <!-- Card 1: Glendale -->
-      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:6px; overflow:hidden;">
-        <div style="aspect-ratio:4/3; overflow:hidden;"><img width="800" height="600" src="img/projects/level-2-ev-charger-glendale.webp" srcset="img/projects/level-2-ev-charger-glendale-400w.webp 400w, img/projects/level-2-ev-charger-glendale.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="Hardwired Level 2 EV charger installed in a Glendale residential garage" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div style="padding:20px;">
-          <h3 style="font-family:var(--cond); font-weight:800; font-size:18px; margin:0 0 8px;"><a href="case-studies/glendale-ev-charger" style="color:inherit;">Hardwired Level 2 EV Charger Installation in Glendale</a></h3>
-          <p style="font-size:14px; color:var(--gray); margin:0 0 12px;">Installed a dedicated 240V/60A circuit in EMT conduit with a hardwired Level 2 EVSE charger, complete with load calculation verification.</p>
-          <p style="font-size:13px; color:var(--gray); margin:0;"><strong>Glendale • EV Charger Installation • EVITP Certified</strong></p>
-          <div style="margin-top:8px; display:flex; align-items:center; gap:4px;">
-            <span style="width:12px; height:12px; border:2px solid var(--gold); border-radius:50%; display:inline-block; flex-shrink:0;"></span>
-            <span style="font-size:12px; color:var(--gray)">Permitted & Inspected</span>
-          </div>
+      <article class="project-card">
+        <div class="project-media"><img width="800" height="600" src="img/projects/level-2-ev-charger-glendale.webp" srcset="img/projects/level-2-ev-charger-glendale-400w.webp 400w, img/projects/level-2-ev-charger-glendale.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="Hardwired Level 2 EV charger installed in a Glendale residential garage" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <h3><a href="case-studies/glendale-ev-charger">Hardwired Level 2 EV Charger Installation in Glendale</a></h3>
+          <p>Installed a dedicated 240V/60A circuit in EMT conduit with a hardwired Level 2 EVSE charger, complete with load calculation verification.</p>
+          <div class="project-meta">Glendale · EV Charger Installation · EVITP Certified</div>
+          <span class="project-verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Permitted &amp; Inspected</span>
         </div>
-      </div>
+      </article>
       <!-- Card 2: Sherman Oaks -->
-      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:6px; overflow:hidden;">
-        <div style="aspect-ratio:4/3; overflow:hidden;"><img width="800" height="600" src="img/projects/200a-panel-upgrade-sherman-oaks.webp" srcset="img/projects/200a-panel-upgrade-sherman-oaks-400w.webp 400w, img/projects/200a-panel-upgrade-sherman-oaks.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="200A main service panel upgrade in Sherman Oaks" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div style="padding:20px;">
-          <h3 style="font-family:var(--cond); font-weight:800; font-size:18px; margin:0 0 8px;"><a href="case-studies/sherman-oaks-panel-upgrade" style="color:inherit;">100A to 200A Main Service Panel Upgrade in Sherman Oaks</a></h3>
-          <p style="font-size:14px; color:var(--gray); margin:0 0 12px;">Replaced an outdated 100A fuse/breaker box with a modern 200A EV-ready main service panel, new grounding electrode system, and AFCI/GFCI breakers.</p>
-          <p style="font-size:13px; color:var(--gray); margin:0;"><strong>Sherman Oaks • 200A Panel Upgrade • LADWP Compliant</strong></p>
-          <div style="margin-top:8px; display:flex; align-items:center; gap:4px;">
-            <span style="width:12px; height:12px; border:2px solid var(--gold); border-radius:50%; display:inline-block; flex-shrink:0;"></span>
-            <span style="font-size:12px; color:var(--gray)">Permitted & Inspected</span>
-          </div>
+      <article class="project-card">
+        <div class="project-media"><img width="800" height="600" src="img/projects/200a-panel-upgrade-sherman-oaks.webp" srcset="img/projects/200a-panel-upgrade-sherman-oaks-400w.webp 400w, img/projects/200a-panel-upgrade-sherman-oaks.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="200A main service panel upgrade in Sherman Oaks" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <h3><a href="case-studies/sherman-oaks-panel-upgrade">100A to 200A Main Service Panel Upgrade in Sherman Oaks</a></h3>
+          <p>Replaced an outdated 100A fuse/breaker box with a modern 200A EV-ready main service panel, new grounding electrode system, and AFCI/GFCI breakers.</p>
+          <div class="project-meta">Sherman Oaks · 200A Panel Upgrade · LADWP Compliant</div>
+          <span class="project-verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Permitted &amp; Inspected</span>
         </div>
-      </div>
+      </article>
       <!-- Card 3: Valley Village & North Hollywood -->
-      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:6px; overflow:hidden;">
-        <div style="aspect-ratio:4/3; overflow:hidden;"><img width="800" height="600" src="img/projects/multi-unit-ev-subpanel-valley-village.webp" srcset="img/projects/multi-unit-ev-subpanel-valley-village-400w.webp 400w, img/projects/multi-unit-ev-subpanel-valley-village.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="Multi-unit EV charging subpanel installation" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div style="padding:20px;">
-          <h3 style="font-family:var(--cond); font-weight:800; font-size:18px; margin:0 0 8px;"><a href="case-studies/multi-unit-ev-subpanel" style="color:inherit;">Multi-Unit Residential Subpanel & EV Charging Upgrade in Valley Village</a></h3>
-          <p style="font-size:14px; color:var(--gray); margin:0 0 12px;">Installed high-capacity distribution subpanels and dedicated Level 2 charging circuits for multi-family residential parking stalls.</p>
-          <p style="font-size:13px; color:var(--gray); margin:0;"><strong>Valley Village/North Hollywood • Multi-Unit EV • Subpanel Upgrade</strong></p>
-          <div style="margin-top:8px; display:flex; align-items:center; gap:4px;">
-            <span style="width:12px; height:12px; border:2px solid var(--gold); border-radius:50%; display:inline-block; flex-shrink:0;"></span>
-            <span style="font-size:12px; color:var(--gray)">Permitted & Inspected</span>
-          </div>
+      <article class="project-card">
+        <div class="project-media"><img width="800" height="600" src="img/projects/multi-unit-ev-subpanel-valley-village.webp" srcset="img/projects/multi-unit-ev-subpanel-valley-village-400w.webp 400w, img/projects/multi-unit-ev-subpanel-valley-village.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="Multi-unit EV charging subpanel installation" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <h3><a href="case-studies/multi-unit-ev-subpanel">Multi-Unit Residential Subpanel &amp; EV Charging Upgrade in Valley Village</a></h3>
+          <p>Installed high-capacity distribution subpanels and dedicated Level 2 charging circuits for multi-family residential parking stalls.</p>
+          <div class="project-meta">Valley Village / North Hollywood · Multi-Unit EV · Subpanel Upgrade</div>
+          <span class="project-verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Permitted &amp; Inspected</span>
         </div>
-      </div>
+      </article>
       <!-- Card 4: Winnetka -->
-      <div style="background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:6px; overflow:hidden;">
-        <div style="aspect-ratio:4/3; overflow:hidden;"><img width="800" height="600" src="img/projects/200a-service-release-winnetka.webp" srcset="img/projects/200a-service-release-winnetka-400w.webp 400w, img/projects/200a-service-release-winnetka.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="200A service upgrade and meter release in Winnetka" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover;"></div>
-        <div style="padding:20px;">
-          <h3 style="font-family:var(--cond); font-weight:800; font-size:18px; margin:0 0 8px;"><a href="case-studies/winnetka-service-release" style="color:inherit;">200A Service Upgrade & Meter Release in Winnetka</a></h3>
-          <p style="font-size:14px; color:var(--gray); margin:0 0 12px;">Upgraded overhead/underground service entrance conductors, installed a new 200A main breaker load center, and labeled all branch circuits to California Electrical Code.</p>
-          <p style="font-size:13px; color:var(--gray); margin:0;"><strong>Winnetka • Service Upgrade • Residential</strong></p>
-          <div style="margin-top:8px; display:flex; align-items:center; gap:4px;">
-            <span style="width:12px; height:12px; border:2px solid var(--gold); border-radius:50%; display:inline-block; flex-shrink:0;"></span>
-            <span style="font-size:12px; color:var(--gray)">Permitted & Inspected</span>
-          </div>
+      <article class="project-card">
+        <div class="project-media"><img width="800" height="600" src="img/projects/200a-service-release-winnetka.webp" srcset="img/projects/200a-service-release-winnetka-400w.webp 400w, img/projects/200a-service-release-winnetka.webp 800w" sizes="(max-width: 768px) calc(100vw - 48px), 340px" alt="200A service upgrade and meter release in Winnetka" loading="lazy" decoding="async"></div>
+        <div class="project-body">
+          <h3><a href="case-studies/winnetka-service-release">200A Service Upgrade &amp; Meter Release in Winnetka</a></h3>
+          <p>Upgraded overhead/underground service entrance conductors, installed a new 200A main breaker load center, and labeled all branch circuits to California Electrical Code.</p>
+          <div class="project-meta">Winnetka · Service Upgrade · Residential</div>
+          <span class="project-verified"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Permitted &amp; Inspected</span>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1228,12 +1221,7 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
 })();
 </script>
 <script>if(navigator.modelContext){var s=document.createElement("script");s.defer=true;s.src="js/webmcp.js";document.head.appendChild(s);}</script>
-<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call Now — AMY Electric (818) 302-5614"><span class="sticky-icon" aria-hidden="true">📞</span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text Us — AMY Electric"><span class="sticky-icon" aria-hidden="true">💬</span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="#estimator"><span class="sticky-icon" aria-hidden="true">📋</span><span class="sticky-label">Get Estimate</span></a></div>
-  <div>
-    <div class="badge-text">C-10 #981578 · EVITP #4051604</div>
-    <div class="badge-sub">4.9★ Rated · Free LA Estimates</div>
-  </div>
-</div>
+<div class="sticky-bar"><a class="sticky-btn sticky-call" href="tel:18183025614" aria-label="Call Now — AMY Electric (818) 302-5614"><span class="sticky-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="sticky-label">Call Now</span></a><a class="sticky-btn sticky-text" href="sms:+18183025614?body=Hi%20AMY%20Electric%2C%20I%27m%20inquiring%20about%20electrical%20work.%20Sending%20a%20photo%20of%20my%20panel%2Foutlet%20now." aria-label="Text Us — AMY Electric"><span class="sticky-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span class="sticky-label">Text Us</span></a><a class="sticky-btn sticky-estimate" href="#estimator"><span class="sticky-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></span><span class="sticky-label">Get Estimate</span></a></div>
 
 </body>
 </html>
