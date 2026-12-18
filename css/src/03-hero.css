@@ -1,7 +1,10 @@
 /* ── HERO ── */
 .hero {
-  background: linear-gradient(135deg, var(--navy2) 0%, #0d1e3a 60%, #091420 100%);
-  padding: 80px 24px 72px;
+  background:
+    linear-gradient(rgba(255,255,255,.026) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255,255,255,.026) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(135deg, var(--navy2) 0%, #0d1e3a 60%, #091420 100%);
+  padding: 56px 24px 56px;
   position: relative;
   overflow: hidden;
 }
@@ -35,9 +38,11 @@
 .hero-desc { font-size: 18px; color: rgba(244,241,235,.8); margin-bottom: 32px; max-width: 500px; }
 .hero-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
 .badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255,255,255,.14);
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(18,32,64,.75);
+  border: 1px solid rgba(245,166,35,.24);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border-radius: 20px;
   padding: 5px 14px;
   font-family: var(--cond);
@@ -46,12 +51,14 @@
   letter-spacing: .04em;
   color: var(--white);
 }
-.badge .dot { width: 7px; height: 7px; background: #4cdb7a; border-radius: 50%; }
-.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.badge .dot { width: 7px; height: 7px; background: #4cdb7a; border-radius: 50%; box-shadow: 0 0 0 2px rgba(76,219,122,.22); }
+.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-ctas .btn { padding: 12px 15px; font-size: 14px; letter-spacing: .04em; white-space: nowrap; }
 .hero-img {
-  border-radius: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(245,166,35,.28);
   overflow: hidden;
-  box-shadow: var(--shadow);
+  box-shadow: 0 20px 48px rgba(0,0,0,.55);
   aspect-ratio: 4/3;
   background: var(--mid);
   display: flex; align-items: center; justify-content: center;
@@ -67,9 +74,12 @@
 
 /* ── PAGE HERO (inner pages) ── */
 .page-hero {
-  background: linear-gradient(135deg, var(--navy2) 0%, #091420 100%);
+  background:
+    linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(135deg, var(--navy2) 0%, #091420 100%);
   padding: 56px 24px 48px;
-  border-bottom: 3px solid var(--mid);
+  border-bottom: 1px solid rgba(245,166,35,.22);
 }
 .page-hero .wrap { max-width: var(--max); }
 .breadcrumb { font-family: var(--cond); font-size: 13px; color: var(--gray); margin-bottom: 14px; }
