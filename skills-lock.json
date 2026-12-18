@@ -5,7 +5,7 @@
       "source": "local",
       "sourceType": "local",
       "skillPath": ".agents/skills/amy-local-seo-audit/SKILL.md",
-      "computedHash": "78fcd3e6087ced9ff2d2b22ca690fbb6d2e1f83c74c20e410705efa1ed029fc2"
+      "computedHash": "4f70476a424d39696a50821492e1621f4bf9c49930593ff0de8c7bd61fcb9bf3"
     },
     "cf-cli": {
       "source": "cloudflare/skills",

@@ -55,7 +55,7 @@ python3 scripts/build-css.py && python3 scripts/build-js.py \
 git diff --exit-code css/style.min.css js/site.min.js js/estimator.min.js \
   js/lead-estimator.js js/lead-estimator.min.js css/lead-form.min.css
 python3 scripts/audit-price-drift.py            # report-only by design; --strict to gate
-wrangler deploy --dry-run
+WRANGLER_SEND_METRICS=false npx wrangler deploy --dry-run </dev/null   # non-interactive; prevents skills-update hang
 ```
 
 Then push, rebase over the `[skip ci]` lastmod commit, watch Deploy go green, spot-check live, and run `bash scripts/notify-indexnow.sh` if the workflow didn't.
@@ -121,6 +121,7 @@ Never run `sync-faq-schema.py --apply` — it rewrites answer text (verified 202
 - **`js/webmcp.js`** is injected by a conditional inline snippet on 116 pages, only when `navigator.modelContext` exists. Never make it a plain `defer` tag (it cost 300 ms lab TBT), and don't add it to blog pages.
 - **Zone settings that must not change**: Rocket Loader off (it reorders script execution and breaks the booking widget and estimate engine), minify off (bundles pre-minified), Polish lossy, Brotli on, SSL strict, HSTS via `_headers`.
 - `testimonials.html` stays published but canonicals to `/reviews` (`_redirects` 301s it too).
+- **Raw HTML meta/title lengths & JSON-LD pricing:** `audit-site.py` counts raw attribute characters (`&amp;` = 5 chars), so prefer `and` over `&amp;` in `<title>` and meta descriptions. When sweeping canonical prices, also inspect `Offer.priceSpecification` JSON-LD blocks, which `audit-price-drift.py` does not scan.
 - `go.mod` + `cmd/build/main.go` are an **unused Go minifier**; all real builds are Python. `functions/`, `seo-worker/` and `estimator-app/` no longer exist — don't recreate them from old notes.
 - `package.json` is `"type": "module"`, so CommonJS-style standalone browser scripts cannot be `require()`d (it returns `{}`). Load them through a `vm` sandbox with `{module:{exports:{}}}` (see `loadStandalone` in `test-estimator.mjs`) and JSON-round-trip cross-realm arrays before strict `deepEqual`.
 
