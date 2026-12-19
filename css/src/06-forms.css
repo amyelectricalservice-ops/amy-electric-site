@@ -69,3 +69,12 @@ textarea { resize: vertical; min-height: 110px; }
 .upload-error { display: none; font-size: 13px; color: #ff8a80; margin: 6px 0 0; }
 .upload-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .upload-list li { font-size: 13px; color: var(--gray); }
+.detailed-form-block summary {
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; color: var(--gold);
+  font-family: var(--cond); font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase;
+  padding: 14px 0; list-style: none;
+}
+.detailed-form-block summary::-webkit-details-marker { display: none; }
+.detailed-form-block summary svg { width: 16px; height: 16px; flex-shrink: 0; }

@@ -23,3 +23,14 @@
 .btn-outline { background: rgba(255,255,255,.02); color: var(--white); border: 2px solid rgba(255,255,255,.35); }
 .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: rgba(245,166,35,.08); }
 .btn-sm { font-size: 14px; padding: 10px 20px; }
+@keyframes btnSpin { to { transform: rotate(360deg); } }
+.btn.is-loading { opacity: .85; cursor: wait; }
+.btn.is-loading::before {
+  content: '';
+  width: 14px; height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btnSpin .65s linear infinite;
+  flex-shrink: 0;
+}
