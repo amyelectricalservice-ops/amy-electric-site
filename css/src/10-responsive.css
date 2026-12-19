@@ -56,6 +56,24 @@
   .trust-band-grid { grid-template-columns: 1fr 1fr; gap: 24px 14px; }
   .trust-band-grid .tb-icon { font-size: 26px; }
   section { padding: 48px 24px; }
+  .hero { padding: 24px 20px 32px; }
+  .hero-eyebrow { margin-bottom: 10px; font-size: 12px; }
+  .hero h1 { font-size: clamp(32px, 8.5vw, 42px); margin-bottom: 12px; }
+  .hero-desc { font-size: 15.5px; line-height: 1.5; margin-bottom: 16px; }
+  .hero-badges { gap: 6px; margin-bottom: 16px; }
+  .hero-badges .badge { padding: 4px 10px; font-size: 12px; }
+  .hero-ctas { gap: 8px; }
+  .hero-ctas .btn { padding: 12px 14px; font-size: 14px; }
+  .page-hero { padding: 24px 20px 28px; }
+  .page-hero .wrap { display: flex; flex-direction: column; }
+  .page-hero .wrap > * { order: 5; }
+  .page-hero .wrap > .breadcrumb { order: 1; margin-bottom: 10px; }
+  .page-hero .wrap > h1 { order: 2; font-size: clamp(28px, 7.5vw, 40px); margin-bottom: 10px; }
+  .page-hero .wrap > p:first-of-type { order: 3; font-size: 15.5px; line-height: 1.5; margin-bottom: 14px; }
+  .page-hero .wrap > .ctas,
+  .page-hero .wrap > .hero-ctas { order: 4; margin: 4px 0 18px; }
+  .page-hero .ctas .btn,
+  .page-hero .hero-ctas .btn { padding: 12px 16px; font-size: 14px; }
 }
 @media (max-width: 900px) { .two-col--sidebar { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
 @media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }

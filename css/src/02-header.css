@@ -11,9 +11,10 @@
   justify-content: space-between;
   align-items: center;
 }
-.topbar a { color: var(--navy); white-space: nowrap; flex-shrink: 0; }
+.topbar a { color: var(--navy); white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; }
 .topbar a:hover { text-decoration: underline; }
-.topbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-flex; align-items: center; }
+.topbar svg { width: 14px; height: 14px; flex-shrink: 0; margin-right: 5px; }
 @media(max-width:480px){
   .topbar { flex-direction: column; gap: 2px; padding: 4px 16px; text-align: center; }
   .topbar span { white-space: nowrap; max-width: 100%; font-size: 13px; }
@@ -85,6 +86,7 @@ nav a:hover, nav a.active { color: var(--gold); background: rgba(245,166,35,.1);
 /* Book link: hamburger-menu only (mobile). Desktop already funnels via
    112 in-content buttons + sticky bar; the desktop nav wraps 3 rows. */
 .nav-book { display: none; }
+.nav-book svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; flex-shrink: 0; }
 
 /* ── "MORE" DROPDOWN ──
    The header used to carry 24–31 links and wrapped to three rows at 1140px.

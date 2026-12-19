@@ -484,10 +484,14 @@
       var originalText = btn.textContent;
       btn.textContent = 'Sending\u2026';
       btn.disabled = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.classList.add('is-loading');
 
       function resetBtn() {
         btn.textContent = originalText;
         btn.disabled = false;
+        btn.removeAttribute('aria-busy');
+        btn.classList.remove('is-loading');
       }
 
       var submittedService = '';
