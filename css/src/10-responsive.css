@@ -75,6 +75,7 @@
   .qe-net-value { font-size: 22px; }
   .cro-sms-btn { width: 100%; }
   .review-grid { grid-template-columns: 1fr; }
+  .qe-estimator { padding: 24px 16px; }
 }
 
 /* ── MOBILE TOUCH TARGETS (WCAG 2.5.5 / 2.5.8) ──
