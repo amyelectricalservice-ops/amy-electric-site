@@ -125,6 +125,13 @@ describe('serveImage static fallback (no IMAGES binding)', () => {
     assert.equal(await res.text(), 'JPG-400');
   });
 
+  it('?w=400 on a pre-sized -1200w.jpg strips the suffix and serves -400w.webp', async () => {
+    const res = await T.serveImage(req('/img/gallery/g-1200w.jpg?w=400', IMG_ACCEPT), stubEnvNoImages(), ctxStub);
+    assert.ok(res);
+    assert.equal(await res.text(), 'G-WEBP-400');
+    assert.equal(res.headers.get('Content-Type'), 'image/webp');
+  });
+
   it('returns null when no variant exists (caller serves the original)', async () => {
     const res = await T.serveImage(req('/img/missing.jpg?w=400', IMG_ACCEPT), stubEnvNoImages(), ctxStub);
     assert.equal(res, null);
@@ -147,7 +154,12 @@ describe('serveImage with IMAGES binding', () => {
           return {
             transform(opts) {
               seen.opts = opts;
-              return { output: () => ({ response: () => new Response('TRANSFORMED', { headers: { 'Content-Type': 'image/webp' } }) }) };
+              return {
+                output(outOpts) {
+                  seen.outOpts = outOpts;
+                  return { response: () => new Response('TRANSFORMED', { headers: { 'Content-Type': outOpts.format || 'image/webp' } }) };
+                },
+              };
             },
           };
         },
@@ -155,14 +167,15 @@ describe('serveImage with IMAGES binding', () => {
     };
   }
 
-  it('transforms arbitrary widths with format:auto + scale-down, cached immutable', async () => {
+  it('transforms arbitrary widths with scale-down + format/quality in output(), cached immutable', async () => {
     const seen = {};
     const res = await T.serveImage(req('/img/hero-electrician.jpg?w=600', IMG_ACCEPT), imagesEnv(seen), ctxStub);
     assert.ok(res);
     assert.equal(await res.text(), 'TRANSFORMED');
     assert.equal(seen.opts.width, 800, '600 snaps to 800');
-    assert.equal(seen.opts.format, 'auto');
     assert.equal(seen.opts.fit, 'scale-down');
+    assert.equal(seen.outOpts.format, 'image/webp');
+    assert.equal(seen.outOpts.quality, 85);
     assert.equal(res.headers.get('Cache-Control'), T.IMG_CACHE_CONTROL);
   });
 
@@ -184,5 +197,20 @@ describe('fetch wiring', () => {
     assert.equal(res.status, 200);
     assert.equal(res.headers.get('Content-Type'), 'image/webp');
     assert.ok(!(await res.text()).includes('beacon.min.js'), 'no RUM beacon in images');
+  });
+
+  it('sets X-Robots-Tag: noindex on workers.dev HTML and not on apex', async () => {
+    const env = {
+      ASSETS: {
+        fetch: async () => new Response('<html><head></head><body>ok</body></html>', {
+          status: 200,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        }),
+      },
+    };
+    const wdev = await T.fetch(new Request('https://amy-electric-site.a-m-y-electricalservice.workers.dev/'), env, ctxStub);
+    assert.equal(wdev.headers.get('X-Robots-Tag'), 'noindex');
+    const apex = await T.fetch(new Request('https://amyelectric.com/'), env, ctxStub);
+    assert.equal(apex.headers.get('X-Robots-Tag'), null);
   });
 });

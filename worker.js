@@ -509,7 +509,7 @@ function snapWidth(raw) {
 // Covers the repo's mixed naming (-400 vs -400w): try `-800w` then `-800`.
 function variantCandidates(pathname, snapped, webp) {
   const dot = pathname.lastIndexOf('.');
-  const base = pathname.slice(0, dot);
+  const base = pathname.slice(0, dot).replace(/-(?:400|800|1200)w?$/, '');
   const ext = pathname.slice(dot);
   const out = [];
   if (webp) out.push(base + '-' + snapped + 'w.webp', base + '-' + snapped + '.webp');
@@ -558,8 +558,8 @@ async function serveImage(request, env, ctx) {
       if (original && original.ok) {
         const transformed = await env.IMAGES
           .input(await original.arrayBuffer())
-          .transform({ width: snapped || 800, fit: 'scale-down', format: 'auto', quality: 85, metadata: 'none' })
-          .output()
+          .transform({ width: snapped || 800, fit: 'scale-down' })
+          .output({ format: webp ? 'image/webp' : 'image/jpeg', quality: 85 })
           .response();
         const res = new Response(transformed.body, {
           status: 200,
@@ -841,6 +841,11 @@ async function htmlResponse(request, response, headers, env) {
     const notModified = revalidated(request, headers);
     if (notModified) return notModified;
   }
+  try {
+    if (new URL(request.url).hostname.endsWith('.workers.dev')) {
+      headers.set('X-Robots-Tag', 'noindex');
+    }
+  } catch { /* ignore invalid URL */ }
   return new Response(body, {
     status: response.status,
     statusText: response.statusText,
@@ -1234,6 +1239,16 @@ export default {
       headers.append('Link', '</css/style.min.css>; rel=preload; as=style');
       headers.append('Vary', 'Accept');
       return htmlResponse(request, response, headers, env);
+    }
+
+    if (url.hostname.endsWith('.workers.dev')) {
+      const headers = new Headers(response.headers);
+      headers.set('X-Robots-Tag', 'noindex');
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
     }
 
     return response;
