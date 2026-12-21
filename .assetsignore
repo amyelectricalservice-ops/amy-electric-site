@@ -64,7 +64,8 @@ run_lighthouse_audit.sh
 *.py
 
 # Worker-side modules. Anything not listed here is served as a public asset —
-# these were reachable at /crm-handler.js, /lead-store.js, /gbp-agent.js etc.
+# these were reachable at /crm-handler.js, /lead-store.js
+service-area.js, /gbp-agent.js etc.
 # .assetsignore also hides *ignored* files behind a 404, which is what we want.
 worker.js
 contact-handler.js
@@ -79,6 +80,7 @@ estimator-handler.js
 gbp-agent.js
 lead-handler.js
 lead-store.js
+service-area.js
 photo-handler.js
 quote-lead-handler.js
 

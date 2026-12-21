@@ -1090,7 +1090,10 @@ var AMY_ESTIMATE = (function () {
     if (!eyebrow) return;
     // Replace, never append: keeps the line one row tall (no CLS) and keeps
     // "Los Angeles" available in the h1 / hero copy below it.
-    eyebrow.textContent = city + ' \u00b7 Residential & Commercial';
+    var dist = (typeof window !== 'undefined' && window.AMY_GEO && typeof window.AMY_GEO.distanceMi === 'number' && isFinite(window.AMY_GEO.distanceMi))
+      ? ' \u00b7 ' + Math.round(window.AMY_GEO.distanceMi) + ' mi from Winnetka'
+      : '';
+    eyebrow.textContent = city + dist + ' \u00b7 Residential & Commercial';
   }
 
   if (typeof document !== 'undefined' && document.addEventListener) {

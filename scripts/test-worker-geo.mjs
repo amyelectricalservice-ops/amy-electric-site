@@ -19,7 +19,10 @@ let src = readFileSync(join(root, 'worker.js'), 'utf8');
 // tests below never touch /api/contact or /api/lead) and stub both routes.
 src = src.replace(/^import .*$/gm, '');
 src += '\nconst handleLead = async () => new Response("stubbed", { status: 500 });'
-  + '\nconst handleContact = async () => new Response("stubbed", { status: 500 });';
+  + '\nconst handleContact = async () => new Response("stubbed", { status: 500 });'
+  + '\nconst evaluateServiceArea = () => null;'
+  + '\nconst checkZipServiceArea = () => null;'
+  + '\nconst SERVICE_RADIUS_MI = 25; const SHOP_CITY = "Winnetka"; const SHOP_ZIP = "91306";';
 src = src.replace('export default', 'const __EXPORT_DEFAULT =');
 src += '\nthis.__T = { fetch: __EXPORT_DEFAULT.fetch, matchTargetCity, injectGeo, visitorCity, resolveGeoCity, injectGeoCity, GEO_TARGET_AREAS, GEO_NO_STORE, HTML_CACHE_CONTROL };';
 

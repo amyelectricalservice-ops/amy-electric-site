@@ -15,7 +15,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let src = readFileSync(join(root, 'worker.js'), 'utf8');
 src = src.replace(/^import .*$/gm, '');
 src += '\nconst handleLead = async () => new Response("stubbed", { status: 500 });'
-  + '\nconst handleContact = async () => new Response("stubbed", { status: 500 });';
+  + '\nconst handleContact = async () => new Response("stubbed", { status: 500 });'
+  + '\nconst evaluateServiceArea = () => null;'
+  + '\nconst checkZipServiceArea = () => null;'
+  + '\nconst SERVICE_RADIUS_MI = 25; const SHOP_CITY = "Winnetka"; const SHOP_ZIP = "91306";';
 src = src.replace('export default', 'const __EXPORT_DEFAULT =');
 src += '\nthis.__T = { fetch: __EXPORT_DEFAULT.fetch, isImagePath, clientSupportsWebP, snapWidth, variantCandidates, serveImage, IMG_WIDTHS, IMG_CACHE_CONTROL };';
 
