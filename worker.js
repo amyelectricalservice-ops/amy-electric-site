@@ -866,7 +866,7 @@ async function htmlResponse(request, response, headers, env) {
     if (notModified) return notModified;
   }
   try {
-    if (new URL(request.url).hostname.endsWith('.workers.dev')) {
+    if (new URL(request.url).hostname.endsWith('.workers.dev') && !headers.has('X-Robots-Tag')) {
       headers.set('X-Robots-Tag', 'noindex');
     }
   } catch { /* ignore invalid URL */ }
@@ -1300,7 +1300,7 @@ export default {
       return htmlResponse(request, response, headers, env);
     }
 
-    if (url.hostname.endsWith('.workers.dev')) {
+    if (url.hostname.endsWith('.workers.dev') && !response.headers.has('X-Robots-Tag')) {
       const headers = new Headers(response.headers);
       headers.set('X-Robots-Tag', 'noindex');
       return new Response(response.body, {

@@ -157,14 +157,15 @@ export function evaluateServiceArea(cf) {
   const raw = haversineMiles(SHOP_LAT, SHOP_LON, lat, lon);
   const distanceMi = Math.round(raw * 10) / 10;
   const city = typeof cf.city === 'string' && cf.city.trim() ? cf.city.trim() : null;
+  const inRadius = distanceMi <= SERVICE_RADIUS_MI;
   return {
-    inRadius: distanceMi <= SERVICE_RADIUS_MI,
+    inRadius,
     distanceMi,
     radiusMi: SERVICE_RADIUS_MI,
     baseCity: SHOP_CITY,
     baseZip: SHOP_ZIP,
     city,
-    utility: city ? cityUtility(city) : null,
+    utility: inRadius && city ? cityUtility(city) : null,
   };
 }
 
@@ -176,15 +177,16 @@ export function checkZipServiceArea(rawZip) {
   if (!entry) return { zip, known: false, radiusMi: SERVICE_RADIUS_MI, baseCity: SHOP_CITY, baseZip: SHOP_ZIP };
   const [lat, lon, city] = entry;
   const distanceMi = Math.round(haversineMiles(SHOP_LAT, SHOP_LON, lat, lon) * 10) / 10;
+  const inRadius = distanceMi <= SERVICE_RADIUS_MI;
   return {
     zip,
     known: true,
-    inRadius: distanceMi <= SERVICE_RADIUS_MI,
+    inRadius,
     distanceMi,
     radiusMi: SERVICE_RADIUS_MI,
     baseCity: SHOP_CITY,
     baseZip: SHOP_ZIP,
     city,
-    utility: cityUtility(city),
+    utility: inRadius ? cityUtility(city) : null,
   };
 }
