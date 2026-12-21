@@ -6,6 +6,30 @@ import { handleScheduled as handleGbpScheduled } from './gbp-agent.js';
 import { runLeadCron } from './crm-cron.js';
 import { handlePhotoRequest } from './photo-handler.js';
 import { handleEstimatorRequest } from './estimator-handler.js';
+import { evaluateServiceArea, checkZipServiceArea, SERVICE_RADIUS_MI, SHOP_CITY, SHOP_ZIP } from './service-area.js';
+
+// Free-tier per-isolate burst limiter for lead POST endpoints (15 / 10 min / IP).
+// Protects daily D1 write quota and send_email quota with zero KV/D1 reads.
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+const RATE_MAX_POSTS = 15;
+const rateBuckets = new Map();
+function checkLeadRateLimit(request) {
+  const ip = (request.headers && request.headers.get('CF-Connecting-IP')) || '';
+  if (!ip) return { allowed: true };
+  const now = Date.now();
+  let bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.start > RATE_WINDOW_MS) {
+    bucket = { start: now, count: 0 };
+  }
+  bucket.count += 1;
+  rateBuckets.set(ip, bucket);
+  if (rateBuckets.size > 500) {
+    for (const [k, v] of rateBuckets) {
+      if (now - v.start > RATE_WINDOW_MS) rateBuckets.delete(k);
+    }
+  }
+  return { allowed: bucket.count <= RATE_MAX_POSTS };
+}
 
 const oidcDiscovery = (clientId) => ({
   "issuer": "https://amyelectric.com",
@@ -894,7 +918,42 @@ export default {
     }
 
     if (url.pathname === '/api/contact') {
+      if (request.method === 'POST' && !checkLeadRateLimit(request).allowed) {
+        return new Response(JSON.stringify({ success: false, message: 'Too many requests. Please wait a few minutes or call (818) 302-5614.' }), {
+          status: 429,
+          headers: { 'Content-Type': 'application/json', 'Retry-After': '600' },
+        });
+      }
       return handleContactEnriched(request, env, ctx.waitUntil.bind(ctx));
+    }
+
+    if (url.pathname === '/api/service-area') {
+      const zip = url.searchParams.get('zip');
+      if (zip) {
+        const res = typeof checkZipServiceArea === 'function' ? checkZipServiceArea(zip) : null;
+        if (!res) {
+          return new Response(JSON.stringify({ ok: false, error: 'Invalid 5-digit ZIP code.' }), {
+            status: 400,
+            headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+          });
+        }
+        return new Response(JSON.stringify({ ok: true, ...res }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300' },
+        });
+      }
+      const area = typeof evaluateServiceArea === 'function' ? evaluateServiceArea(request && request.cf) : null;
+      return new Response(JSON.stringify({
+        ok: true,
+        known: Boolean(area),
+        radiusMi: typeof SERVICE_RADIUS_MI === 'number' ? SERVICE_RADIUS_MI : 25,
+        baseCity: typeof SHOP_CITY === 'string' ? SHOP_CITY : 'Winnetka',
+        baseZip: typeof SHOP_ZIP === 'string' ? SHOP_ZIP : '91306',
+        ...(area || {}),
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' },
+      });
     }
 
     if (url.pathname === '/api/quote-lead') {
