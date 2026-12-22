@@ -43,6 +43,7 @@ describe('service-area 25-mile Winnetka radius', () => {
     for (const c of outside) {
       const res = evaluateServiceArea(c);
       assert.ok(res && !res.inRadius, `${c.city} should be outside 25mi (got ${res && res.distanceMi})`);
+      assert.equal(res.utility, null, `${c.city} outside radius should not claim a utility`);
     }
   });
 
@@ -71,6 +72,7 @@ describe('service-area 25-mile Winnetka radius', () => {
     assert.equal(bur.utility, 'BWP');
     const sd = checkZipServiceArea('92101');
     assert.equal(sd.inRadius, false);
+    assert.equal(sd.utility, null);
     const unk = checkZipServiceArea('99999');
     assert.equal(unk.known, false);
     assert.equal(checkZipServiceArea('abc'), null);
