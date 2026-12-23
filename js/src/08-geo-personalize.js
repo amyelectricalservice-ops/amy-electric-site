@@ -17,7 +17,26 @@
 (function () {
   'use strict';
 
+  function hydrateGeo() {
+    if (typeof document === 'undefined' || !document.getElementById || typeof window === 'undefined') return;
+    if (!window.AMY_GEO) {
+      var geoEl = document.getElementById('amy-geo');
+      if (geoEl && geoEl.textContent) {
+        try { window.AMY_GEO = JSON.parse(geoEl.textContent); } catch (e) { /* ignore */ }
+      }
+    }
+    if (!window.AMY_GEO_CITY) {
+      var cityEl = document.getElementById('amy-geo-city');
+      if (cityEl && cityEl.textContent) {
+        try { window.AMY_GEO_CITY = JSON.parse(cityEl.textContent); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+
+  hydrateGeo();
+
   function cityOf() {
+    hydrateGeo();
     if (typeof window === 'undefined' || !window.AMY_GEO) return null;
     var g = window.AMY_GEO;
     if (!g.matched || typeof g.city !== 'string' || !g.city) return null;

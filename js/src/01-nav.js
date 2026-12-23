@@ -1,6 +1,24 @@
 (function () {
   'use strict';
 
+  // Activate non-blocking stylesheets marked with data-async-css (replaces inline onload for CSP).
+  document.querySelectorAll('link[data-async-css]').forEach(function (l) {
+    l.media = 'all';
+  });
+
+  // Delegated click handlers replacing inline onclick attributes (for strict CSP).
+  document.addEventListener('click', function (e) {
+    var openEl = e.target.closest ? e.target.closest('[data-open-target]') : null;
+    if (openEl) {
+      var target = document.getElementById(openEl.getAttribute('data-open-target'));
+      if (target) target.open = true;
+    }
+    var actionEl = e.target.closest ? e.target.closest('[data-action="print"]') : null;
+    if (actionEl) {
+      window.print();
+    }
+  });
+
   var ham = document.querySelector('.hamburger');
   var nav = document.querySelector('nav');
   if (ham && nav) {
