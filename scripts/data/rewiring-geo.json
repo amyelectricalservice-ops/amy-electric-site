@@ -1,0 +1,137 @@
+{
+  "studio-city": {
+    "name": "Studio City",
+    "faqs": [
+      {"q": "Which electrical hazards appear most often in Studio City hillside and bungalow homes?", "a": "Properties north of Ventura Blvd and along Laurel Canyon often hide active knob-and-tube lighting runs, brittle cloth-insulated wire from 1930s–50s builds, and daisy-chained remodel splices behind lath-and-plaster walls. We map every circuit before quoting phased or whole-home replacement."},
+      {"q": "Who issues rewiring permits and coordinates meter work in Studio City?", "a": "Studio City is inside the City of Los Angeles, so LADBS issues electrical permits and completes rough and final inspections while LADWP coordinates service drops whenever rewiring is paired with a 200A or 400A panel upgrade."},
+      {"q": "Can you rewire a mid-century Studio City home without tearing up custom woodwork or plaster?", "a": "Yes. By utilizing attic bays, raised-foundation crawlspaces, and careful fishing techniques around framed chases, our crew keeps wall openings minimal and protects finished flooring and cabinetry throughout the job."},
+      {"q": "What should I budget for rewiring a 91604 home before an escrow inspection or insurance renewal?", "a": "Partial safety rewires targeting active knob-and-tube or ungrounded bedroom runs typically start at $3,000–$6,000; full grounded rewires for average Studio City residences generally run $8,000–$18,000 depending on access and panel scope. Call (818) 302-5614 for a written quote."}
+    ]
+  },
+  "sherman-oaks": {
+    "name": "Sherman Oaks",
+    "faqs": [
+      {"q": "Why do 1940s–1960s Sherman Oaks homes frequently need grounding and copper branch upgrades?", "a": "Original ranches north of the 101 and canyon estates off Beverly Glen often still rely on two-wire ungrounded cables, aged cloth insulation baked inside hot attics, and overloaded shared neutrals incapable of supporting modern induction ranges, heat pumps, and EV chargers."},
+      {"q": "Do Sherman Oaks rewiring projects go through LADBS and LADWP?", "a": "Yes. Sherman Oaks (91403, 91423) falls inside City of Los Angeles jurisdiction, so all concealed rough-in wiring, smoke/CO interconnects, and AFCI/GFCI panel terminations are permitted and inspected by LADBS, with LADWP overseeing any main-service drop changes."},
+      {"q": "How do you protect finished interiors during a South-of-Ventura estate rewire?", "a": "We sequence circuit cutovers room by room with zip-wall dust containment, floor protection, and selective attic/crawlspace fishing so occupied households maintain daily lighting and refrigeration during multi-day work."},
+      {"q": "Can I bundle a 200A panel upgrade with whole-home rewiring in Sherman Oaks?", "a": "Yes — pairing copper rewiring with a 200A service upgrade ($2,500–$4,500 typical range) consolidates permitting into one LADBS inspection series and prepares your home for solar, battery backup, and Level 2 EV charging."}
+    ]
+  },
+  "north-hollywood": {
+    "name": "North Hollywood",
+    "faqs": [
+      {"q": "What wiring defects show up most often in NoHo Arts District bungalows and duplexes?", "a": "Older 1920s–1950s residences around Lankershim, Magnolia, and Victory commonly contain cloth-insulated Romex, active knob-and-tube attic loops, ungrounded two-prong outlets, and unpermitted rear-unit splices discovered during remodel or sale inspections."},
+      {"q": "Are North Hollywood rewiring permits issued by LADBS?", "a": "Yes. North Hollywood (91601, 91605, 91606) is City of LA / LADWP territory. Our C-10 team (#981578) pulls the LADBS permit, tracks rough and final inspections at the Van Nuys district office, and supplies complete closeout documentation."},
+      {"q": "Can landlords rewire older multi-unit rentals or ADU lots in 91601 with minimal tenant downtime?", "a": "Yes. We stage conduit and grounded copper runs in advance, transition individual units on tight daytime windows, and add hardwired interconnected smoke/CO alarms required for modern habitability compliance."},
+      {"q": "How do Valley attic temperatures affect vintage insulation in North Hollywood?", "a": "Decades of 130°F+ summer attic heat dry out rubber and cloth jackets until insulation cracks on contact. Replacing brittle runs with modern 90°C-rated THHN/Romex restores thermal safety margin immediately."}
+    ]
+  },
+  "culver-city": {
+    "name": "Culver City",
+    "faqs": [
+      {"q": "Who inspects whole-home rewiring in Culver City — LADBS or the City of Culver City?", "a": "Most of Culver City (90230, 90232) is an incorporated city served by Southern California Edison (SCE), not LADWP — so electrical permits and inspections go directly through the City of Culver City Building Safety Division rather than LADBS."},
+      {"q": "What aging wiring styles are common in Carlson Park and Culver Crest residences?", "a": "Early bungalows in Carlson Park frequently retain cloth-insulated or knob-and-tube circuits, while 1950s–1970s Culver Crest hillside homes often show aluminum branch terminations, ungrounded bedrooms, and crowded Zinsco/FPE panels."},
+      {"q": "Will whole-home rewiring prepare my Culver City home for all-electric heat pumps and EV charging?", "a": "Yes. Pulling dedicated 20A kitchen/office circuits alongside properly sized 240V appliance and EV runs ensures modern loads operate smoothly without tripping legacy 15A lighting loops."},
+      {"q": "Do you handle aluminum-wiring remediation for Culver City insurance inspections?", "a": "Yes — when full copper replacement is not required, we evaluate approved COPALUM/AlumiConn pigtail remediation against whole-house rewiring and give you written pricing for both options. Call (818) 302-5614."}
+    ]
+  },
+  "van-nuys": {
+    "name": "Van Nuys",
+    "faqs": [
+      {"q": "Why do 1950s–1970s Van Nuys ranch homes and apartments need rewiring audits?", "a": "Dense post-war builds along Sherman Way, Vanowen, and Victory commonly mix aging cloth-sheathed cable, occasional 1965–73 aluminum branch circuits, and decades of DIY garage/add-on splices pushed past capacity by summer AC and mini-splits."},
+      {"q": "How does permitting work for Van Nuys rewiring jobs?", "a": "Van Nuys sits directly inside City of Los Angeles jurisdiction (LADWP / LADBS). We manage permit issuance, rough-in wiring verification, AFCI/GFCI compliance, and final sign-offs through the Van Nuys LADBS district office."},
+      {"q": "Can AMY Electric rewire an occupied Van Nuys home or apartment building?", "a": "Yes. We keep essential circuits live overnight whenever feasible, protect interior floors and furniture, clearly label every breaker in the finished directory, and dispose of removed scrap wire cleanly."},
+      {"q": "How close is AMY Electric's shop to Van Nuys for fast safety inspections?", "a": "Our headquarters in Winnetka sits just west across the Valley, giving 91401, 91405, and 91411 property owners rapid scheduling for escrow inspections, urgent burning-smell diagnostics, and full rewire quotes."}
+    ]
+  },
+  "woodland-hills": {
+    "name": "Woodland Hills",
+    "faqs": [
+      {"q": "Do 1960s–1970s Woodland Hills ranch and hillside homes commonly contain aluminum wiring?", "a": "Some tracts built between 1965 and 1973 in 91364 and 91367 do include single-strand aluminum branch wiring. We inspect receptacle and switch terminations thermally and quote either approved AlumiConn/COPALUM remediation or full copper rewiring."},
+      {"q": "How does extreme West-Valley summer heat damage older attic wiring in Woodland Hills?", "a": "Sustained attic heat above 130°F embrittles vintage rubber and cloth insulation and loosens wire-nut splices near recessed cans. Upgrading to modern grounded copper cable and LED fixtures eliminates major fire risks."},
+      {"q": "Who issues electrical permits for whole-home rewiring in Woodland Hills?", "a": "Woodland Hills is City of Los Angeles jurisdiction (LADBS / LADWP). Our licensed C-10 team (#981578) handles all permitting, rough-in inspections, and service coordination whenever panel upgrades are combined."},
+      {"q": "How quickly can your Winnetka crew inspect a Woodland Hills home?", "a": "Because we are based minutes away in Winnetka (91306), we offer fast on-site load evaluations, pre-escrow electrical checks, and written scope proposals for 91364 and 91367 homeowners."}
+    ]
+  },
+  "beverly-hills": {
+    "name": "Beverly Hills",
+    "faqs": [
+      {"q": "Which utility and permit office oversee whole-home rewiring in Beverly Hills?", "a": "The City of Beverly Hills (90210, 90211, 90212) is served by Southern California Edison (SCE) rather than LADWP, and electrical permits route directly through the City of Beverly Hills Community Development Department rather than LADBS."},
+      {"q": "How do you rewire luxury Beverly Hills estates without compromising architectural finishes?", "a": "We coordinate closely with architects, estate managers, and GCs — using low-impact fishing, dust containment, COI-verified crews, and clean conduit routing that preserves custom plaster, stone, and millwork."},
+      {"q": "What legacy wiring issues appear inside historic Beverly Hills Flats residences?", "a": "Homes built between the 1920s and 1950s often conceal brittle cloth-insulated wire, ungrounded bedroom outlets, and multiple daisy-chained remodel subpanels hidden behind thick plaster walls."},
+      {"q": "Can rewiring be paired with Lutron lighting controls and dual-EV 400A upgrades?", "a": "Yes. Modernizing branch circuits during a remodel is the cleanest opportunity to run dedicated neutrals for Title 24 dimming, warm-dim architectural LEDs, smart-home panels, and dual Level 2 EV garage charging."}
+    ]
+  },
+  "calabasas": {
+    "name": "Calabasas",
+    "faqs": [
+      {"q": "Does Calabasas route rewiring permits through LADBS or its own city building department?", "a": "Calabasas (91302) is an independent city served by Southern California Edison (SCE), not LADWP. Electrical permits and inspections are issued directly by the City of Calabasas Building & Safety Division."},
+      {"q": "Why do canyon and hillside Calabasas homes pair rewiring with surge and outage protection?", "a": "High-wind Santa Ana events across the Santa Monica Mountains bring switching surges and PSPS shutoffs. Rewiring projects in 91302 frequently include whole-home Type 1/Type 2 surge arrestors and battery/generator transfer subpanels."},
+      {"q": "What wiring upgrades help older 1970s–1980s Calabasas homes meet modern demands?", "a": "Replacing aging aluminum branch runs or overloaded shared circuits with dedicated 20A/240V copper feeds supports dual-zone heat pumps, pool automation, induction cooking, and Level 2 EV charging reliably."},
+      {"q": "Do you supply HOA and gated-community vendor documentation in Calabasas?", "a": "Yes — our C-10 team (#981578) provides COI paperwork, license/bond verification, and clean daily jobsite management required by gated Calabasas HOAs."}
+    ]
+  },
+  "hollywood": {
+    "name": "Hollywood",
+    "faqs": [
+      {"q": "What historic wiring hazards show up in 1920s–1940s Hollywood bungalows and flats?", "a": "Older residences around Hancock Park-adjacent blocks, Whitley Heights, and Hollywood Hills frequently still hold active knob-and-tube lighting circuits, brittle cloth-insulated conductors, and ungrounded two-prong receptacles."},
+      {"q": "Are Hollywood rewiring permits handled by LADBS and LADWP?", "a": "Yes. Hollywood (90028, 90038, 90046, 90068) sits inside City of Los Angeles jurisdiction, so all rough/final electrical inspections go through LADBS and any main-service drop changes coordinate with LADWP."},
+      {"q": "Can you rewire hillside Hollywood homes with tight crawlspace or attic access?", "a": "Yes. Our crew evaluates framing layout first, uses specialized flexible fishing rods and discrete surface raceways only where concealed runs are physically blocked, and minimizes plaster patching."},
+      {"q": "Do you handle rewiring for small studios, multi-family rentals, and storefronts in 90028?", "a": "Yes — we upgrade aging tenant subpanels, install hardwired smoke/CO interconnects, add dedicated audio/HVAC circuits, and complete permitted closeout paperwork for property owners."}
+    ]
+  },
+  "glendale": {
+    "name": "Glendale",
+    "faqs": [
+      {"q": "Which utility and building department handle whole-home rewiring in Glendale?", "a": "Glendale operates its own municipal electric utility — Glendale Water & Power (GWP), NOT LADWP — and electrical permits route directly through the City of Glendale Permit Services / Building & Safety Division rather than LADBS."},
+      {"q": "What legacy wiring risks appear most often in Rossmoyne, Chevy Chase, and Kenneth Village?", "a": "Early-1900s Spanish Revival and Craftsman homes across 91201–91208 regularly contain knob-and-tube runs, crumbling cloth insulation, ungrounded two-prong outlets, and 60A–100A legacy fuse or breaker boxes."},
+      {"q": "Can you preserve original plaster and wood built-ins during a Glendale rewire?", "a": "Yes. We route grounded copper Romex through attics and raised foundations whenever framing permits, limiting plaster openings and keeping historic trim protected."},
+      {"q": "Can rewiring be paired with a GWP-coordinated 200A panel upgrade and EV charger?", "a": "Yes — bundling copper rewiring with a 200A upgrade ($2,500–$4,500 typical range) lets us coordinate one Glendale inspection sequence and verify GWP EV rebate eligibility cleanly."}
+    ]
+  },
+  "pasadena": {
+    "name": "Pasadena",
+    "faqs": [
+      {"q": "Does Pasadena use LADWP or its own municipal utility for rewiring and service upgrades?", "a": "Pasadena is served by Pasadena Water & Power (PWP), NOT LADWP, and permits route through the City of Pasadena Building & Safety Division rather than LADBS."},
+      {"q": "Why are Pasadena Craftsman and Victorian homes leading candidates for knob-and-tube replacement?", "a": "With one of Southern California's largest collections of pre-1930 residences in Bungalow Heaven, Madison Heights, and Oak Knoll, active knob-and-tube wiring and 60A fuse boxes routinely block homeowners insurance renewals until safely replaced."},
+      {"q": "How do you protect historic Craftsman woodwork and lath-and-plaster walls in 91101–91107?", "a": "We fish modern grounded copper circuits through attic bays, crawlspaces, and interior stud cavities carefully, preserving original built-ins and molding while adding modern AFCI/GFCI breaker protection."},
+      {"q": "Do you provide written underwriting documentation after removing knob-and-tube wiring?", "a": "Yes. Upon final City of Pasadena inspection sign-off, we deliver permit closeout records and confirmation photos suitable for insurance carriers and escrow buyers."}
+    ]
+  },
+  "burbank": {
+    "name": "Burbank",
+    "faqs": [
+      {"q": "Which utility and permit office handle rewiring in Burbank?", "a": "Burbank operates its own municipal utility — Burbank Water & Power (BWP), NOT LADWP — and electrical permits and inspections route directly through the City of Burbank Building Division rather than LADBS."},
+      {"q": "What wiring defects appear most often in Magnolia Park and Rancho post-war bungalows?", "a": "1940s–1950s Burbank residences commonly hold cloth-insulated ungrounded two-wire cables, overloaded 15A bedroom circuits, aging 100A panels, and unpermitted garage/ADU splices."},
+      {"q": "How do you modernize wiring for Burbank home studios and all-electric remodels?", "a": "Dedicated 20A copper circuits with clean grounding eliminate audio hum and nuisance trips for editing suites, while properly sized 240V runs support heat-pump HVAC, induction cooking, and EV chargers."},
+      {"q": "Can I combine a BWP-coordinated 200A panel upgrade with whole-home rewiring?", "a": "Yes — combining both saves redundant permit and utility disconnect coordination. We handle BWP scheduling and City of Burbank inspection standbys end to end."}
+    ]
+  },
+  "encino": {
+    "name": "Encino",
+    "faqs": [
+      {"q": "Why do mid-century Encino homes south of Ventura Blvd often need copper rewiring?", "a": "Many 1950s–1970s ranches and hillside homes in 91316 and 91436 combine aged cloth insulation, occasional aluminum branch wiring, and decades of layered remodel subpanels maxed out by modern pool, HVAC, and EV loads."},
+      {"q": "Are Encino rewiring permits issued by LADBS and LADWP?", "a": "Yes. Encino sits inside City of Los Angeles jurisdiction, so all rough/final inspections go through LADBS and main-service changes coordinate with LADWP."},
+      {"q": "How do you keep a large occupied Encino home functional during a multi-day rewire?", "a": "We stage new home runs and panels in advance, migrate sections cleanly during daytime hours, protect stone/hardwood floors, and restore essential kitchen, Wi-Fi, and HVAC power each evening."},
+      {"q": "Can rewiring support smart-home dimming, EV charging, and whole-home surge protection?", "a": "Yes. Pulling new grounded neutrals to every switch box unlocks Lutron and Title 24 dimming controls, while a dedicated surge arrestor protects sensitive appliances and EV chargers."}
+    ]
+  },
+  "santa-monica": {
+    "name": "Santa Monica",
+    "faqs": [
+      {"q": "Is Santa Monica served by LADWP or SCE for rewiring and panel upgrades?", "a": "Santa Monica (90401–90405) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits go directly through the City of Santa Monica Building & Safety Division rather than LADBS."},
+      {"q": "How does coastal salt air affect older Santa Monica wiring and exterior hardware?", "a": "Marine moisture corrodes unsealed junction boxes, steel meter cans, and grounding clamps in Ocean Park, Sunset Park, and Wilshire Montana. We specify NEMA 3R/4 enclosures, stainless fasteners, and anti-oxidant compounds on coastal rewires."},
+      {"q": "What legacy hazards appear inside 1920s–1940s Santa Monica bungalows and duplexes?", "a": "Active knob-and-tube circuits, brittle cloth-insulated wire, ungrounded two-prong outlets, and cramped 60A multi-meter panels are common during remodel and escrow inspections."},
+      {"q": "Are you familiar with Santa Monica historic-district rules and thorough plan checks?", "a": "Yes — we budget realistic inspection timelines, place exterior meter equipment discreetly when historic guidelines apply, and deliver full City of Santa Monica sign-off documentation."}
+    ]
+  },
+  "long-beach": {
+    "name": "Long Beach",
+    "faqs": [
+      {"q": "Which utility and permit department handle rewiring in Long Beach?", "a": "Long Beach (90802–90815) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits route directly through the City of Long Beach Development Services / Building & Safety Division rather than LADBS."},
+      {"q": "What vintage wiring issues appear most often in Belmont Shore, Bluff Park, and Bixby Knolls?", "a": "Historic Craftsman and Spanish bungalows frequently retain active knob-and-tube wiring, cloth-sheathed ungrounded cables, and 60A–100A fuse or breaker boxes alongside salt-air rust on coastal exterior panels."},
+      {"q": "How do you rewire coastal Long Beach homes for long-term corrosion resistance?", "a": "We pair modern grounded copper Romex indoors with NEMA 3R/4 weather-rated exterior enclosures, stainless mounting hardware, and sealed WR/GFCI patio and alley-garage receptacles."},
+      {"q": "Can I combine whole-home rewiring with a 200A panel upgrade and EV circuit in Long Beach?", "a": "Yes — bundling rewiring with a 200A upgrade ($2,500–$4,500 typical range) consolidates SCE disconnect scheduling and City of Long Beach inspections into one streamlined project."}
+    ]
+  }
+}
