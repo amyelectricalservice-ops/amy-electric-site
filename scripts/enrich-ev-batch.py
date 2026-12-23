@@ -59,9 +59,9 @@ def enrich_page(slug, rec):
         r'(<div class="faq-list">).*?(</div>\s*</div>\s*</section>)',
         re.S,
     )
-    # Long template: <div class="faq-list text-left">...</div>...</div></section>
+    # Long template: <div class="faq-list text-left">...</div> before <div style="margin-top:40px;"> or nearby-cities.
     pat_long = re.compile(
-        r'(<div class="faq-list text-left">).*?(</div>\s*(?:<p class="nearby-cities">|</div>\s*</section>))',
+        r'(<div class="faq-list text-left">).*?(</div>\s*(?:<div style="margin-top:40px;">|<p class="nearby-cities">|</div>\s*</section>))',
         re.S,
     )
 
