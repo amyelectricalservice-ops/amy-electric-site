@@ -125,7 +125,8 @@ def enrich_page(slug, city):
 
 
 def main():
-    data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    data_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DATA_PATH
+    data = json.loads(data_path.read_text(encoding="utf-8"))
     for slug, city in data.items():
         p = enrich_page(slug, city)
         print(f"Enriched {p}")
