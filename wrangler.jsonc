@@ -71,6 +71,10 @@
   "ai": {
     "binding": "AI"
   },
+  // Optional semantic RAG index (rag-handler.js -> /api/ask):
+  // Create with: npx wrangler vectorize create amy-electric-rag --dimensions=384 --metric=cosine
+  // Then uncomment:
+  // "vectorize": [{ "binding": "VECTORIZE", "index_name": "amy-electric-rag" }],
   "send_email": [
     {
       "name": "EMAIL",

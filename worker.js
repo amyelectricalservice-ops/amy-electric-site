@@ -7,6 +7,7 @@ import { runLeadCron } from './crm-cron.js';
 import { handlePhotoRequest } from './photo-handler.js';
 import { handleEstimatorRequest } from './estimator-handler.js';
 import { evaluateServiceArea, checkZipServiceArea, SERVICE_RADIUS_MI, SHOP_CITY, SHOP_ZIP } from './service-area.js';
+import { handleRagAsk } from './rag-handler.js';
 
 // Free-tier per-isolate burst limiter for lead POST endpoints (15 / 10 min / IP).
 // Protects daily D1 write quota and send_email quota with zero KV/D1 reads.
@@ -980,6 +981,11 @@ export default {
       return handleLead(request, env);
     }
 
+    // Semantic RAG endpoint (Workers AI + Vectorize). Returns 503 until VECTORIZE is bound.
+    if (url.pathname === '/api/ask') {
+      return handleRagAsk(request, env);
+    }
+
     // Health check endpoint for monitoring
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({
@@ -994,6 +1000,7 @@ export default {
           bucket: !!env.BUCKET,
           estimates: !!env.ESTIMATES,
           ai: !!env.AI,
+          vectorize: !!env.VECTORIZE,
           images: !!env.IMAGES,
           assets: !!env.ASSETS,
         },
