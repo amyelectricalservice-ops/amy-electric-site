@@ -1,0 +1,74 @@
+{
+  "alhambra": {
+    "name": "Alhambra",
+    "faqs": [
+      {"q": "Which utility and permit office handle 200A panel upgrades in Alhambra?", "a": "Alhambra (91801, 91803) is served by Southern California Edison (SCE), NOT LADWP. Electrical permits, load calculations, and rough/final inspections route directly through the City of Alhambra Building Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Alhambra?", "a": "Standard residential 200A panel upgrades typically range from $2,500 to $4,500 depending on overhead vs underground service, stucco matching, and SCE disconnect/reconnect scheduling. We provide a written line-item quote before work starts."},
+      {"q": "Why do 1920s–1950s Alhambra homes commonly fail insurance panel inspections?", "a": "Older bungalows and Spanish homes along Main St and Valley Blvd frequently still carry 60A fuse boxes, Zinsco or Federal Pacific Stab-Lok panels, and deteriorated grounding clamps. Replacing them with grounded 200A breaker gear resolves underwriting holds quickly."},
+      {"q": "Can I combine a 200A upgrade with an EV charger or ADU subpanel in 91801?", "a": "Yes — bundling an EV circuit or detached garage ADU feeder with your main-panel upgrade consolidates SCE disconnect coordination and City of Alhambra inspections into a single project. Call (818) 302-5614."}
+    ]
+  },
+  "bellflower": {
+    "name": "Bellflower",
+    "faqs": [
+      {"q": "Is Bellflower served by SCE or LADWP for panel upgrades?", "a": "Bellflower (90706) is Southern California Edison (SCE) territory — LADWP meter-spot rules do not apply. Electrical permits and inspections go directly through the City of Bellflower Building & Safety Division rather than LADBS."},
+      {"q": "What is the typical price for a 200A panel upgrade in Bellflower?", "a": "Most residential 200A upgrades fall in the $2,500–$4,500 range depending on mast/weatherhead height, stucco repair, and SCE disconnect timing. Every quote is itemized in writing with no hidden add-ons."},
+      {"q": "When should a Bellflower homeowner replace a 60A fuse box or 100A Zinsco panel?", "a": "Before adding central AC, an electric dryer, a backyard ADU, or a Level 2 EV charger — or immediately if breakers buzz, feel warm, or fail to reset reliably."},
+      {"q": "Do you manage the full SCE shutoff and city inspection schedule in 90706?", "a": "Yes. Our licensed C-10 crew (#981578) prepares the load calculation, pulls the City of Bellflower permit, coordinates SCE's same-day disconnect/reconnect window, and stands for final inspection."}
+    ]
+  },
+  "downey": {
+    "name": "Downey",
+    "faqs": [
+      {"q": "Which utility and building department handle panel upgrades in Downey?", "a": "Downey (90240, 90241, 90242) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits route directly through the City of Downey Building & Safety Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade typically cost in Downey?", "a": "Standard residential 200A panel upgrades generally range from $2,500 to $4,500 depending on overhead vs underground service, exterior stucco patching, and SCE requirements."},
+      {"q": "What panel issues appear most often in 1950s–1970s Downey ranch homes?", "a": "Post-war properties near Firestone and Lakewood Blvd frequently carry aging FPE/Zinsco split-bus panels, full tandem-breaker slots, and aluminum feeder lugs needing safe torque verification and modern grounding."},
+      {"q": "Can a 200A upgrade in Downey support dual EVs, pool equipment, and central AC together?", "a": "Yes — in most residences, a 200A main with proper NEC load balancing handles AC, pool pumps, and EV charging comfortably. Larger North Downey estates with heavy simultaneous loads can be evaluated for 400A Class-320 service."}
+    ]
+  },
+  "inglewood": {
+    "name": "Inglewood",
+    "faqs": [
+      {"q": "Does Inglewood coordinate panel upgrades with SCE or LADWP?", "a": "Inglewood (90301–90305) is Southern California Edison (SCE) territory — LADWP meter spots do not apply. Electrical permits and inspections go directly through the City of Inglewood Building & Safety Division."},
+      {"q": "What does a standard 200A panel upgrade cost in Inglewood?", "a": "Residential 200A upgrades typically range from $2,500 to $4,500 before specialized multi-meter bank builds, underground trenching, or extensive stucco restoration."},
+      {"q": "Why are Morningside Park and North Inglewood homeowners upgrading 60A–100A panels?", "a": "Original bungalows and duplexes cannot support central heat pumps, electric laundry, backyard ADUs, and EV chargers on legacy 60A fuse boxes or Zinsco/FPE cabinets. Upgrading restores safety and clears insurance checks."},
+      {"q": "Can you upgrade multi-unit duplex meter banks in 90301–90305?", "a": "Yes — our C-10 licensed crew (#981578) designs 200A–400A multi-pack meter switchgear, coordinates SCE disconnect windows, and pulls City of Inglewood permits."}
+    ]
+  },
+  "long-beach": {
+    "name": "Long Beach",
+    "faqs": [
+      {"q": "Which utility and permit office handle panel upgrades in Long Beach?", "a": "Long Beach (90802–90815) is served by Southern California Edison (SCE), NOT LADWP. All residential and commercial panel permits route directly through the City of Long Beach Development Services / Building & Safety Division."},
+      {"q": "Why do coastal Long Beach panels need corrosion-resistant enclosures?", "a": "Marine salt air across Belmont Shore, Bluff Park, and Alamitos Heights rapidly rusts steel meter cans, lugs, and ground clamps. We specify NEMA 3R/4 weather-rated enclosures, stainless fasteners, and anti-oxidant compounds."},
+      {"q": "How much does a 200A panel upgrade cost in Long Beach?", "a": "Most residential 200A upgrades fall in the $2,500–$4,500 range prior to custom stainless coastal gear, historic-district meter relocations, or SCE underground vault requirements."},
+      {"q": "Can you replace knob-and-tube-era 60A fuse boxes in Bixby Knolls or Belmont Shore?", "a": "Yes — we replace obsolete fuse boxes and FPE/Zinsco panels with grounded 200A breaker gear and inspect connected branch wiring for active safety hazards. Call (818) 302-5614."}
+    ]
+  },
+  "redondo-beach": {
+    "name": "Redondo Beach",
+    "faqs": [
+      {"q": "Is Redondo Beach served by SCE or LADWP for panel upgrades?", "a": "Redondo Beach (90277, 90278) is Southern California Edison (SCE) territory — LADWP meter-spot rules do not apply. Electrical permits route directly through the City of Redondo Beach Building & Safety Division."},
+      {"q": "How does salt air affect exterior electrical panels in 90277?", "a": "Ocean mist accelerates oxidation inside unsealed steel cabinets and breaker busbars. During coastal upgrades we install NEMA 3R/4 weather-rated enclosures, stainless hardware, and properly bonded copper grounding electrodes."},
+      {"q": "What is the typical price range for a 200A panel upgrade in Redondo Beach?", "a": "Standard residential 200A upgrades run $2,500–$4,500 before custom coastal stainless hardware, tight townhome access, or underground trenching."},
+      {"q": "Can you evaluate North Redondo townhome panels for EV charging and heat pumps?", "a": "Yes. We run a formal NEC load calculation, supply COI/insurance packets for HOA boards, and recommend either load management or a permitted SCE-coordinated upgrade."}
+    ]
+  },
+  "santa-clarita": {
+    "name": "Santa Clarita",
+    "faqs": [
+      {"q": "Which utility and permit office handle panel upgrades in Santa Clarita?", "a": "Santa Clarita (Valencia, Saugus, Canyon Country, Newhall) is served by Southern California Edison (SCE), NOT LADWP, and permits route directly through the City of Santa Clarita Building & Safety Division."},
+      {"q": "How much does a 200A panel upgrade cost in Santa Clarita?", "a": "Standard residential 200A upgrades typically range from $2,500 to $4,500 depending on overhead vs underground service, stucco matching, and SCE disconnect/reconnect scheduling."},
+      {"q": "Why do SCV exterior panels fail more often during summer heatwaves?", "a": "Direct afternoon sun above 100°F on west-facing stucco walls raises enclosure temperatures and derates aging breakers running central AC and pool pumps continuously. Modern 200A gear with proper torque and surge arrestors restores reliability."},
+      {"q": "Can you add a generator interlock or battery-ready subpanel during an upgrade in 91350–91390?", "a": "Yes — combining a permitted interlock kit or critical-load backup subpanel with your main-panel replacement prepares your home cleanly for Santa Ana wind-event shutoffs."}
+    ]
+  },
+  "torrance": {
+    "name": "Torrance",
+    "faqs": [
+      {"q": "Is Torrance served by SCE or LADWP for panel upgrades?", "a": "Torrance (90501–90505) is Southern California Edison (SCE) territory — LADWP meter spots do not apply. Electrical permits and inspections go directly through the City of Torrance Building & Safety."},
+      {"q": "How much does a standard 200A panel upgrade cost in Torrance?", "a": "Most residential 200A upgrades run $2,500–$4,500 depending on overhead vs underground service, coastal West Torrance weatherproofing, and SCE meter requirements."},
+      {"q": "What legacy panel brands show up most often in 1950s–1970s Torrance homes?", "a": "Home inspectors regularly flag Zinsco and Federal Pacific Stab-Lok cabinets, crowded tandem breakers, and oxidized lugs in coastal zones near Hollywood Riviera. Replacing them with modern 200A gear removes major fire and insurance risks."},
+      {"q": "Do you also upgrade commercial panels near Hawthorne Blvd, Crenshaw, and Del Amo?", "a": "Yes — our C-10 licensed crew (#981578) handles commercial 120/208V and 277/480V distribution upgrades, tenant improvements, and Title 24 compliance."}
+    ]
+  }
+}
