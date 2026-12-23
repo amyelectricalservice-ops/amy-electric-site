@@ -85,9 +85,15 @@ def enrich_page(slug, city):
         r'<section class="section section-alt">\s*<div class="wrap">\s*<span class="section-label">Local Service</span>.*?</section>',
         re.S,
     )
+    lk_pat_c = re.compile(
+        r'<section class="section-navy">\s*<div class="wrap">\s*<div class="section-label">Neighborhood-aware planning</div>.*?</section>',
+        re.S,
+    )
     text, n_lk = lk_pat_a.subn(lambda _m: profile_html, text, count=1)
     if n_lk == 0:
         text, n_lk = lk_pat_b.subn(lambda _m: profile_html, text, count=1)
+    if n_lk == 0:
+        text, n_lk = lk_pat_c.subn(lambda _m: profile_html, text, count=1)
     if n_lk != 1:
         raise RuntimeError(f"{path}: expected 1 Local Knowledge/Service section, matched {n_lk}")
 

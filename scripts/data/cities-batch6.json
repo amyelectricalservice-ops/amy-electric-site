@@ -1,0 +1,494 @@
+{
+  "west-hollywood": {
+    "name": "West Hollywood",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of West Hollywood Building & Safety Division",
+    "permit_note": "West Hollywood is an independent incorporated city served by Southern California Edison (SCE), not LADWP. Electrical permits, commercial buildouts, and multi-family upgrades route through the City of West Hollywood Building & Safety Division — never LADBS.",
+    "zip_codes": "90069, 90046, 90038",
+    "distance_note": "Westside urban core along Santa Monica Blvd, Sunset Blvd, Melrose Ave, and La Cienega Blvd",
+    "housing_era": "1920s–1960s Spanish apartments, mid-century condos, hillside residences, and Sunset Strip retail/hospitality",
+    "corridors": "Santa Monica Blvd, Sunset Blvd, Melrose Ave, Robertson Blvd, and La Cienega Blvd",
+    "local_intro": "West Hollywood packs design showrooms, restaurants, historic courtyard apartments, and hillside homes into under two square miles. Because it is served by SCE rather than LADWP, multi-family EV charging, boutique lighting retrofits, and 200A panel upgrades follow City of West Hollywood permitting and SCE utility coordination — with tight COI and after-hours scheduling for commercial corridors.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of West Hollywood Building & Safety (separate from LADBS); strict Title 24 dimming and EV-ready compliance."],
+      ["Condo & Apartment Work", "Multi-unit meter swaps, HOA COI delivery, EV Energy Management Systems (EVEMS) in shared garages, and recessed LED retrofits."],
+      ["Hospitality & Showrooms", "Sunset Strip, Melrose, and Santa Monica Blvd 208/240V equipment circuits, gallery track lighting, and after-hours repairs."]
+    ],
+    "ev_local_note": "Shared apartment and condo garages across 90069 frequently deploy smart load-sharing EV chargers to maximize existing building switchgear. Single residential circuits start at $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired).",
+    "faqs": [
+      {
+        "q": "Is West Hollywood served by SCE or LADWP?",
+        "a": "West Hollywood is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. Electrical permits are issued by the City of West Hollywood Building & Safety Division, separate from LADBS."
+      },
+      {
+        "q": "Can you install EV chargers in West Hollywood condo and apartment garages?",
+        "a": "Yes. We complete NEC load studies, specify UL-listed EV Energy Management Systems (EVEMS) when switchgear capacity is tight, and supply full COI, license (#981578), and plan packets for HOA approval."
+      },
+      {
+        "q": "Do you handle after-hours electrical work for Sunset Blvd and Melrose businesses?",
+        "a": "Yes — we support restaurants, salons, clubs, and showrooms with dedicated 240V circuits, track/accent lighting, panel expansions, and non-disruptive off-hours repairs."
+      },
+      {
+        "q": "Can you modernize older cloth or knob-and-tube wiring in 1920s WeHo courtyard flats?",
+        "a": "Yes. We fish grounded copper circuits carefully through existing framing to preserve historic plaster details while bringing grounding and AFCI/GFCI protection up to code."
+      },
+      {
+        "q": "How much does a typical 200A panel upgrade cost in 90069?",
+        "a": "Standard residential 200A upgrades range from $2,500 to $4,500 prior to multi-unit meter-bank design, stucco matching, or SCE underground vault work."
+      }
+    ]
+  },
+  "san-fernando": {
+    "name": "San Fernando",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of San Fernando Building & Safety",
+    "permit_note": "The City of San Fernando is an independent municipality completely surrounded by Los Angeles — served by Southern California Edison (SCE), NOT LADWP, and permitted by the City of San Fernando Building & Safety Division, NOT LADBS.",
+    "zip_codes": "91340",
+    "distance_note": "Northeast San Fernando Valley enclave along Maclay Ave, San Fernando Rd, Truman St, and SR-118",
+    "housing_era": "Early-1900s bungalows, post-war ranch tracts, backyard ADUs, and downtown Maclay/Truman retail",
+    "corridors": "Maclay Ave, San Fernando Rd, Truman St, Glenoaks Blvd, and Hubbard St",
+    "local_intro": "Despite sitting inside the San Fernando Valley, the City of San Fernando (91340) is its own incorporated city with SCE electric service and its own building department. Older bungalows near downtown Maclay Avenue frequently retain 60A–100A legacy panels and ungrounded wiring, driving strong demand for SCE-coordinated 200A upgrades, ADU subpanels, and EV charging.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — distinct from surrounding City of LA / LADWP neighborhoods."],
+      ["Permitting Authority", "City of San Fernando Building & Safety (separate from LADBS); permits for panel swaps, EV circuits, and ADUs."],
+      ["Common Vintage Findings", "60A fuse boxes, 100A FPE/Zinsco panels, brittle cloth wiring, and unpermitted rear-unit/garage subpanels."],
+      ["Downtown & Industrial", "San Fernando Mall storefronts, Truman St shops, dedicated 240V equipment circuits, and LED lighting retrofits."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in San Fernando run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Older 60A–100A homes adding both an EV charger and an ADU often combine everything onto one 200A upgrade ($2,500–$4,500).",
+    "faqs": [
+      {
+        "q": "Which utility serves the City of San Fernando — SCE or LADWP?",
+        "a": "Even though San Fernando is surrounded by Los Angeles, it is served by Southern California Edison (SCE) — not LADWP. Electrical permits go through the City of San Fernando Building & Safety Division rather than LADBS."
+      },
+      {
+        "q": "Can you replace an older 60A fuse box or Zinsco panel in 91340?",
+        "a": "Yes. Standard 200A panel upgrades ($2,500–$4,500 typical range) replace outdated fuse boxes and unsafe Zinsco/FPE panels with modern grounded breaker equipment coordinated directly with SCE."
+      },
+      {
+        "q": "Do you wire backyard ADUs and garage conversions in San Fernando?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount dedicated 60A–100A ADU subpanels, wire mini-split HVAC and kitchen circuits, and install interconnected smoke/CO alarms."
+      },
+      {
+        "q": "Do you handle commercial storefronts along Maclay Ave and Truman St?",
+        "a": "Yes — our C-10 licensed crew (#981578) provides tenant improvements, LED retrofits, dedicated equipment circuits, and panel expansions."
+      },
+      {
+        "q": "How do homeowners in 91340 schedule a quick quote?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a fast preliminary range before booking a written itemized estimate."
+      }
+    ]
+  },
+  "torrance": {
+    "name": "Torrance",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Torrance Community Development — Building & Safety",
+    "permit_note": "Torrance is an independent South Bay city served by Southern California Edison (SCE), not LADWP. Residential panel upgrades, EV charging circuits, and industrial tenant improvements route through the City of Torrance Building & Safety.",
+    "zip_codes": "90501, 90502, 90503, 90504, 90505",
+    "distance_note": "South Bay hub along Torrance Blvd, Hawthorne Blvd, Sepulveda Blvd, and I-405",
+    "housing_era": "1950s–1970s tract homes, Hollywood Riviera hillside residences, commercial plazas, and manufacturing parks",
+    "corridors": "Hawthorne Blvd, Torrance Blvd, Sepulveda Blvd, Crenshaw Blvd, and Pacific Coast Hwy",
+    "local_intro": "Torrance spans breezy coastal-edge homes in Hollywood Riviera and West Torrance alongside mid-century inland tracts and major South Bay manufacturing and aerospace campuses. Residential calls focus on upgrading aging 100A panels, fixing corroded exterior disconnects, and adding Level 2 EV chargers, while industrial clients rely on reliable 3-phase power and LED high-bay retrofits.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Torrance Building & Safety (separate from LADBS); permits for panel swaps, EV circuits, and commercial TI."],
+      ["Common Panel Findings", "1950s–70s FPE/Zinsco panels, aluminum branch wiring, salt-air rust on western Torrance meter cans, and full tandem slots."],
+      ["Industrial & Retail Power", "Del Amo and Crenshaw corridor 3-phase distribution, machine drops, LED high-bay retrofits, and employee EV charging."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Torrance typically run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Attached two-car garages simplify clean short runs, and commercial lots can add smart load-sharing multi-port chargers.",
+    "faqs": [
+      {
+        "q": "Is Torrance served by SCE or LADWP?",
+        "a": "Torrance is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate service upgrades directly with SCE and pull permits through the City of Torrance Building & Safety."
+      },
+      {
+        "q": "Are older 1960s Torrance homes prone to aluminum wiring or unsafe panels?",
+        "a": "Yes — many post-war South Bay tracts carry Zinsco or Federal Pacific panels and occasionally 1965–73 aluminum branch wiring. We inspect lugs thermally and provide clear code-compliant remediation options."
+      },
+      {
+        "q": "Do you support commercial warehouses and offices near Crenshaw and Del Amo?",
+        "a": "Yes — our C-10 licensed crew (#981578) handles 3-phase troubleshooting, dedicated equipment circuits, LED high-bay retrofits, and Title 24 compliance."
+      },
+      {
+        "q": "How much does a typical 200A panel upgrade cost in Torrance?",
+        "a": "Standard 200A upgrades range from $2,500 to $4,500 depending on overhead vs underground service, stucco repair, and SCE meter requirements."
+      },
+      {
+        "q": "How do homeowners in 90501–90505 request a quote?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a fast preliminary range before scheduling an itemized written estimate."
+      }
+    ]
+  },
+  "carson": {
+    "name": "Carson",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Carson Building & Safety Division",
+    "permit_note": "Carson is an incorporated South Bay city served by Southern California Edison (SCE), not LADWP. All residential panel upgrades, ADUs, EV circuits, and industrial warehouse jobs route permits through City of Carson Building & Safety.",
+    "zip_codes": "90745, 90746",
+    "distance_note": "South Bay corridor at the I-405 / I-110 / SR-91 interchange along Avalon Blvd and Carson St",
+    "housing_era": "1950s–1970s ranch tracts, townhomes, backyard ADUs, and heavy-logistics distribution centers",
+    "corridors": "Avalon Blvd, Carson St, Sepulveda Blvd, Figueroa St, and Victoria St",
+    "local_intro": "Carson sits at the heart of South Bay's logistics triangle with sprawling distribution warehouses alongside established single-family neighborhoods adding ADUs, central AC, and EV charging. Older residential panels frequently sit at 100A with zero spare slots, while commercial facilities depend on fast 3-phase troubleshooting, high-bay LED retrofits, and fleet-charging readiness.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Carson Building & Safety (separate from LADBS); permits for panel swaps, ADUs, and warehouse TI."],
+      ["Common Panel Findings", "1950s–70s FPE/Zinsco panels, aluminum feeder lugs, stressed AC disconnects, and crowded tandem breakers."],
+      ["Logistics & Warehouse", "277/480V and 120/208V 3-phase drops, forklift/fleet EV charging, LED high-bay conversions, and dock security lighting."]
+    ],
+    "ev_local_note": "Residential EV charger installs in Carson run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Commercial distribution centers can coordinate switchgear load studies and smart multi-port EV fleet charging directly with SCE.",
+    "faqs": [
+      {
+        "q": "Is Carson served by SCE or LADWP?",
+        "a": "Carson is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Carson Building & Safety Division."
+      },
+      {
+        "q": "Can you upgrade a 100A panel in Carson to handle central AC, an ADU, and an EV?",
+        "a": "Yes. Standard 200A panel upgrades ($2,500–$4,500 typical range) provide grounded modern capacity and eliminate nuisance main-breaker trips."
+      },
+      {
+        "q": "Do you service warehouses and logistics yards near Avalon Blvd and I-405?",
+        "a": "Yes — our C-10 licensed crew (#981578) handles 3-phase troubleshooting, forklift/EV fleet chargers, high-bay LED upgrades, and COI-backed industrial work."
+      },
+      {
+        "q": "Do you wire backyard ADUs and garage conversions in 90745 and 90746?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount grounded 60A–100A ADU subpanels, wire mini-split HVAC and kitchen circuits, and pass city inspections."
+      },
+      {
+        "q": "How do Carson homeowners or managers schedule an estimate?",
+        "a": "Call (818) 302-5614 for fast scheduling and written line-item proposals before work begins."
+      }
+    ]
+  },
+  "inglewood": {
+    "name": "Inglewood",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Inglewood Building & Safety Division",
+    "permit_note": "Inglewood is an independent city served by Southern California Edison (SCE), not LADWP. Electrical permits for residential remodels, ADUs, EV circuits, and commercial hospitality/retail buildouts go through City of Inglewood Building & Safety.",
+    "zip_codes": "90301, 90302, 90303, 90304, 90305",
+    "distance_note": "South Bay / Westside gateway along I-405, La Brea Ave, Century Blvd, and Manchester Blvd",
+    "housing_era": "1920s–1950s bungalows, Spanish duplexes, Morningside Park homes, ADUs, and entertainment-district retail",
+    "corridors": "La Brea Ave, Manchester Blvd, Century Blvd, Crenshaw Blvd, and Florence Ave",
+    "local_intro": "Inglewood is experiencing major residential investment and commercial growth around SoFi Stadium, Kia Forum, and Downtown Market Street. Many charming 1920s–1950s homes in Morningside Park and North Inglewood still rely on 60A–100A legacy panels and ungrounded wiring — driving steady demand for SCE-coordinated 200A upgrades, backyard ADU subpanels, EV charging, and retail tenant improvements.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Inglewood Building & Safety (separate from LADBS); permits for 200A upgrades, ADUs, and commercial buildouts."],
+      ["Common Panel Findings", "60A fuse boxes, 100A Zinsco/FPE panels, ungrounded two-prong bedroom outlets, and unpermitted rear-unit feeders."],
+      ["Commercial & Hospitality", "Market St, Century Blvd, and La Brea storefronts needing dedicated 240V equipment circuits, LED retrofits, and EV parking."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Inglewood run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Older 60A–100A homes planning both an EV charger and an ADU benefit from bundling onto one 200A upgrade ($2,500–$4,500).",
+    "faqs": [
+      {
+        "q": "Is Inglewood served by SCE or LADWP?",
+        "a": "Inglewood is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Inglewood Building & Safety Division."
+      },
+      {
+        "q": "Can you replace an outdated 60A fuse box or Zinsco panel in Inglewood?",
+        "a": "Yes. Standard 200A panel upgrades ($2,500–$4,500 typical range) modernize grounding, add headroom for central AC and EV charging, and satisfy insurance underwriting checks."
+      },
+      {
+        "q": "Do you wire detached backyard ADUs and duplex conversions in 90301–90305?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount dedicated 60A–100A ADU subpanels, wire mini-split HVAC and kitchen circuits, and pass rough and final inspections."
+      },
+      {
+        "q": "Do you handle commercial retail and restaurant buildouts near Market St and Century Blvd?",
+        "a": "Yes — our C-10 licensed crew (#981578) provides tenant improvements, dedicated 240V equipment circuits, LED lighting, and Title 24 compliance."
+      },
+      {
+        "q": "How do Inglewood homeowners request a fast estimate?",
+        "a": "Call (818) 302-5614 or text a photo of your open panel cover for a quick preliminary range before booking a written itemized quote."
+      }
+    ]
+  },
+  "downey": {
+    "name": "Downey",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Downey Building & Safety Division",
+    "permit_note": "Downey is an incorporated Gateway City served by Southern California Edison (SCE), not LADWP. Electrical permits, residential load calculations, and commercial tenant buildouts route directly through the City of Downey Building & Safety Division.",
+    "zip_codes": "90240, 90241, 90242",
+    "distance_note": "Gateway Cities corridor along I-5, I-105, I-605, Firestone Blvd, and Lakewood Blvd",
+    "housing_era": "1950s–1970s mid-century ranch homes, custom estates in North Downey, ADUs, and medical/retail strips",
+    "corridors": "Firestone Blvd, Lakewood Blvd, Imperial Hwy, Paramount Blvd, and Downey Ave",
+    "local_intro": "Downey (90240–90242) features spacious mid-century ranch tracts, custom pool homes in North Downey, and active medical and dining corridors along Firestone and Downey Avenue. Many original 100A panels and aluminum-era branch circuits are reaching end of life right as families add central heat pumps, detached ADUs, and Level 2 EV chargers — making SCE-coordinated 200A upgrades a smart long-term investment.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Downey Building & Safety (separate from LADBS); permits for 200A upgrades, EV circuits, and commercial TI."],
+      ["Common Panel Findings", "1950s–70s FPE/Zinsco panels, aluminum branch wiring, sun-weathered exterior cabinets, and overloaded pool/AC slots."],
+      ["Medical & Retail Power", "Downtown Downey Ave and Lakewood Blvd offices needing dedicated equipment drops, LED retrofits, and Title 24 compliance."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Downey typically run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Most attached garages allow clean, economical routing with rapid City of Downey inspection sign-off.",
+    "faqs": [
+      {
+        "q": "Does Downey use SCE or LADWP for electric service?",
+        "a": "Downey is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Downey Building & Safety Division."
+      },
+      {
+        "q": "Are older 1950s–70s Downey homes prone to FPE/Zinsco panels or aluminum wiring?",
+        "a": "Yes — both show up regularly during safety inspections in 90240–90242. We check terminations thermally and provide clear remediation or 200A replacement options ($2,500–$4,500 typical range)."
+      },
+      {
+        "q": "Do you wire backyard ADUs and pool-equipment subpanels in Downey?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount grounded subpanels, wire mini-split HVAC and pool pumps, and pass city rough and final inspections."
+      },
+      {
+        "q": "Do you handle commercial electrical work along Firestone Blvd and Downey Ave?",
+        "a": "Yes — our C-10 licensed crew (#981578) services medical suites, restaurants, and retail shops with dedicated 240V circuits, LED retrofits, and panel expansions."
+      },
+      {
+        "q": "How do Downey homeowners schedule a free estimate?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a quick preliminary range before booking a written itemized quote."
+      }
+    ]
+  },
+  "arcadia": {
+    "name": "Arcadia",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Arcadia Building Division",
+    "permit_note": "Arcadia is an incorporated San Gabriel Valley city served by Southern California Edison (SCE), not LADWP. Electrical permits, 400A custom-estate load checks, and inspections route directly through the City of Arcadia Building Division.",
+    "zip_codes": "91006, 91007",
+    "distance_note": "San Gabriel Valley foothills along I-210, Huntington Dr, Baldwin Ave, and Santa Anita Ave",
+    "housing_era": "Custom architectural estates, mid-century ranch homes, pool properties, and commercial corridors",
+    "corridors": "Huntington Dr, Baldwin Ave, Santa Anita Ave, Foothill Blvd, and Duarte Rd",
+    "local_intro": "Arcadia combines large custom estates featuring multi-zone HVAC, elevators, wine cellars, and dual-EV garages with older mid-century ranch homes in need of safe 200A modernization. Foothill winds and hot San Gabriel Valley summers also drive strong demand for whole-home surge protection, backup generator interlocks, and SCE-coordinated 200A–400A service upgrades.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Arcadia Building Division (separate from LADBS); permits for 200A–400A upgrades, EV circuits, and lighting."],
+      ["Estate & Custom Loads", "Multi-zone heat pumps, pool/spa automation, landscape lighting, whole-home surge arrestors, and dual-EV garage charging."],
+      ["Older Ranch Homes", "1950s–60s FPE/Zinsco replacements, grounding upgrades, and ungrounded 2-prong outlet modernization."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Arcadia run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Custom homes adding two or more EVs frequently use dynamic load sharing or step up to 400A Class-320 service coordinated with SCE.",
+    "faqs": [
+      {
+        "q": "Is Arcadia served by SCE or LADWP?",
+        "a": "Arcadia is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate service upgrades directly with SCE and the City of Arcadia Building Division."
+      },
+      {
+        "q": "When does an Arcadia custom estate need a 400A service upgrade?",
+        "a": "When simultaneous demand from multi-zone HVAC, pool/spa heaters, induction cooking, and dual 48A EV chargers exceeds safe 200A headroom, a 400A (Class 320) upgrade delivers reliable capacity. Standard 200A upgrades run $2,500–$4,500."
+      },
+      {
+        "q": "Can you install generator interlocks or battery-ready subpanels for foothill outages?",
+        "a": "Yes. A permitted interlock or critical-load transfer subpanel safely keeps refrigeration, Wi-Fi, gates, and lighting running during wind-driven shutoffs."
+      },
+      {
+        "q": "Do you coordinate with custom builders and designers on architectural lighting?",
+        "a": "Yes — our C-10 team (#981578) installs warm-dim recessed LED layouts, Lutron dimming controls, and landscape lighting compliant with Title 24."
+      },
+      {
+        "q": "How do Arcadia homeowners request a walk-through estimate?",
+        "a": "Call (818) 302-5614 to schedule an on-site evaluation and written line-item proposal."
+      }
+    ]
+  },
+  "bellflower": {
+    "name": "Bellflower",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Bellflower Building & Safety Division",
+    "permit_note": "Bellflower is an incorporated Gateway City served by Southern California Edison (SCE), not LADWP. Electrical permits, panel upgrades, and commercial buildouts route directly through the City of Bellflower Building & Safety Division.",
+    "zip_codes": "90706",
+    "distance_note": "Gateway Cities corridor along SR-91, I-605, Bellflower Blvd, and Lakewood Blvd",
+    "housing_era": "1940s–1960s post-war ranch tracts, duplexes, backyard ADUs, and Bellflower Blvd storefronts",
+    "corridors": "Bellflower Blvd, Artesia Blvd, Alondra Blvd, Lakewood Blvd, and Rosecrans Ave",
+    "local_intro": "Bellflower (90706) consists largely of established post-war residential neighborhoods adding backyard ADUs, central AC, and Level 2 EV chargers alongside walkable retail along Bellflower Boulevard. Many older homes still run 60A–100A legacy panels with outdated weatherheads and ungrounded bedroom receptacles — calling for clean SCE-coordinated 200A upgrades and permitted safety work.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Bellflower Building & Safety (separate from LADBS); permits for panel swaps, EV circuits, and ADUs."],
+      ["Common Panel Findings", "60A fuse boxes, 100A Zinsco/FPE panels, aging overhead masts, and crowded tandem breakers."],
+      ["ADU & Small Business", "Backyard ADU subpanels, interconnected smoke/CO alarms, and Bellflower Blvd retail/restaurant dedicated circuits."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Bellflower typically run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Bundling an EV circuit with an ADU subpanel on one 200A main upgrade ($2,500–$4,500) streamlines SCE coordination.",
+    "faqs": [
+      {
+        "q": "Is Bellflower served by SCE or LADWP?",
+        "a": "Bellflower is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Bellflower Building & Safety Division."
+      },
+      {
+        "q": "Can you replace an older 60A fuse box or Zinsco panel in 90706?",
+        "a": "Yes. Standard 200A panel upgrades ($2,500–$4,500 typical range) modernize grounding, add capacity for AC and EV charging, and satisfy homeowners insurance checks."
+      },
+      {
+        "q": "Do you wire detached backyard ADUs and garage conversions in Bellflower?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount grounded 60A–100A ADU subpanels, wire mini-split HVAC and kitchen circuits, and pass city inspections."
+      },
+      {
+        "q": "Do you handle commercial storefronts along Bellflower Blvd and Artesia Blvd?",
+        "a": "Yes — our C-10 licensed crew (#981578) provides tenant improvements, LED retrofits, dedicated 240V circuits, and panel expansions."
+      },
+      {
+        "q": "How do Bellflower homeowners request a fast quote?",
+        "a": "Call (818) 302-5614 or text a photo of your open panel cover for a quick preliminary range before booking a written itemized quote."
+      }
+    ]
+  },
+  "granada-hills": {
+    "name": "Granada Hills",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Granada Hills sits inside City of Los Angeles jurisdiction (LADBS / LADWP) in the northern San Fernando Valley — just minutes from our Winnetka headquarters for fast diagnostics, permits, and inspections.",
+    "zip_codes": "91344",
+    "distance_note": "North San Fernando Valley along SR-118, Balboa Blvd, Zelzah Ave, and Chatsworth St",
+    "housing_era": "1950s–1980s ranch homes, Knollwood/Balboa Highlands mid-century tracts, pool homes, and foothill estates",
+    "corridors": "Balboa Blvd, Zelzah Ave, Chatsworth St, Rinaldi St, and Devonshire St",
+    "local_intro": "Granada Hills (91344) is known for its iconic mid-century Eichler-inspired homes in Balboa Highlands, spacious pool homes near Knollwood, and foothill neighborhoods exposed to strong Santa Ana winds. Triple-digit Valley summers push older 100A exterior panels and aging aluminum lugs hard — driving high demand for 200A upgrades, backup generator interlocks, surge protection, and EV charging.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, overhead/underground upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS Valley district — Express Permits for standard EV/panel jobs; plan check for 400A estates and ADUs."],
+      ["Common Panel Findings", "1950s–70s FPE/Zinsco panels, heat-fatigued exterior breakers, aluminum feeder lugs, and maxed-out pool/AC slots."],
+      ["Outage & Surge Prep", "Generator interlocks, 50A inlet boxes, battery-ready critical-load subpanels, and whole-home surge protection."]
+    ],
+    "ev_local_note": "Attached 2- and 3-car garages across Granada Hills keep standard Level 2 EV installations clean and economical — typically $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired).",
+    "faqs": [
+      {
+        "q": "How close is AMY Electric to Granada Hills for estimates and urgent repairs?",
+        "a": "We are headquartered just minutes southwest in Winnetka (91306), giving Granada Hills homeowners fast scheduling for tripping mains, buzzing panels, and free on-site quotes."
+      },
+      {
+        "q": "Do Granada Hills homeowners qualify for LADWP EV charger rebates?",
+        "a": "Yes — Granada Hills is LADWP territory. Check current Charge Up LA residential program terms directly with LADWP; our EVITP-certified crew (#4051604) completes permitted installation."
+      },
+      {
+        "q": "Can you install a generator interlock or transfer switch for foothill wind outages?",
+        "a": "Yes. A permitted mechanical interlock or critical-load transfer subpanel safely powers refrigerators, Wi-Fi, lighting, and garage doors during wind-driven shutoffs."
+      },
+      {
+        "q": "Do you work carefully on Balboa Highlands mid-century post-and-beam homes?",
+        "a": "Yes — we route conduit cleanly along existing soffits and beams to protect flat-roof and glass-wall architectural details while upgrading grounding and service capacity."
+      },
+      {
+        "q": "What does a typical 200A panel upgrade cost in 91344?",
+        "a": "Standard 200A panel upgrades range from $2,500 to $4,500 depending on overhead vs underground service, stucco repair, and LADWP meter-spot requirements."
+      }
+    ]
+  },
+  "redondo-beach": {
+    "name": "Redondo Beach",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Redondo Beach Building & Safety Division",
+    "permit_note": "Redondo Beach is an independent coastal South Bay city served by Southern California Edison (SCE), not LADWP. Electrical permits, coastal corrosion checks, and inspections route through City of Redondo Beach Building & Safety.",
+    "zip_codes": "90277, 90278",
+    "distance_note": "Coastal South Bay along Pacific Coast Hwy, Artesia Blvd, Torrance Blvd, and Catalina Ave",
+    "housing_era": "South Redondo beachside condos/cottages, North Redondo townhomes, and mid-century single-family homes",
+    "corridors": "Pacific Coast Hwy, Artesia Blvd, Torrance Blvd, Inglewood Ave, and Catalina Ave",
+    "local_intro": "Redondo Beach splits between ocean-mist beachside cottages and condos in 90277 and newer multi-story townhome infill in North Redondo (90278). Marine air accelerates rust inside exterior meter cans and outdoor GFCI receptacles, while tight townhome garages frequently require smart load-sharing EV chargers and compact architectural lighting upgrades.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Redondo Beach Building & Safety (separate from LADBS); coastal corrosion and Title 24 compliance."],
+      ["Coastal Corrosion Risks", "Pitted steel meter enclosures, rusted grounding clamps, oxidized patio outlets, and seized exterior disconnects."],
+      ["Townhome & Condo Work", "COI-backed unit upgrades, EV load-sharing controllers, warm-dim recessed LEDs, and quiet HOA-friendly schedules."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Redondo Beach run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), using NEMA 3R/4-rated enclosures and stainless hardware near coastal driveways and breezy garages.",
+    "faqs": [
+      {
+        "q": "Is Redondo Beach served by SCE or LADWP?",
+        "a": "Redondo Beach is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Redondo Beach Building & Safety Division."
+      },
+      {
+        "q": "Why do exterior panels and patio outlets corrode fast in 90277?",
+        "a": "Marine salt mist rapidly oxidizes steel cans, brass lugs, and standard outdoor receptacles. We upgrade coastal homes with stainless fasteners, NEMA 3R/4 enclosures, and sealed WR/GFCI outlets."
+      },
+      {
+        "q": "Can you install EV chargers in North Redondo townhomes and HOA condos?",
+        "a": "Yes. We provide NEC load calculations, license/insurance docs for HOA review, and UL-listed load-sharing EVSE hardware when shared service headroom is tight."
+      },
+      {
+        "q": "How much does a typical 200A panel upgrade cost in Redondo Beach?",
+        "a": "Standard 200A upgrades range from $2,500 to $4,500 before custom stainless coastal enclosures or underground trenching."
+      },
+      {
+        "q": "How do Redondo Beach homeowners request a fast estimate?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a quick preliminary range before booking a written itemized quote."
+      }
+    ]
+  },
+  "santa-clarita": {
+    "name": "Santa Clarita",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Santa Clarita Building & Safety Division",
+    "permit_note": "Santa Clarita (Valencia, Saugus, Canyon Country, Newhall) is served by Southern California Edison (SCE), not LADWP. Electrical permits, solar/battery load checks, and field inspections route directly through City of Santa Clarita Building & Safety.",
+    "zip_codes": "91350, 91351, 91354, 91355, 91387, 91390",
+    "distance_note": "Santa Clarita Valley north of I-5 / SR-14 along McBean Pkwy, Valencia Blvd, and Soledad Canyon Rd",
+    "housing_era": "1970s–2020s master-planned tracts, custom pool homes, hillside communities, and industrial parks",
+    "corridors": "McBean Pkwy, Valencia Blvd, Soledad Canyon Rd, Bouquet Canyon Rd, and Lyons Ave",
+    "local_intro": "Santa Clarita faces some of the highest summer cooling loads and Santa Ana wind-event outage risks in Los Angeles County. Across Valencia, Saugus, Canyon Country, and Newhall, homeowners rely on reliable 200A–400A service capacity, backup generator interlocks, critical-load battery subpanels, whole-home surge protection, and attached-garage dual EV charging.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Santa Clarita Building & Safety (separate from LADBS); permits for panel swaps, EV circuits, and backup gear."],
+      ["High-Heat & Pool Loads", "Dual-zone AC condensers, pool/spa pumps, sun-baked west-facing exterior panels, and 1970s aluminum feeder checks."],
+      ["Outage & Surge Prep", "Generator interlocks, 50A inlet boxes, battery-ready critical-load subpanels, and whole-home Type 1/Type 2 surge protection."]
+    ],
+    "ev_local_note": "Spacious 2- and 3-car garages across Santa Clarita make Level 2 EV charger installations fast and clean — typically $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Dual-EV households often use dynamic power sharing on existing 200A panels.",
+    "faqs": [
+      {
+        "q": "Is Santa Clarita served by SCE or LADWP?",
+        "a": "Santa Clarita is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Santa Clarita Building & Safety Division."
+      },
+      {
+        "q": "Can you install a generator interlock or transfer switch for SCV wind outages?",
+        "a": "Yes. A permitted mechanical interlock or critical-load transfer subpanel safely powers refrigerators, Wi-Fi, garage doors, and lighting during regional shutoffs."
+      },
+      {
+        "q": "Do you support commercial warehouses and offices in Valencia business parks?",
+        "a": "Yes — our C-10 licensed crew (#981578) provides 3-phase troubleshooting, LED high-bay retrofits, dedicated machine circuits, and employee EV charging."
+      },
+      {
+        "q": "How much does a typical 200A panel upgrade cost in Santa Clarita?",
+        "a": "Standard 200A panel upgrades range from $2,500 to $4,500 depending on overhead vs underground service, stucco repair, and SCE meter requirements."
+      },
+      {
+        "q": "How do SCV homeowners schedule an estimate?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a quick preliminary range before booking a written itemized quote."
+      }
+    ]
+  },
+  "long-beach": {
+    "name": "Long Beach",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Long Beach Development Services — Building & Safety",
+    "permit_note": "Long Beach is an independent coastal city served by Southern California Edison (SCE), not LADWP. Electrical permits, historic-district sensitivity, commercial TI, and port/logistics work route directly through City of Long Beach Building & Safety.",
+    "zip_codes": "90802, 90803, 90804, 90806, 90807, 90808, 90814, 90815",
+    "distance_note": "Coastal South LA County along Ocean Blvd, Pacific Coast Hwy, Lakewood Blvd, and I-405 / I-710",
+    "housing_era": "Historic Craftsman/Spanish bungalows (Belmont Shore, Bixby Knolls), coastal condos, and port-adjacent warehouses",
+    "corridors": "Ocean Blvd, Pacific Coast Hwy, Lakewood Blvd, Bellflower Blvd, and 2nd St",
+    "local_intro": "Long Beach blends salt-air Craftsman bungalows and coastal condos in Belmont Shore and Alamitos Heights with mid-century tracts in Bixby Knolls/Lakewood Village and heavy commercial/port corridors. That mix demands both careful vintage knob-and-tube rewiring and corrosion-resistant coastal hardware alongside 3-phase commercial troubleshooting and SCE-coordinated 200A upgrades.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Long Beach Building & Safety (separate from LADBS); permits for panel swaps, rewiring, EV, and commercial TI."],
+      ["Coastal & Vintage Findings", "Salt-air rust on exterior cans near Ocean Blvd/Belmont Shore plus knob-and-tube or cloth wiring in 1920s–30s bungalows."],
+      ["Commercial & Port Corridor", "277/480V and 120/208V warehouse power, LED high-bay retrofits, storefront buildouts, and fleet EV readiness."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Long Beach run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), specifying NEMA 3R/4 weather-rated gear and stainless fasteners on coastal driveways and detached alley garages.",
+    "faqs": [
+      {
+        "q": "Is Long Beach served by SCE or LADWP?",
+        "a": "Long Beach is Southern California Edison (SCE) territory — LADWP rebates and meter-spot workflows do not apply. We coordinate disconnects and upgrades directly with SCE and the City of Long Beach Building & Safety."
+      },
+      {
+        "q": "Can you rewire a 1920s Belmont Shore or Bixby Knolls Craftsman without ruining plaster?",
+        "a": "Yes. By routing grounded copper circuits through attic bays and crawlspaces, we remove active knob-and-tube hazards while preserving original plaster and built-in woodwork wherever feasible."
+      },
+      {
+        "q": "Why do exterior panels and patio outlets corrode fast near the Long Beach coast?",
+        "a": "Persistent ocean salt air oxidizes steel enclosures, lugs, and standard outdoor receptacles. We use stainless fasteners, NEMA 3R/4 enclosures, and sealed WR/GFCI outlets."
+      },
+      {
+        "q": "Do you handle commercial electrical work and port-adjacent warehouses?",
+        "a": "Yes — our C-10 licensed crew (#981578) provides 3-phase troubleshooting, LED high-bay retrofits, storefront buildouts, and employee/fleet EV charging."
+      },
+      {
+        "q": "How much does a typical 200A panel upgrade cost in Long Beach?",
+        "a": "Standard 200A upgrades range from $2,500 to $4,500 before coastal stainless custom enclosures, stucco matching, or SCE underground vault requirements."
+      }
+    ]
+  }
+}
