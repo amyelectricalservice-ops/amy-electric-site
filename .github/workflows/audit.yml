@@ -41,6 +41,12 @@ jobs:
           python3 scripts/weekly-seo-audit.py --strict-meta --min-words 600 --paths \
             city-sherman-oaks.html city-studio-city.html city-burbank.html city-glendale.html
 
+      - name: Programmatic SEO Uniqueness & Utility Gate
+        # Prevents any programmatic page family (city, EV, panel, rewiring) from
+        # regressing below 30% unique content (city-masked 5-grams), leaking
+        # noindex URLs into sitemap.xml, or claiming LADWP in non-LADWP cities.
+        run: python3 scripts/audit-programmatic-uniqueness.py --strict
+
       - name: Verify One Canonical Header
         # sync-nav.py is the only header generator; inject-layout.py is retired.
         # Without this gate a hand-edited nav survives review and the site starts
