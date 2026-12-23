@@ -1,0 +1,137 @@
+{
+  "woodland-hills": {
+    "name": "Woodland Hills",
+    "faqs": [
+      {"q": "How much does a 200A panel upgrade cost in Woodland Hills?", "a": "Standard residential 200A panel upgrades in 91364 and 91367 typically range from $2,500 to $4,500 depending on overhead vs underground service, stucco patching, and LADWP meter-spot requirements. Every proposal is itemized in writing before work begins."},
+      {"q": "Do Woodland Hills panel upgrades go through LADBS and LADWP?", "a": "Yes — Woodland Hills is City of Los Angeles jurisdiction. We submit the NEC load calculation, manage any required LADWP meter-spot or service-drop change, pull the LADBS permit, and stand for rough and final inspections."},
+      {"q": "Why do 1960s–1970s Woodland Hills homes frequently replace Zinsco or FPE panels?", "a": "Both brands are flagged by home inspectors and insurers for failing to trip under overload. Combined with intense West-Valley summer heat on west-facing exterior walls, upgrading to grounded 200A gear eliminates major fire and insurance risks."},
+      {"q": "How fast can your Winnetka crew inspect my panel in 91364 or 91367?", "a": "Because AMY Electric is headquartered minutes away in Winnetka (91306), Woodland Hills receives fast scheduling for thermal checks, buzzing-breaker diagnostics, and free on-site estimates. Call (818) 302-5614."}
+    ]
+  },
+  "hollywood": {
+    "name": "Hollywood",
+    "faqs": [
+      {"q": "How much does a 200A panel upgrade cost in Hollywood?", "a": "Most residential 200A upgrades in 90028, 90038, 90046, and 90068 fall in the $2,500–$4,500 range prior to steep hillside access, stucco matching, or multi-unit meter-bank design."},
+      {"q": "Are Hollywood panel upgrades coordinated with LADWP and LADBS?", "a": "Yes — Hollywood sits inside City of Los Angeles jurisdiction. We manage the LADWP meter spot, pull the LADBS electrical permit, schedule the utility disconnect/reconnect window, and close out final inspection."},
+      {"q": "Can you upgrade aging 60A–100A multi-meter banks on Hollywood apartments and bungalows?", "a": "Yes. We size modern 200A–400A multi-pack switchgear for older flats and duplexes, stage conductors in advance to keep tenant outages short, and add clear labeled breaker directories."},
+      {"q": "Do you perform discreet hillside panel replacements in the Hollywood Hills?", "a": "Yes — we verify vegetation and slope clearances with LADWP early, route color-matched conduit cleanly, and protect finished stone, stucco, and architectural facades."}
+    ]
+  },
+  "north-hollywood": {
+    "name": "North Hollywood",
+    "faqs": [
+      {"q": "What is the typical price for a 200A panel upgrade in North Hollywood?", "a": "Standard residential 200A upgrades in 91601, 91605, and 91606 range from $2,500 to $4,500 depending on overhead mast height, stucco repair, and LADWP meter-spot requirements."},
+      {"q": "How does LADWP meter-spot timing affect a panel upgrade in 91601 or 91605?", "a": "Any relocation of the meter enclosure or overhead drop requires an approved LADWP meter spot before final energization. Straight like-for-like replacements move faster; our team handles all scheduling end to end."},
+      {"q": "Can I combine a 200A upgrade with a backyard ADU subpanel in North Hollywood?", "a": "Yes — bundling an ADU feeder (60A–100A) and Level 2 EV charger onto one 200A main upgrade consolidates permitting into one LADBS inspection series through the Van Nuys office."},
+      {"q": "Do you replace obsolete Zinsco and Federal Pacific panels in NoHo Arts District homes?", "a": "Yes. Both brands are common in post-war Valley bungalows and frequently block homeowners insurance renewals until upgraded to grounded 200A breaker gear."}
+    ]
+  },
+  "santa-monica": {
+    "name": "Santa Monica",
+    "faqs": [
+      {"q": "Which utility and permit office handle panel upgrades in Santa Monica?", "a": "Santa Monica (90401–90405) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits route directly through the City of Santa Monica Building & Safety Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Santa Monica?", "a": "Standard residential 200A upgrades typically run $2,500–$4,500 before coastal stainless custom enclosures, historic-district meter relocations, or SCE underground vault requirements."},
+      {"q": "Why do exterior panels corrode faster in Ocean Park and Wilshire Montana?", "a": "Persistent marine salt air rusts steel meter cans, lugs, and ground clamps. We upgrade coastal homes with NEMA 3R/4 weather-rated enclosures, stainless fasteners, and anti-oxidant compounds."},
+      {"q": "Do you handle Santa Monica's thorough plan checks and historic-district rules?", "a": "Yes — we budget realistic inspection timelines, place upgraded exterior panels discreetly where historic guidelines apply, and coordinate SCE disconnect/reconnect scheduling end to end."}
+    ]
+  },
+  "sherman-oaks": {
+    "name": "Sherman Oaks",
+    "faqs": [
+      {"q": "How much does a 200A panel upgrade cost in Sherman Oaks?", "a": "Residential 200A upgrades in 91403 and 91423 generally run $2,500–$4,500 depending on overhead vs underground service, stucco matching, and LADWP meter-spot rules. Larger South-of-Ventura estates may evaluate 400A Class-320 service."},
+      {"q": "Are Sherman Oaks panel upgrades permitted by LADBS and LADWP?", "a": "Yes — Sherman Oaks sits inside City of Los Angeles jurisdiction. We prepare the NEC load calculation, handle the LADWP meter spot, pull the LADBS permit, and stand for final inspection."},
+      {"q": "When does a Sherman Oaks home need a 400A upgrade instead of 200A?", "a": "When simultaneous peak loads — dual heat-pump HVAC zones, pool/spa heaters, induction cooking, and two 48A EV chargers — push calculated demand past safe 200A headroom, a 400A service gives dependable margin."},
+      {"q": "Can you replace an aging FPE or Zinsco panel discovered during escrow in 91403?", "a": "Yes. We provide rapid written quotes, permitted replacement, and signed LADBS closeout paperwork accepted by home inspectors and insurance carriers."}
+    ]
+  },
+  "studio-city": {
+    "name": "Studio City",
+    "faqs": [
+      {"q": "What is the typical price range for a 200A panel upgrade in Studio City?", "a": "Standard residential 200A upgrades in 91604 run $2,500–$4,500 before steep hillside trenching, custom stucco matching, or 400A Class-320 service rebuilds."},
+      {"q": "Do Studio City panel upgrades coordinate with LADWP and LADBS?", "a": "Yes — Studio City is inside City of Los Angeles jurisdiction. Our licensed C-10 crew (#981578) manages NEC load calculations, LADWP meter-spot approvals, LADBS permits, and final sign-offs."},
+      {"q": "Why do hillside homes off Laurel Canyon and Coldwater consolidate old subpanels?", "a": "Decades of remodels often leave two or three poorly labeled subpanels fighting over one undersized main. Consolidating onto a clean 200A–400A service improves safety and unlocks EV and heat-pump capacity."},
+      {"q": "Can you add whole-home surge protection during a Studio City panel upgrade?", "a": "Yes. Type 1/Type 2 main-panel surge arrestors protect HVAC boards, smart-home processors, appliances, and EV chargers from utility switching spikes."}
+    ]
+  },
+  "van-nuys": {
+    "name": "Van Nuys",
+    "faqs": [
+      {"q": "How much does a 200A panel upgrade cost in Van Nuys?", "a": "Standard residential 200A upgrades in 91401, 91405, and 91411 typically range from $2,500 to $4,500 depending on overhead mast work, stucco repair, and LADWP meter-spot requirements."},
+      {"q": "Are Van Nuys panel permits pulled through the Van Nuys LADBS office?", "a": "Yes — Van Nuys sits inside City of Los Angeles jurisdiction (LADWP / LADBS). We manage meter-spot requests, permit issuance, rough/final inspections, and utility reconnect coordination."},
+      {"q": "Can you upgrade multi-unit apartment meter banks near Sherman Way and Vanowen?", "a": "Yes. We size modern 200A–400A multi-pack meter switchgear, stage materials to minimize tenant downtime, and label every breaker clearly for property managers."},
+      {"q": "How fast can your Winnetka crew inspect a buzzing or warm panel in Van Nuys?", "a": "Our Winnetka shop sits minutes west across the Valley, enabling fast thermal diagnostics and priority service calls across 91401–91411. Call (818) 302-5614."}
+    ]
+  },
+  "encino": {
+    "name": "Encino",
+    "faqs": [
+      {"q": "How much does a 200A panel upgrade cost in Encino?", "a": "Most residential 200A upgrades in 91316 and 91436 range from $2,500 to $4,500 before heavy underground trenching, custom stucco matching, or 400A estate service rebuilds."},
+      {"q": "Do Encino panel upgrades go through LADWP and LADBS?", "a": "Yes — Encino is City of Los Angeles jurisdiction. We handle the NEC load calculation, LADWP meter-spot request, LADBS electrical permit, and final inspection closeout."},
+      {"q": "Why do Encino pool homes often need 200A–400A upgrades or load balancing?", "a": "Multi-zone central AC, pool/spa pumps and heaters, induction ranges, and dual EV chargers push peak demand high during Valley heatwaves. A load calculation determines whether 200A or 400A (Class 320) fits best."},
+      {"q": "Can you replace an outdated Zinsco or Federal Pacific panel before an insurance renewal?", "a": "Yes. We document the existing hazard, replace it with grounded modern gear, and deliver signed LADBS closeout paperwork to satisfy underwriting holds."}
+    ]
+  },
+  "culver-city": {
+    "name": "Culver City",
+    "faqs": [
+      {"q": "Is Culver City served by SCE or LADWP for panel upgrades?", "a": "Most of Culver City (90230, 90232) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits route directly through the City of Culver City Building Safety Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Culver City?", "a": "Standard residential 200A upgrades typically run $2,500–$4,500 depending on overhead vs underground service, stucco matching, and SCE disconnect/reconnect scheduling."},
+      {"q": "Can older Carlson Park and Culver Crest homes upgrade from 60A–100A legacy panels?", "a": "Yes — replacing aging fuse boxes, Zinsco/FPE cabinets, or ungrounded subpanels prepares older homes safely for heat pumps, induction cooking, and Level 2 EV chargers."},
+      {"q": "Do you support commercial tenant-improvement panel upgrades near Downtown Culver City?", "a": "Yes — our C-10 licensed crew (#981578) handles office/studio 120/208V and 277/480V distribution, COI documentation, and City of Culver City inspections."}
+    ]
+  },
+  "beverly-hills": {
+    "name": "Beverly Hills",
+    "faqs": [
+      {"q": "Which utility and permit office handle panel upgrades in Beverly Hills?", "a": "The City of Beverly Hills (90210–90212) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits route directly through the City of Beverly Hills Community Development Department rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Beverly Hills?", "a": "Standard residential 200A upgrades generally range from $2,500 to $4,500 before custom architectural screening, underground vault work, or 400A Class-320 estate service rebuilds."},
+      {"q": "Can you consolidate legacy remodel subpanels inside a Beverly Hills Flats estate?", "a": "Yes. Older estates often carry multiple subpanels added over decades. We consolidate distribution cleanly into labeled modern switchgear with minimal impact on custom stone, plaster, and millwork."},
+      {"q": "Do you coordinate directly with estate managers, architects, and HOA boards?", "a": "Yes — we supply active C-10 license (#981578), bond/COI certificates, and clean daily jobsite management for high-value residential and commercial properties."}
+    ]
+  },
+  "glendale": {
+    "name": "Glendale",
+    "faqs": [
+      {"q": "Which utility and permit office handle panel upgrades in Glendale?", "a": "Glendale operates its own municipal electric utility — Glendale Water & Power (GWP), NOT LADWP — and electrical permits route directly through the City of Glendale Permit Services / Building & Safety Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Glendale?", "a": "Standard residential 200A upgrades run $2,500–$4,500 depending on overhead vs underground service, stucco matching, and GWP meter-spot requirements."},
+      {"q": "Why do Rossmoyne, Chevy Chase, and Kenneth Village homes upgrade 60A–100A panels?", "a": "Historic Spanish and Craftsman residences frequently still carry 60A fuse boxes or aging Zinsco/FPE panels that block insurance renewals and cannot handle modern AC, heat pumps, and EV chargers."},
+      {"q": "Do you manage the full GWP disconnect/reconnect schedule and city inspection?", "a": "Yes. Our licensed C-10 team (#981578) handles NEC load calculations, GWP coordination, City of Glendale permitting, and final inspection standbys."}
+    ]
+  },
+  "pasadena": {
+    "name": "Pasadena",
+    "faqs": [
+      {"q": "Does Pasadena use LADWP or its own utility for panel upgrades?", "a": "Pasadena (91101–91107) is served by Pasadena Water & Power (PWP), NOT LADWP, and electrical permits route directly through the City of Pasadena Building & Safety Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Pasadena?", "a": "Standard residential 200A upgrades generally range from $2,500 to $4,500 prior to historic-district meter relocation, underground trenching, or 400A Class-320 upgrades."},
+      {"q": "Can you replace 60A fuse boxes in Bungalow Heaven or Madison Heights respectfully?", "a": "Yes. We coordinate meter locations with PWP so upgraded 200A enclosures stay code-compliant while preserving historic Craftsman porches and siding wherever clearances allow."},
+      {"q": "Do you deliver signed closeout records for Pasadena homeowners insurance?", "a": "Yes — upon passing City of Pasadena final inspection, we provide documentation and confirmation photos suitable for underwriting and escrow."}
+    ]
+  },
+  "calabasas": {
+    "name": "Calabasas",
+    "faqs": [
+      {"q": "Is Calabasas served by SCE or LADWP for panel upgrades?", "a": "Calabasas (91302) is Southern California Edison (SCE) territory — LADWP meter-spot rules do not apply. Electrical permits route directly through the City of Calabasas Building & Safety Division."},
+      {"q": "How much does a 200A panel upgrade cost in Calabasas?", "a": "Standard residential 200A upgrades range from $2,500 to $4,500 prior to gated-estate underground trenching, custom screening, or 400A Class-320 service rebuilds."},
+      {"q": "Can you add a generator interlock or battery-ready subpanel during a Calabasas upgrade?", "a": "Yes. High-wind Santa Ana events across the Santa Monica Mountains make backup readiness a top priority in 91302 — we install permitted interlocks, inlet boxes, and critical-load subpanels alongside Type 1/Type 2 surge protection."},
+      {"q": "Do you provide HOA and gated-community vendor documentation in Calabasas?", "a": "Yes — active C-10 license (#981578), COI certificates, bond details, and clean conduit placement plans are supplied promptly for HOA architectural committees."}
+    ]
+  },
+  "burbank": {
+    "name": "Burbank",
+    "faqs": [
+      {"q": "Which utility and permit office handle panel upgrades in Burbank?", "a": "Burbank operates its own municipal electric utility — Burbank Water & Power (BWP), NOT LADWP — and electrical permits route directly through the City of Burbank Building Division rather than LADBS."},
+      {"q": "How much does a 200A panel upgrade cost in Burbank?", "a": "Standard residential 200A upgrades typically run $2,500–$4,500 depending on overhead vs underground service, stucco matching, and BWP meter-spot requirements."},
+      {"q": "Why do Magnolia Park and Rancho bungalows frequently replace 100A panels?", "a": "Post-war homes upgrading to central heat pumps, backyard ADUs, home editing suites, and Level 2 EV chargers quickly exceed 100A headroom or discover obsolete Zinsco/FPE breakers."},
+      {"q": "Do you manage the full BWP shutoff and City of Burbank inspection process?", "a": "Yes — we handle NEC load calculations, BWP meter-spot coordination, City of Burbank permits, and final inspection closeout end to end."}
+    ]
+  },
+  "west-la": {
+    "name": "West LA",
+    "faqs": [
+      {"q": "How much does a 200A panel upgrade cost in West LA?", "a": "Standard residential 200A upgrades in 90025 and 90064 typically run $2,500–$4,500 depending on overhead vs underground service, stucco patching, and LADWP meter-spot requirements."},
+      {"q": "Is West LA inside LADWP and LADBS jurisdiction?", "a": "Yes — West Los Angeles is City of LA / LADWP territory (distinct from neighboring Santa Monica and Culver City), so permits route through LADBS and service drops coordinate with LADWP."},
+      {"q": "Can you upgrade multi-unit apartment meter banks in Sawtelle and West LA?", "a": "Yes. We size modern 200A–400A multi-pack switchgear, stage materials to minimize tenant outages, and add clear breaker schedules plus EV-ready load management."},
+      {"q": "Do you coordinate COI documentation for West LA condos and commercial suites?", "a": "Yes — active C-10 license (#981578), bond, and general liability certificates are available for property managers and HOA boards before work starts."}
+    ]
+  }
+}

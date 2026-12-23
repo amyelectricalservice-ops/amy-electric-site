@@ -1,0 +1,74 @@
+{
+  "alhambra": {
+    "name": "Alhambra",
+    "faqs": [
+      {"q": "Which utility serves EV charger installations in Alhambra?", "a": "Alhambra (91801, 91803) is served by Southern California Edison (SCE), not LADWP. LADWP rebates do not apply here; homeowners should check current SCE TOU-D-PRIME rate plans and EV incentives directly with SCE. Electrical permits route through the City of Alhambra Building Division."},
+      {"q": "How much does Level 2 EV charger installation cost in Alhambra?", "a": "Straightforward garage installations typically run $350–$600 for a NEMA 14-50 outlet and $500–$1,200 for a hardwired wall connector (Tesla, Rivian, ChargePoint), excluding the charger unit itself, trenching, or any required panel upgrade."},
+      {"q": "Can older 1920s–1950s Alhambra homes support a 48A charger on a 100A panel?", "a": "We run an NEC load calculation first. When central AC, electric laundry, and kitchen loads leave tight headroom on legacy 100A panels along Main St or Valley Blvd, we offer UL-listed EV load-management controllers or a 200A service upgrade ($2,500–$4,500 typical range)."},
+      {"q": "How do you run power to a detached alley garage in Alhambra?", "a": "Many Spanish and Craftsman bungalows in 91801 have rear detached garages. We trench schedule-80 PVC cleanly under yard paths or route neat exterior EMT conduit, verify voltage drop, and coordinate City of Alhambra rough and final inspections."}
+    ]
+  },
+  "bellflower": {
+    "name": "Bellflower",
+    "faqs": [
+      {"q": "Is Bellflower in SCE or LADWP territory for EV charger rebates?", "a": "Bellflower (90706) is served by Southern California Edison (SCE), NOT LADWP. Verify current SCE EV rate plans (such as TOU-D-PRIME) directly with SCE, and note that permits are issued by the City of Bellflower Building & Safety Division rather than LADBS."},
+      {"q": "What does a typical Level 2 EV charger install cost in Bellflower?", "a": "Standard garage installations run $350–$600 for a NEMA 14-50 receptacle and $500–$1,200 for a hardwired Level 2 charger (Tesla Wall Connector, ChargePoint, universal J1772/NACS). Panel upgrades, if needed, typically fall in the $2,500–$4,500 range."},
+      {"q": "Can you install an EV charger if my Bellflower house still has a 60A fuse box or Zinsco panel?", "a": "Legacy 60A fuse boxes and obsolete Zinsco/FPE panels should not feed continuous 40A–60A EV charging loads. We replace unsafe main gear with a grounded 200A breaker panel coordinated directly with SCE before commissioning your charger."},
+      {"q": "Do you handle detached garage and driveway EV runs near Bellflower Blvd and Artesia Blvd?", "a": "Yes. Our EVITP-certified crew (#4051604) installs weather-rated NEMA 3R/4 exterior chargers and trenched underground conduit to rear garages — fully permitted and inspected by the City of Bellflower."}
+    ]
+  },
+  "downey": {
+    "name": "Downey",
+    "faqs": [
+      {"q": "Which utility and permit office handle EV chargers in Downey?", "a": "Downey (90240, 90241, 90242) is Southern California Edison (SCE) territory — LADWP rebates do not apply. Electrical permits and inspections route directly through the City of Downey Building & Safety Division."},
+      {"q": "How much does Level 2 EV charger installation cost in Downey?", "a": "For attached garages with panel capacity, NEMA 14-50 outlets typically cost $350–$600 and hardwired wall connectors $500–$1,200 before charger hardware. Complex long runs or 200A upgrades ($2,500–$4,500) are quoted in writing up front."},
+      {"q": "What should mid-century Downey homeowners check before adding a 48A charger?", "a": "1950s–1970s ranch homes near Firestone and Lakewood Blvd often share a 100A panel across central AC and pool pumps. We perform a load calculation, inspect lugs thermally for heat wear, and recommend smart load sharing or a 200A upgrade if needed."},
+      {"q": "Can you install two EV chargers inside a North Downey attached garage?", "a": "Yes. We configure dynamic power-sharing Tesla or universal wall connectors so two vehicles charge overnight safely inside your existing main-panel capacity without requiring a 400A trench."}
+    ]
+  },
+  "inglewood": {
+    "name": "Inglewood",
+    "faqs": [
+      {"q": "Does Inglewood qualify for LADWP EV rebates or SCE programs?", "a": "Inglewood (90301–90305) is served by Southern California Edison (SCE), NOT LADWP. Homeowners should check current SCE TOU-D-PRIME rates and programs directly with SCE, while electrical permits are issued by the City of Inglewood Building & Safety Division."},
+      {"q": "How much does Level 2 EV charger installation cost in Inglewood?", "a": "Standard NEMA 14-50 outlets typically run $350–$600 and hardwired Level 2 wall connectors $500–$1,200 for clean garage installations. Older 60A–100A homes often bundle a 200A service upgrade ($2,500–$4,500) at the same time."},
+      {"q": "Can duplex and ADU landlords in Morningside Park add tenant EV charging?", "a": "Yes. We complete an NEC load calculation on existing multi-unit gear, deploy smart load-sharing EVSE controllers to avoid oversized switchgear, and pull City of Inglewood permits for clean, documented installation."},
+      {"q": "How quickly can an EVITP-certified electrician inspect my panel near La Brea or Manchester?", "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a fast preliminary range, followed by an on-site load check and itemized written estimate."}
+    ]
+  },
+  "long-beach": {
+    "name": "Long Beach",
+    "faqs": [
+      {"q": "Which utility and permit department oversee EV chargers in Long Beach?", "a": "Long Beach (90802–90815) is Southern California Edison (SCE) territory — LADWP rebates do not apply. All residential and commercial EV charger permits route directly through the City of Long Beach Development Services / Building & Safety Division."},
+      {"q": "Why do coastal Long Beach EV installations need weather-rated hardware?", "a": "Salt air in Belmont Shore, Bluff Park, and Alamitos Heights corrodes unprotected steel boxes and standard lugs quickly. We specify NEMA 3R/4-rated EVSE enclosures, stainless fasteners, and anti-oxidant compounds for durable marine-zone reliability."},
+      {"q": "What does a typical Level 2 EV charger install cost in Long Beach?", "a": "Straightforward garage runs cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 hardwired, excluding charger hardware. Detached alley garages in Bixby Knolls or Belmont Shore may require short PVC trenching or a 200A panel upgrade ($2,500–$4,500)."},
+      {"q": "Can you install load-managed EV chargers for Long Beach condos and commercial lots?", "a": "Yes. Our EVITP-certified crew (#4051604) conducts switchgear load studies, designs UL-listed EVEMS power-sharing installations, and provides full COI and HOA/property-management paperwork."}
+    ]
+  },
+  "redondo-beach": {
+    "name": "Redondo Beach",
+    "faqs": [
+      {"q": "Is Redondo Beach served by SCE or LADWP for EV charging?", "a": "Redondo Beach (90277, 90278) is served by Southern California Edison (SCE), NOT LADWP. Check current SCE EV rate plans (such as TOU-D-PRIME) directly with SCE; electrical permits route through the City of Redondo Beach Building & Safety Division."},
+      {"q": "How do you install EV chargers in North Redondo townhomes and South Redondo HOAs?", "a": "We run an NEC load calculation on your assigned garage panel, supply license/bond/insurance packets for HOA review, and use smart load-sharing EVSE controllers whenever shared main-service headroom is limited."},
+      {"q": "What hardware protects outdoor EV chargers from Redondo Beach marine air?", "a": "For driveways and breezy ocean-side garages near PCH or Catalina Ave, we install NEMA 3R/4 weather-rated hardwired units, stainless mounting hardware, and properly sealed weatherproof conduit fittings."},
+      {"q": "How much does Level 2 EV charger installation cost in Redondo Beach?", "a": "Standard NEMA 14-50 outlets typically run $350–$600 and hardwired Level 2 wall connectors $500–$1,200 before charger hardware, long condo conduit runs, or panel upgrades ($2,500–$4,500 typical range)."}
+    ]
+  },
+  "santa-clarita": {
+    "name": "Santa Clarita",
+    "faqs": [
+      {"q": "Which utility serves EV charger installations in Santa Clarita?", "a": "Santa Clarita (Valencia, Saugus, Canyon Country, Newhall) is Southern California Edison (SCE) territory — LADWP rebates do not apply. Permits and inspections go directly through the City of Santa Clarita Building & Safety Division."},
+      {"q": "Can I charge two EVs alongside central AC and pool equipment in an SCV garage?", "a": "Often yes without stepping up to 400A. We perform a formal NEC load calculation and configure dynamic power-sharing Tesla or universal Level 2 chargers so both vehicles charge overnight cleanly inside existing 200A capacity."},
+      {"q": "How much does Level 2 EV charger installation cost in Santa Clarita?", "a": "Attached 2- and 3-car garages across 91350–91390 keep standard installs fast and economical: $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger unit)."},
+      {"q": "Why do Santa Clarita garages benefit from thermal checks and surge protection?", "a": "Extreme summer heat raises breaker temperatures inside west-facing exterior panels while continuous EV charging pulls high sustained amperage. We verify lug torque, breaker condition, and offer main-panel surge arrestors for added protection."}
+    ]
+  },
+  "torrance": {
+    "name": "Torrance",
+    "faqs": [
+      {"q": "Is Torrance served by SCE or LADWP for EV charger rebates?", "a": "Torrance (90501–90505) is served by Southern California Edison (SCE), NOT LADWP. Homeowners should check current SCE TOU-D-PRIME rates and programs directly with SCE; electrical permits route through the City of Torrance Building & Safety."},
+      {"q": "How much does Level 2 EV charger installation cost in Torrance?", "a": "Standard garage installations run $350–$600 for a NEMA 14-50 receptacle and $500–$1,200 for a hardwired Level 2 charger (excluding charger hardware). Complex conduit runs or 200A upgrades ($2,500–$4,500) are itemized in writing up front."},
+      {"q": "What should West Torrance and Hollywood Riviera homeowners check near the coast?", "a": "Marine air accelerates oxidation inside exterior meter cans and lugs. We inspect existing panels for corrosion and specify NEMA 3R/4 enclosures and stainless fasteners on ocean-exposed EV installations."},
+      {"q": "Can you install multi-port commercial EV chargers for Torrance offices and warehouses?", "a": "Yes — our EVITP-certified C-10 team (#981578, #4051604) serves South Bay commercial properties near Hawthorne, Crenshaw, and Del Amo with load studies, smart load-sharing banks, and full city permit closeout."}
+    ]
+  }
+}

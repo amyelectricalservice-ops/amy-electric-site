@@ -1,0 +1,412 @@
+{
+  "westlake": {
+    "name": "Westlake",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Westlake sits inside the City of Los Angeles just west of Downtown LA. Electrical permits for apartment meter banks, commercial tenant buildouts, and EV circuits go through LADBS, while LADWP coordinates service-drop relocations and meter spots.",
+    "zip_codes": "90057, 90017",
+    "distance_note": "Central Los Angeles between MacArthur Park, Wilshire Blvd, and US-101",
+    "housing_era": "1910s–1930s brick apartments, historic Victorians, courtyard flats, and dense mixed-use corridors",
+    "corridors": "Wilshire Blvd, Alvarado St, 6th St, Beverly Blvd, and 3rd St",
+    "local_intro": "Westlake (90057) contains some of Central LA's highest-density early-20th-century apartment buildings and ground-floor storefronts. Landlords and property managers routinely deal with aging 100A–200A multi-meter banks, ungrounded branch wiring, obsolete breaker cabinets tucked into narrow service closets, and rising electrical loads from tenant mini-splits, washers, and food-service equipment.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA multi-family meter spots, commercial service upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS Central LA district — permits required for multi-unit meter swaps, common-area emergency lighting, and storefront tenant improvements."],
+      ["Common Building Findings", "Century-old cloth or knob-and-tube wiring, ungrounded 2-prong receptacles, rusted basement/alley disconnects, and undersized tenant subpanels."],
+      ["Commercial & Multi-Family", "Alvarado St and Wilshire Blvd retail power, stairwell exit/emergency fixture compliance, and hardwired smoke/CO alarm retrofits."]
+    ],
+    "ev_local_note": "Multi-family garages and surface lots in Westlake benefit from load-managed EV charging so tenants share existing switchgear safely. Standard single-circuit installs run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), while multi-bay deployments use EVEMS throttling or dedicated commercial metering.",
+    "faqs": [
+      {
+        "q": "Can you upgrade an older Westlake apartment meter bank without long tenant outages?",
+        "a": "Yes. We pre-fabricate clearances, stage breakers and conductors in advance, and schedule the LADWP disconnect/reconnect window so tenant power stays off for the shortest feasible period while bringing grounding, AFCI/GFCI protection, and labeling up to LADBS code."
+      },
+      {
+        "q": "Do you handle ground-floor retail electrical buildouts near Wilshire and Alvarado?",
+        "a": "Yes — our C-10 crew wires commercial kitchens, markets, salons, and clinics with dedicated 208/240V equipment circuits, panel expansions, LED lighting retrofits, and Title 24 dimming controls."
+      },
+      {
+        "q": "Why do insurance inspections flag older 90057 brick buildings?",
+        "a": "Underwriters routinely require removal of active knob-and-tube conductors, double-tapped neutral bars, missing exit/emergency lighting batteries, and Federal Pacific or Zinsco panels. We deliver permitted remediation and signed LADBS closeout documentation."
+      },
+      {
+        "q": "Can Westlake property owners add EV charging in older underground garages?",
+        "a": "Yes. We complete an NEC load calculation on the house meter, design clean EMT conduit routing to assigned stalls, and install smart load-sharing EV chargers when main service amperage is constrained."
+      },
+      {
+        "q": "How do landlords schedule urgent troubleshooting in Westlake?",
+        "a": "Call (818) 302-5614 for tripping house mains, partial unit outages, burning smells at meter rooms, or failing hallway emergency lights. We provide upfront written estimates before starting permanent repairs."
+      }
+    ]
+  },
+  "westlake-village": {
+    "name": "Westlake Village",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Westlake Village Building & Safety (LA County side) / City of Thousand Oaks (Ventura County side)",
+    "permit_note": "Westlake Village spans the Los Angeles–Ventura County border and is served by Southern California Edison (SCE), not LADWP. Permit authority depends on your exact parcel side of the county line.",
+    "zip_codes": "91361, 91362",
+    "distance_note": "Conejo Valley along US-101, Lindero Canyon Rd, and Westlake Blvd",
+    "housing_era": "1970s–2000s master-planned lakefront homes, gated hillside estates, and Class-A office parks",
+    "corridors": "Westlake Blvd, Lindero Canyon Rd, Thousand Oaks Blvd, Agoura Rd, and Triunfo Canyon Rd",
+    "local_intro": "Westlake Village properties combine large multi-zone HVAC plants, pool/spa automation, landscape lighting, and multi-EV garages across lakefront and hillside HOA communities. Homes built in the 1970s and early 1980s near the lake often retain aging 200A split-bus or aluminum-fed panels that run warm under modern summer loads — making thermal inspection, surge protection, and SCE-coordinated upgrades a top priority.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify TOU-D-PRIME EV rates and current SCE residential programs directly (not LADWP)."],
+      ["Permitting Authority", "City of Westlake Village (LA County side) or City of Thousand Oaks (Ventura County side) — separate from LADBS."],
+      ["Common Panel Findings", "1970s aluminum feeder lugs requiring anti-oxidant torque checks, corroded lakeside exterior disconnects, and maxed-out 200A panels with dual EVs + pool heaters."],
+      ["Resilience & Backup", "Critical-load battery-ready subpanels, generator interlocks for wind-driven outages, and Type 1/Type 2 whole-home surge arrestors."]
+    ],
+    "ev_local_note": "Level 2 EV installations in Westlake Village run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired) for clean garage runs. Many 91361 and 91362 households install dual chargers using dynamic power sharing so two vehicles charge overnight without requiring a 400A trench.",
+    "faqs": [
+      {
+        "q": "Is Westlake Village served by SCE or LADWP?",
+        "a": "Westlake Village is Southern California Edison (SCE) territory — LADWP rebates and meter-spot procedures do not apply. For 200A–400A service upgrades, we coordinate directly with SCE and the appropriate local building department (Westlake Village or Thousand Oaks depending on county line)."
+      },
+      {
+        "q": "Can you install two EV chargers inside a Westlake Village HOA garage?",
+        "a": "Yes. We size the circuit using an NEC load calculation, configure Tesla or universal load-sharing wall connectors so both EVs share a safe amperage envelope, and provide license, bond, and insurance packets for HOA architectural review."
+      },
+      {
+        "q": "Do you handle whole-home surge protection and backup transfer switches for Conejo Valley outages?",
+        "a": "Yes. High-wind events across the Conejo Valley can trigger regional power interruptions and switching surges. We install main-panel surge protective devices alongside code-compliant generator interlocks or battery-ready critical-load subpanels."
+      },
+      {
+        "q": "What electrical work do you perform for Westlake Village offices and retail plazas?",
+        "a": "We serve corporate suites along Agoura Rd and Thousand Oaks Blvd with tenant-improvement wiring, dedicated server/network UPS circuits, conference-room AV power, LED retrofits, and employee EV charging."
+      },
+      {
+        "q": "How close is AMY Electric to Westlake Village?",
+        "a": "Our Winnetka shop sits directly east down US-101, allowing rapid scheduling for Conejo Valley diagnostics, on-site load calculations, and inspection standbys under C-10 #981578."
+      }
+    ]
+  },
+  "florence": {
+    "name": "Florence",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety) / LA County Building & Safety (unincorporated blocks)",
+    "permit_note": "Most Florence blocks inside City of LA route permits through LADBS and power through LADWP; unincorporated Florence-Firestone parcels route permits through LA County Building & Safety. We verify jurisdiction by parcel address before pulling permits.",
+    "zip_codes": "90001, 90003, 90044",
+    "distance_note": "South Los Angeles along Florence Ave, Central Ave, Alameda St, and Slauson Ave",
+    "housing_era": "1920s–1950s bungalows, duplexes, multi-unit lots, and light-industrial corridors",
+    "corridors": "Florence Ave, Slauson Ave, Central Ave, Avalon Blvd, and Alameda St",
+    "local_intro": "Florence pairs compact early-20th-century single-family residences and backyard ADU conversions with heavy-duty fabrication shops and warehouses near Alameda Street. Many residential parcels still operate on 60A fuse boxes or 100A legacy overhead drops that struggle with mini-splits, electric dryers, and modern kitchen loads — requiring clean grounding, weatherhead rebuilds, and proper permit sign-off.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory (City of LA portions) — verify utility bill on unincorporated Florence-Firestone blocks before starting."],
+      ["Permitting Authority", "LADBS for City of LA parcels; LA County Building & Safety for unincorporated Florence-Firestone addresses."],
+      ["Common Panel Findings", "60A screw-in fuse boxes, aged weatherheads, overloaded tandem breakers, and unpermitted rear-unit/garage feeders."],
+      ["Industrial & Shop Power", "3-phase machinery drops, compressor circuits, high-bay LED conversions, and exterior security lighting along Alameda and Slauson."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Florence run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Older 60A–100A homes planning both an EV charger and an ADU typically combine work into a single 200A service upgrade ($2,500–$4,500).",
+    "faqs": [
+      {
+        "q": "How do I know whether my Florence address pulls permits through LADBS or LA County?",
+        "a": "Jurisdiction changes block by block near Florence-Firestone. We verify your parcel's exact permit authority and utility provider before quoting, ensuring every electrical permit, plan check, and inspection goes to the right department."
+      },
+      {
+        "q": "Can you replace an outdated 60A fuse box in Florence with a 200A breaker panel?",
+        "a": "Yes. Upgrading from 60A fuses to a grounded 200A main panel ($2,500–$4,500 typical range) eliminates nuisance blowouts, adds capacity for central AC, laundry, and EV charging, and satisfies modern homeowners insurance inspections."
+      },
+      {
+        "q": "Do you wire backyard ADUs and garage conversions in 90001 and 90003?",
+        "a": "Yes. We trench underground feeders, install dedicated 60A–100A ADU subpanels, wire kitchens and mini-splits, add interconnected smoke/CO alarms, and stand for rough and final inspections."
+      },
+      {
+        "q": "Do you service warehouses and machine shops near Alameda St and Slauson Ave?",
+        "a": "Yes — our C-10 licensed crew handles 3-phase power troubleshooting, dedicated equipment circuits, LED high-bay upgrades, and commercial panel expansions."
+      },
+      {
+        "q": "What should I do if a breaker box in Florence feels hot or buzzes?",
+        "a": "Turn off high-draw appliances immediately and call (818) 302-5614. Buzzing, warm covers, or scorched busbars signal loose lugs or failing breakers that need urgent licensed inspection."
+      }
+    ]
+  },
+  "westchester": {
+    "name": "Westchester",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Westchester sits inside City of Los Angeles jurisdiction (LADBS / LADWP). Coastal humidity and proximity to LAX create steady demand for corrosion-resistant exterior gear, quiet-zone window/HVAC electrification, and EV charging.",
+    "zip_codes": "90045",
+    "distance_note": "Coastal Westside adjacent to LAX, LMU, Sepulveda Blvd, and I-405",
+    "housing_era": "1940s–1950s post-war ranch tracts, Kentwood mid-century homes, and modern two-story rebuilds",
+    "corridors": "Sepulveda Blvd, Manchester Ave, Lincoln Blvd, La Tijera Blvd, and Loyola Blvd",
+    "local_intro": "Westchester (90045) is dominated by classic post-war single-family tracts in Kentwood, Westport Heights, and North Westchester that owners are steadily expanding with ADUs, central heat pumps, and Level 2 EV chargers. Marine air blowing inland from Playa del Rey gradually corrodes exterior 100A meter cans and ground clamps, while original ungrounded bedroom circuits remain common in unremodeled homes.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter-spot workflow and residential EV rebate/rate pathways apply."],
+      ["Permitting Authority", "LADBS West LA inspection district — permits for 200A upgrades, ADU subpanels, and EV charging circuits."],
+      ["Common Panel Findings", "Post-war 100A Zinsco/FPE panels, salt-air oxidation inside exterior meter enclosures, and ungrounded 2-prong outlets in original bedrooms."],
+      ["Electrification & Soundproofing", "Dedicated circuits for acoustic-rated dual-pane HVAC retrofits, induction kitchens, heat-pump water heaters, and backyard ADUs."]
+    ],
+    "ev_local_note": "Detached rear garages are standard across 90045, so EV runs often involve a short underground PVC trench or overhead conduit from the main house panel. Standard installs run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), plus trenching or a 200A upgrade ($2,500–$4,500) when needed.",
+    "faqs": [
+      {
+        "q": "Do Westchester homes qualify for LADWP EV charger rebates?",
+        "a": "Yes — Westchester is inside LADWP territory, so homeowners can verify current Charge Up LA residential EV rebate availability and rate plans directly with LADWP. We handle EVITP-certified installation (#4051604) and LADBS permitting."
+      },
+      {
+        "q": "How do you run power to a detached Westchester garage for an EV charger?",
+        "a": "We calculate load headroom on your main panel first, then trench schedule-80 PVC cleanly under yard walkways or route exterior EMT conduit to a 60A EV circuit or garage subpanel — fully inspected by LADBS."
+      },
+      {
+        "q": "Why do exterior panels in 90045 show rust earlier than Valley panels?",
+        "a": "Persistent ocean moisture moving inland over LAX accelerates rust on steel meter covers, lugs, and ground-rod clamps. When upgrading to 200A service, we use NEMA 3R weather-rated enclosures, anti-oxidant paste, and stainless fasteners."
+      },
+      {
+        "q": "Can you rewire ungrounded bedrooms in a 1950s Kentwood home?",
+        "a": "Yes. We pull new grounded copper Romex circuits, install GFCI/AFCI protection, add properly grounded three-prong outlets, and minimize drywall patching using attic and crawlspace access."
+      },
+      {
+        "q": "Do you handle commercial electrical work along Sepulveda Blvd and Lincoln Blvd?",
+        "a": "Yes — we service retail storefronts, offices, restaurants, and multi-family buildings throughout 90045 with panel upgrades, lighting retrofits, and dedicated equipment circuits."
+      }
+    ]
+  },
+  "figueroa-corridor": {
+    "name": "Figueroa Corridor",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "The Figueroa Corridor is inside the City of Los Angeles (LADBS / LADWP). Multi-family, student-housing, and commercial storefront upgrades route through LADBS electrical permitting with LADWP meter-spot coordination when service size changes.",
+    "zip_codes": "90007, 90037, 90015",
+    "distance_note": "South of Downtown LA along S Figueroa St, Exposition Blvd, and I-110",
+    "housing_era": "Early 1900s historic flats, student-housing conversions, multi-unit apartments, and retail strips",
+    "corridors": "S Figueroa St, Exposition Blvd, Martin Luther King Jr Blvd, Vermont Ave, and Hoover St",
+    "local_intro": "Running between Downtown LA and Exposition Park, the Figueroa Corridor mixes high-turnover student housing, historic wood-frame fourplexes, and busy storefront retail. High occupancy loads — multiple portable AC units, gaming rigs, microwaves, and laundry machines running simultaneously — quickly expose weak 60A–100A tenant panels, nuisance breaker trips, and aging ungrounded wiring across these buildings.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA multi-family meter upgrades, commercial service work, and EV workflows."],
+      ["Permitting Authority", "LADBS — permits for multi-unit panel replacements, fire/life-safety interconnected alarms, and storefront tenant improvements."],
+      ["Common Building Findings", "Nuisance trips from overloaded bedroom circuits, ungrounded 2-prong outlets, obsolete screw-in fuse blocks, and missing GFCI protection in kitchens/baths."],
+      ["Student & Multi-Family Safety", "Hardwired smoke/CO alarm upgrades, LED courtyard/security lighting, tamper-resistant outlets, and labeled tenant breaker schedules."]
+    ],
+    "ev_local_note": "For corridor landlords adding tenant EV parking, smart load-sharing Level 2 chargers maximize existing multi-family service capacity. Single residential installs run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired) prior to any meter-bank upgrades.",
+    "faqs": [
+      {
+        "q": "Why do breakers trip constantly in older Figueroa Corridor multi-unit rentals?",
+        "a": "Century-old flats often share just two or three 15A branch circuits across multiple bedrooms. Adding portable ACs, microwaves, and computers easily overloads them. Adding dedicated 20A circuits and upgrading the tenant subpanel solves trips safely."
+      },
+      {
+        "q": "Can AMY Electric bring multi-unit student rentals up to code before leasing season?",
+        "a": "Yes. We install GFCI/AFCI protection, hardwired interconnected smoke/CO detectors, tamper-resistant receptacles, LED security fixtures, and labeled breaker panels — scheduled tightly around turnover windows."
+      },
+      {
+        "q": "Do you handle commercial retail and restaurant power along S Figueroa St?",
+        "a": "Yes — we wire dedicated commercial kitchen circuits, POS/data drops, exterior signage power, LED retrofits, and permitted 3-phase or single-phase panel expansions."
+      },
+      {
+        "q": "How do landlords manage meter-bank upgrades with LADWP?",
+        "a": "We prepare the NEC load calculation, submit the LADWP meter-spot request, pull the LADBS electrical permit, coordinate the utility shutoff window, and complete final inspection sign-off."
+      },
+      {
+        "q": "Are free written estimates available for property managers along the corridor?",
+        "a": "Yes. Call (818) 302-5614 to arrange an on-site walk-through and receive an itemized written proposal from our licensed C-10 team (#981578)."
+      }
+    ]
+  },
+  "northridge": {
+    "name": "Northridge",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Northridge is inside the City of Los Angeles (LADBS / LADWP). Our headquarters in neighboring Winnetka makes Northridge one of our fastest-response neighborhoods for permits, inspections, and same-day troubleshooting.",
+    "zip_codes": "91324, 91325, 91326",
+    "distance_note": "Central-West San Fernando Valley surrounding CSUN, Reseda Blvd, and Tampa Ave",
+    "housing_era": "1950s–1980s ranch homes, Sherwood Forest estates, townhomes, and CSUN-area rental apartments",
+    "corridors": "Reseda Blvd, Tampa Ave, Nordhoff St, Devonshire St, and Plummer St",
+    "local_intro": "Northridge spans Sherwood Forest custom homes, mid-century ranch tracts, student apartment complexes near CSUN, and busy retail plazas along Reseda and Tampa. Intense Valley summer heat puts heavy continuous load on central AC condensers, pool pumps, and exterior west-facing panels — turning aging 100A breaker boxes and loose aluminum lugs into common failure points between June and October.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, overhead/underground service upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS Valley district (Van Nuys office) — Express Permits for standard EV/panel jobs and full plan check for large ADUs/commercial."],
+      ["Common Panel Findings", "Sun-baked exterior panels with brittle insulation, Zinsco/FPE split-bus cabinets, 1970s aluminum branch wiring, and stressed AC disconnect whips."],
+      ["Valley Electrification", "Pool/spa subpanels, detached backyard ADUs, whole-home surge protection, and dual-EV garage charging for commuter households."]
+    ],
+    "ev_local_note": "Because most Northridge homes feature attached two-car garages with main panels right on the garage exterior wall, Level 2 EV installations are fast and economical — typically $350–$600 for NEMA 14-50 outlets or $500–$1,200 hardwired.",
+    "faqs": [
+      {
+        "q": "How fast can AMY Electric get to Northridge for an estimate or urgent repair?",
+        "a": "Our shop in Winnetka borders Northridge directly along Corbin/Tampa, giving homeowners in 91324, 91325, and 91326 fast scheduling for emergency diagnostics, same-day repairs, and on-site estimates."
+      },
+      {
+        "q": "Why do Northridge pool pumps and AC units cause flickering lights or warm panels?",
+        "a": "High inductive starting currents expose loose breaker lugs, aging main breakers, and undersized 100A services. We perform thermal scanning, torque verification, and load testing to prevent damage before a full summer failure."
+      },
+      {
+        "q": "Can I keep my 100A panel when adding an EV charger in Northridge?",
+        "a": "Sometimes — if an NEC load calculation leaves headroom or we install an approved EV load-management controller that pauses charging during peak AC demand. Otherwise, a 200A upgrade ($2,500–$4,500 typical range) provides clean permanent capacity."
+      },
+      {
+        "q": "Do you handle ADU electrical and student-rental safety upgrades near CSUN?",
+        "a": "Yes. We wire detached ADU subpanels, install interconnected smoke/CO alarms, replace outdated 2-prong outlets, and bring rental units into compliance for financing or city inspections."
+      },
+      {
+        "q": "Do Northridge residents qualify for LADWP EV charger rebates?",
+        "a": "Yes — Northridge is LADWP territory. Verify current Charge Up LA residential program terms directly with LADWP; our EVITP-certified crew (#4051604) supplies the compliant installation and LADBS permit documentation."
+      }
+    ]
+  },
+  "university-park": {
+    "name": "University Park",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "University Park falls inside City of Los Angeles jurisdiction (LADBS / LADWP), including portions inside the University Park HPOZ where visible front-facade meter changes require thoughtful placement.",
+    "zip_codes": "90007",
+    "distance_note": "South of Downtown LA surrounding USC, Adams Blvd, Exposition Blvd, and Vermont Ave",
+    "housing_era": "Late-1800s/early-1900s Craftsman and Victorian homes, frat/student housing, and modern mid-rise rentals",
+    "corridors": "Adams Blvd, Exposition Blvd, Vermont Ave, Figueroa St, and Jefferson Blvd",
+    "local_intro": "University Park houses some of Los Angeles's oldest surviving Craftsman, Queen Anne, and Mission Revival structures — many adapted for multi-bedroom student housing. Original knob-and-tube wiring, 60A–100A fuse boxes, and layers of decades-old remodel splices frequently collide with modern electronics, mini-splits, and EV charging demands around 90007.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, multi-family service upgrades, and EV rebate/rate pathways."],
+      ["Permitting Authority", "LADBS — coordinating respectful exterior meter/conduit locations inside the University Park HPOZ."],
+      ["Common Vintage Findings", "Active knob-and-tube circuits hidden under insulation, brittle cloth wire, overloaded shared neutrals, and 60A tenant fuse panels."],
+      ["Landlord Compliance", "Hardwired smoke/CO alarm retrofits, GFCI/AFCI protection, dedicated AC/laundry circuits, and clearly labeled multi-unit panels."]
+    ],
+    "ev_local_note": "Straightforward EV charger installations at University Park residences run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), while multi-unit properties can add load-balanced charging without replacing every underground feeder.",
+    "faqs": [
+      {
+        "q": "Can you replace knob-and-tube wiring in a historic University Park house without ruining trim?",
+        "a": "Yes. We fish modern grounded copper circuits through attic bays, crawlspaces, and interior framing to preserve historic woodwork and plaster wherever practical, delivering full LADBS rough and final sign-offs."
+      },
+      {
+        "q": "Why do landlords in 90007 need dedicated circuits before adding mini-split ACs?",
+        "a": "Most vintage bedrooms sit on shared 15A lighting circuits that trip immediately when space heaters or AC compressors start up. Running dedicated 20A/240V circuits keeps student rentals reliable and prevents overheating splices."
+      },
+      {
+        "q": "Are there special exterior rules inside the University Park HPOZ?",
+        "a": "Historic review favors placing upgraded 200A meter panels on side walls away from street-facing porches whenever LADWP clearances permit. We coordinate meter spots early so your upgrade passes both historic and utility standards."
+      },
+      {
+        "q": "Do you handle commercial cafes, bookstores, and offices near USC?",
+        "a": "Yes — our C-10 licensed team handles tenant improvements, dedicated equipment circuits, LED retrofits, and Title 24 dimming controls."
+      },
+      {
+        "q": "How do I book an electrical safety inspection for a 90007 purchase?",
+        "a": "Call (818) 302-5614 to schedule a pre-escrow inspection covering panel brand safety, grounding, knob-and-tube checks, and written repair cost ranges."
+      }
+    ]
+  },
+  "manhattan-beach": {
+    "name": "Manhattan Beach",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Manhattan Beach Community Development — Building & Safety",
+    "permit_note": "Manhattan Beach is an independent coastal city served by Southern California Edison (SCE), not LADWP. Electrical permits, underground utility coordination, and strict coastal-grade material inspections go through Manhattan Beach Building & Safety.",
+    "zip_codes": "90266",
+    "distance_note": "South Bay beachfront along Highland Ave, Manhattan Beach Blvd, and Sepulveda Blvd",
+    "housing_era": "Sand-section beach cottages, Tree-section custom homes, Hill-section luxury estates, and coastal condos",
+    "corridors": "Sepulveda Blvd, Manhattan Beach Blvd, Highland Ave, Rosecrans Ave, and Artesia Blvd",
+    "local_intro": "Living a few blocks from the surf puts extreme salt-air stress on every exterior meter enclosure, weatherproof outlet, landscape transformer, and EV charger in Manhattan Beach (90266). Across tight Sand-section lots and larger Tree/Hill-section rebuilds, modern homeowners also pack high electrical loads — dual EVs, steam showers, elevators, heat-pump HVAC, and rooftop solar/battery systems — into compact equipment walls.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Manhattan Beach Building & Safety (separate from LADBS); strict coastal corrosion and Title 24 compliance."],
+      ["Coastal Corrosion Risks", "Pitted steel meter cans, oxidized busbars, seized outdoor breaker handles, and moisture-intruded deck/patio GFCI receptacles."],
+      ["Modern Custom Loads", "200A–400A service upgrades, architectural warm-dim lighting, elevator disconnects, pool/spa automation, and battery-ready subpanels."]
+    ],
+    "ev_local_note": "EV charger installs in 90266 run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), using NEMA 3R/4-rated enclosures and stainless hardware whenever units sit near ocean-breeze garage doors or exterior driveways.",
+    "faqs": [
+      {
+        "q": "Does Manhattan Beach use SCE or LADWP for electrical service and EV rebates?",
+        "a": "Manhattan Beach is served by Southern California Edison (SCE), not LADWP. LADWP rebates do not apply here — homeowners should check current SCE EV rate plans (such as TOU-D-PRIME) and local South Bay utility incentives."
+      },
+      {
+        "q": "Why do exterior outlets and panels corrode so fast in the Sand Section?",
+        "a": "Continuous marine salt mist rapidly oxidizes zinc-coated steel, brass lugs, and standard outdoor receptacles. We upgrade coastal properties with stainless fasteners, NEMA 3R/4 weather-rated enclosures, marine-grade dielectric protection, and sealed WR/GFCI outlets."
+      },
+      {
+        "q": "Can you handle electrical permits with the City of Manhattan Beach?",
+        "a": "Yes. We manage permit applications, NEC load calculations, SCE service disconnect/reconnect scheduling, and city inspector sign-offs directly — separate from LADBS."
+      },
+      {
+        "q": "How much does a 200A panel upgrade cost in Manhattan Beach?",
+        "a": "Typical 200A upgrades run $2,500–$4,500 before coastal stainless custom enclosures, underground trenching, or 400A Class-320 service rebuilds. Every estimate is itemized in writing."
+      },
+      {
+        "q": "Do you coordinate directly with coastal architects and custom home builders?",
+        "a": "Yes — our C-10 crew (#981578) works cleanly alongside South Bay GCs on recessed trimless lighting, Lutron dimming zones, smart panels, and dual-EV garage rough-ins."
+      }
+    ]
+  },
+  "thousand-oaks": {
+    "name": "Thousand Oaks",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Thousand Oaks Building Division",
+    "permit_note": "Thousand Oaks is in Ventura County and served by Southern California Edison (SCE), not LADWP. All electrical permits, load calculations, and field inspections route through the City of Thousand Oaks Building Division.",
+    "zip_codes": "91320, 91360, 91361, 91362",
+    "distance_note": "Conejo Valley along US-101, SR-23, Moorpark Rd, and Lynn Rd",
+    "housing_era": "1960s–1990s suburban tracts, Dos Vientos/Lang Ranch contemporary homes, and commercial business parks",
+    "corridors": "Thousand Oaks Blvd, Moorpark Rd, Lynn Rd, Rancho Rd, and Hillcrest Dr",
+    "local_intro": "Thousand Oaks homeowners across Newbury Park, Lang Ranch, and central 91360 balance hot inland summers with frequent high-wind outage risks across the Conejo Valley. Many 1960s–1980s tract homes still rely on aging 100A–200A original breaker panels that have zero spare slots for Level 2 EV charging, pool heaters, or whole-home backup transfer switches — making clean capacity planning essential.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and SCE programs directly (not LADWP)."],
+      ["Permitting Authority", "City of Thousand Oaks Building Division (Ventura County, separate from LADBS)."],
+      ["Common Panel Findings", "1960s–70s FPE/Zinsco panels, aluminum branch circuits requiring safe copper-pigtail remediation, and heat-worn exterior AC disconnects."],
+      ["Outage & Surge Readiness", "Generator interlocks, inlet boxes, battery-ready critical-load subpanels, and whole-home Type 1/Type 2 surge arrestors."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Thousand Oaks typically run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Attached 2- and 3-car garages simplify clean short runs, keeping permits and inspection turnaround fast.",
+    "faqs": [
+      {
+        "q": "Which utility serves Thousand Oaks — SCE or LADWP?",
+        "a": "Thousand Oaks is Southern California Edison (SCE) territory in Ventura County, so LADWP rebates and meter spots do not apply. We coordinate panel upgrades and disconnect/reconnect scheduling directly with SCE and the City of Thousand Oaks Building Division."
+      },
+      {
+        "q": "Can you install a generator transfer switch or interlock for Conejo Valley outages?",
+        "a": "Yes. A permitted mechanical interlock or transfer switch lets you safely run refrigerators, Wi-Fi, garage doors, and key lighting circuits from a portable generator or battery system during wind-driven power shutoffs."
+      },
+      {
+        "q": "Do older 1960s–70s Thousand Oaks homes commonly have aluminum wiring?",
+        "a": "Some tracts built between 1965 and 1973 do contain aluminum branch circuits. During inspection we check terminations for oxidation and quote approved remediation (COPALUM/AlumiConn connectors) or targeted rewiring."
+      },
+      {
+        "q": "How much does a 200A panel upgrade cost in Thousand Oaks?",
+        "a": "Standard 200A panel upgrades generally range from $2,500 to $4,500 depending on overhead vs underground service, stucco repair, and SCE meter requirements."
+      },
+      {
+        "q": "Do you handle commercial electrical work along Thousand Oaks Blvd and Newbury Park?",
+        "a": "Yes — our C-10 licensed crew (#981578) services Conejo Valley offices, medical suites, retail shops, and industrial tenants with tenant improvements, LED retrofits, and EV charging."
+      }
+    ]
+  },
+  "fairfax-district": {
+    "name": "Fairfax District",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "The Fairfax District is inside City of Los Angeles jurisdiction (LADBS / LADWP). Many Spanish duplexes and retail storefronts along Melrose and Fairfax require careful permitting for panel upgrades, commercial kitchens, and EV circuits.",
+    "zip_codes": "90036, 90046, 90048",
+    "distance_note": "Mid-City West along Fairfax Ave, Melrose Ave, Beverly Blvd, and 3rd St",
+    "housing_era": "1920s–1940s Spanish duplexes, courtyard apartments, bungalow residences, and boutique retail strips",
+    "corridors": "Fairfax Ave, Melrose Ave, Beverly Blvd, 3rd St, and La Brea Ave",
+    "local_intro": "The Fairfax District blends tightly packed 1920s–1930s Spanish duplexes and bungalow courts with high-energy retail, cafes, and creative studios along Melrose Avenue and Beverly Boulevard. Decades of remodels have left many buildings juggling overloaded 60A–100A multi-meter panels, vintage cloth-insulated conductors, and ungrounded receptacles right when modern EV charging, induction ranges, and heat pumps demand clean dedicated capacity.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, multi-family service upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS — permits for duplex panel swaps, EV circuits, commercial tenant improvements, and retail lighting controls."],
+      ["Common Vintage Findings", "Cloth-insulated and knob-and-tube wiring inside lath-and-plaster walls, undersized 60A tenant meters, and ungrounded two-prong outlets."],
+      ["Retail & Hospitality", "Dedicated 208/240V espresso/kitchen circuits, track/accent gallery lighting, Title 24 dimming, and signage power along Melrose and Fairfax."]
+    ],
+    "ev_local_note": "Alley and rear-driveway parking across 90036 and 90048 makes clean conduit routing crucial for EV chargers. Standard single installs run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), and duplex landlords can use smart load-sharing EVSE units to share existing panel capacity.",
+    "faqs": [
+      {
+        "q": "Can you upgrade a 1920s Fairfax District Spanish duplex from 60A tenant meters?",
+        "a": "Yes. We design modern 200A–400A multi-meter banks, handle the LADWP meter-spot request, pull the LADBS electrical permit, and coordinate minimal-downtime cutovers for both units."
+      },
+      {
+        "q": "Do you handle retail and cafe electrical buildouts on Melrose Ave and Beverly Blvd?",
+        "a": "Yes — our C-10 team (#981578) wires boutiques, galleries, bakeries, and studios with dedicated 240V equipment circuits, track lighting, panel expansions, and Title 24 acceptance compliance."
+      },
+      {
+        "q": "How do you safely modernize cloth-insulated wiring behind plaster walls in 90036?",
+        "a": "Using attic bays, crawlspaces, and careful fishing, we replace brittle conductors with grounded copper Romex while keeping plaster openings minimal, then upgrade protection with AFCI/GFCI breakers under an LADBS permit."
+      },
+      {
+        "q": "Do Fairfax District homeowners qualify for LADWP EV charger rebates?",
+        "a": "Yes — Fairfax is inside LADWP territory. Verify current Charge Up LA residential program terms directly with LADWP; our EVITP-certified electricians (#4051604) handle full permitted installation."
+      },
+      {
+        "q": "Can I get a fast pre-escrow electrical check for a Fairfax duplex?",
+        "a": "Yes. Call (818) 302-5614 to schedule an inspection covering panel brand safety, active knob-and-tube checks, grounding verification, and written line-item repair estimates."
+      }
+    ]
+  }
+}

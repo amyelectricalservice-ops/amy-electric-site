@@ -1,0 +1,137 @@
+{
+  "woodland-hills": {
+    "name": "Woodland Hills",
+    "faqs": [
+      {"q": "How much does Level 2 EV charger installation cost in Woodland Hills?", "a": "Straightforward garage installations in 91364 and 91367 typically run $350–$600 for a NEMA 14-50 outlet and $500–$1,200 for a hardwired wall connector (Tesla, Rivian, ChargePoint), excluding the charger unit itself. If your home needs a 200A panel upgrade ($2,500–$4,500) or long trenching, we quote everything in writing up front."},
+      {"q": "Do Woodland Hills homeowners qualify for LADWP EV charger rebates?", "a": "Yes — Woodland Hills is inside City of Los Angeles / LADWP territory. Check current Charge Up LA residential program terms directly with LADWP before scheduling; our EVITP-certified crew (#4051604) completes the permitted installation and LADBS closeout docs required."},
+      {"q": "Can I charge two EVs on a 200A Woodland Hills panel alongside central AC and a pool pump?", "a": "Often yes. We perform a formal NEC load calculation first and, when peak summer cooling limits headroom, install UL-listed dynamic power-sharing chargers that balance charging automatically overnight without requiring a 400A trench."},
+      {"q": "How quickly can your Winnetka crew inspect my panel for an EV charger in 91364 or 91367?", "a": "Because AMY Electric is headquartered minutes away in Winnetka (91306), Woodland Hills receives some of our fastest scheduling for on-site load checks, same-week installs, and LADBS inspections. Call (818) 302-5614."}
+    ]
+  },
+  "north-hollywood": {
+    "name": "North Hollywood",
+    "faqs": [
+      {"q": "What does EV charger installation cost in North Hollywood?", "a": "Standard NEMA 14-50 outlets run $350–$600 and hardwired Level 2 wall connectors run $500–$1,200 in attached or adjacent garages (excluding charger hardware). Complex conduit runs or 200A panel upgrades ($2,500–$4,500) are quoted as itemized line items."},
+      {"q": "Are North Hollywood homes and apartments in LADWP territory?", "a": "Yes — North Hollywood (91601, 91605, 91606) uses LADWP and LADBS. Verify current Charge Up LA residential or multi-family EV rebate terms directly with LADWP; we supply EVITP-certified installation (#4051604) and permit closeout paperwork."},
+      {"q": "Can NoHo Arts District condos and duplexes add shared EV charging?", "a": "Yes. We calculate house-meter headroom, run clean EMT conduit to assigned stalls, and configure smart load-sharing EVSE controllers so multiple tenants charge safely without overloading existing switchgear."},
+      {"q": "How do you run EV charging to a detached garage behind a 91605 bungalow?", "a": "We trench schedule-80 PVC cleanly under walkways or install overhead-rated conduit from your main panel, size conductors for voltage drop, and coordinate LADBS rough and final inspections."}
+    ]
+  },
+  "sherman-oaks": {
+    "name": "Sherman Oaks",
+    "faqs": [
+      {"q": "How much does Level 2 EV charger installation cost in Sherman Oaks?", "a": "In 91403 and 91423, straightforward garage installs run $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding the charger unit itself). Hillside conduit runs or 200A upgrades ($2,500–$4,500) are quoted clearly before work begins."},
+      {"q": "Do Sherman Oaks homes qualify for LADWP EV rebates?", "a": "Yes — Sherman Oaks is City of Los Angeles / LADWP territory. Confirm current Charge Up LA program eligibility directly with LADWP; our EVITP-certified electricians (#4051604) handle full LADBS permitting and inspection sign-off."},
+      {"q": "Can you install dual EV chargers inside a South-of-Ventura hillside garage?", "a": "Yes. We evaluate main service amperage alongside heat-pump HVAC and pool loads, then install dynamic load-sharing chargers or upgrade the panel to 200A–400A with discreet color-matched conduit."},
+      {"q": "Why should I hardwire a 48A Tesla Wall Connector instead of using a plug-in outlet?", "a": "Hardwiring eliminates a high-heat receptacle connection, supports full 48A (11.5 kW) charging speed, avoids costly GFCI nuisance trips on certain EVSE brands, and gives a cleaner weather-sealed finish."}
+    ]
+  },
+  "hollywood": {
+    "name": "Hollywood",
+    "faqs": [
+      {"q": "What is the typical price for EV charger installation in Hollywood?", "a": "Standard garage installations cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired Level 2 charger (excluding hardware). Long multi-family garage runs or panel upgrades ($2,500–$4,500) are itemized in writing before scheduling."},
+      {"q": "Are Hollywood residences served by LADWP and LADBS?", "a": "Yes — Hollywood (90028, 90038, 90046, 90068) is inside City of Los Angeles jurisdiction. Check current Charge Up LA EV rebate terms directly with LADWP; our EVITP-certified crew (#4051604) pulls and closes out LADBS permits."},
+      {"q": "Can you install EV chargers in steep Hollywood Hills carports and street-level garages?", "a": "Yes. On hillside lots where the main meter sits adjacent to the parking bay, circuit runs are short and clean. Where panels sit uphill, we size conduit and conductors carefully for voltage drop and discreet exterior placement."},
+      {"q": "Do you support multi-unit apartment and studio parking lots in 90028?", "a": "Yes — we provide NEC load studies, COI documentation for property managers, clean EMT conduit runs, and smart load-sharing Level 2 chargers."}
+    ]
+  },
+  "santa-monica": {
+    "name": "Santa Monica",
+    "faqs": [
+      {"q": "Which utility serves EV charger installations in Santa Monica?", "a": "Santa Monica (90401–90405) is served by Southern California Edison (SCE), NOT LADWP. LADWP rebates do not apply here — verify current SCE EV rate plans (such as TOU-D-PRIME) directly with SCE. Electrical permits route directly through the City of Santa Monica Building & Safety Division."},
+      {"q": "How much does Level 2 EV charger installation cost in Santa Monica?", "a": "Standard garage runs typically cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger hardware). Complex conduit runs, historic-district routing, or 200A upgrades ($2,500–$4,500) are quoted up front."},
+      {"q": "Why should coastal Santa Monica EV chargers use corrosion-resistant gear?", "a": "Marine air across Ocean Park, Sunset Park, and Wilshire Montana accelerates oxidation inside outdoor boxes and lugs. We install NEMA 3R/4 weather-rated chargers, stainless hardware, and anti-oxidant paste for durable salt-air protection."},
+      {"q": "Can you handle Santa Monica condo HOAs and thorough city plan checks?", "a": "Yes. We supply COI, C-10 license (#981578), EVITP (#4051604), and load-calculation docs for HOA review and budget realistic City of Santa Monica inspection timelines."}
+    ]
+  },
+  "studio-city": {
+    "name": "Studio City",
+    "faqs": [
+      {"q": "How much does Level 2 EV charger installation cost in Studio City?", "a": "In 91604, straightforward garage installs run $350–$600 for a NEMA 14-50 outlet and $500–$1,200 for a hardwired Level 2 charger (excluding the charger unit itself). Trenching to detached garages or 200A upgrades ($2,500–$4,500) are quoted in writing first."},
+      {"q": "Do Studio City homes qualify for LADWP EV rebates?", "a": "Yes — Studio City is inside City of Los Angeles / LADWP territory. Check current Charge Up LA residential program terms directly with LADWP; we deliver EVITP-certified installation (#4051604) and LADBS permit closeout."},
+      {"q": "Can you install EV chargers in Studio City hillside homes along Laurel Canyon and Coldwater?", "a": "Yes. We inspect main service headroom alongside pool and AC loads, route neat painted/color-matched conduit, and configure dynamic power sharing when two EVs share one garage panel."},
+      {"q": "Do you handle EV charging for Studio City townhomes and multi-unit buildings?", "a": "Yes — we supply load calculations, HOA vendor insurance docs, and smart load-sharing EVSE controllers so deeded stalls charge safely inside existing switchgear."}
+    ]
+  },
+  "glendale": {
+    "name": "Glendale",
+    "faqs": [
+      {"q": "Which utility serves EV charger rebates and permits in Glendale?", "a": "Glendale operates its own municipal electric utility — Glendale Water & Power (GWP), NOT LADWP — and electrical permits route directly through the City of Glendale Permit Services / Building & Safety Division rather than LADBS."},
+      {"q": "How much does Level 2 EV charger installation cost in Glendale?", "a": "Standard garage installations typically run $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding hardware). Panel upgrades ($2,500–$4,500) or detached garage trenching are itemized in writing up front."},
+      {"q": "Can older Rossmoyne and Kenneth Village homes add an EV charger on a 100A panel?", "a": "Sometimes via UL-listed EV load management that pauses charging during peak AC demand. If existing gear is an outdated Zinsco/FPE panel or lacks headroom, we coordinate a clean 200A upgrade directly with GWP."},
+      {"q": "Are you EVITP-certified for GWP residential and commercial EV projects?", "a": "Yes — AMY Electric holds California C-10 license #981578 and EVITP certification #4051604, with full general liability insurance and city inspection handling."}
+    ]
+  },
+  "culver-city": {
+    "name": "Culver City",
+    "faqs": [
+      {"q": "Is Culver City served by SCE or LADWP for EV charging?", "a": "Most of Culver City (90230, 90232) is served by Southern California Edison (SCE), NOT LADWP. Check current SCE EV rate plans (such as TOU-D-PRIME) directly with SCE; electrical permits route directly through the City of Culver City Building Safety Division rather than LADBS."},
+      {"q": "How much does Level 2 EV charger installation cost in Culver City?", "a": "Standard garage installs run $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger unit). Detached alley garages in Carlson Park or long condo runs are quoted transparently up front."},
+      {"q": "Can you install EV chargers in Culver City condos and studios near Downtown?", "a": "Yes. We provide NEC load calculations, HOA/management COI documentation, clean EMT conduit runs, and smart load-sharing EVSE controllers."},
+      {"q": "Do you handle 200A upgrades for older Culver Crest homes adding EVs and heat pumps?", "a": "Yes — standard 200A upgrades ($2,500–$4,500 typical range) are coordinated directly with SCE and inspected by the City of Culver City."}
+    ]
+  },
+  "pasadena": {
+    "name": "Pasadena",
+    "faqs": [
+      {"q": "Which utility and permit office handle EV chargers in Pasadena?", "a": "Pasadena (91101–91107) is served by Pasadena Water & Power (PWP), NOT LADWP, and electrical permits go directly through the City of Pasadena Building & Safety Division rather than LADBS. Verify current PWP residential EV rebate programs directly with PWP."},
+      {"q": "How much does Level 2 EV charger installation cost in Pasadena?", "a": "Straightforward garage installs run $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired Level 2 charger (excluding hardware). Detached historic garages or 200A service upgrades ($2,500–$4,500) are quoted up front."},
+      {"q": "How do you run EV charging to a detached Craftsman garage in Bungalow Heaven?", "a": "We trench schedule-80 PVC cleanly under garden walkways or route neat exterior EMT conduit away from historic street-facing facades, sizing conductors properly for voltage drop and City of Pasadena inspection."},
+      {"q": "Can an older 60A fuse box or 100A panel safely run a 48A charger?", "a": "60A fuse boxes should be upgraded before adding continuous EV loads. On 100A breaker panels, we run a formal load calculation and compare smart EV load sharing against a PWP-coordinated 200A upgrade."}
+    ]
+  },
+  "van-nuys": {
+    "name": "Van Nuys",
+    "faqs": [
+      {"q": "How much does Level 2 EV charger installation cost in Van Nuys?", "a": "In 91401, 91405, and 91411, standard garage runs cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger unit). Trenching or 200A panel upgrades ($2,500–$4,500) are quoted clearly before work starts."},
+      {"q": "Do Van Nuys homeowners and landlords qualify for LADWP EV programs?", "a": "Yes — Van Nuys is inside City of Los Angeles / LADWP territory. Check current Charge Up LA residential and multi-family rebate terms directly with LADWP; our EVITP-certified crew (#4051604) completes permitted installation."},
+      {"q": "Can apartment buildings near Sherman Way and Van Nuys Blvd add tenant EV charging?", "a": "Yes. We calculate existing house-meter capacity, install smart load-sharing EVSE banks to protect shared switchgear, and close out permits through the Van Nuys LADBS district office."},
+      {"q": "How fast can your Winnetka crew schedule an EV charger install in Van Nuys?", "a": "We are based minutes west in Winnetka (91306), allowing quick on-site panel checks, same-week installation slots, and rapid LADBS inspection coordination. Call (818) 302-5614."}
+    ]
+  },
+  "beverly-hills": {
+    "name": "Beverly Hills",
+    "faqs": [
+      {"q": "Which utility and permit office handle EV chargers in Beverly Hills?", "a": "The City of Beverly Hills (90210–90212) is served by Southern California Edison (SCE), NOT LADWP, and electrical permits route directly through the City of Beverly Hills Community Development Department rather than LADBS."},
+      {"q": "How much does Level 2 EV charger installation cost in Beverly Hills?", "a": "Standard garage installs run $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger hardware). Estate motor courts, concealed conduit runs, or 400A upgrades are itemized in writing up front."},
+      {"q": "Can you install dual or triple EV chargers cleanly inside a luxury 90210 garage?", "a": "Yes. We configure dynamic power-sharing Tesla or universal Level 2 pedestals with concealed or color-matched conduit, protecting stone, stucco, and custom garage finishes."},
+      {"q": "Do you support Beverly Hills condo HOAs and commercial garages?", "a": "Yes — we supply active C-10 license (#981578), EVITP (#4051604), COI certificates, and formal load calculations for HOA architectural review and commercial fleet installations."}
+    ]
+  },
+  "encino": {
+    "name": "Encino",
+    "faqs": [
+      {"q": "How much does Level 2 EV charger installation cost in Encino?", "a": "Standard attached-garage runs in 91316 and 91436 typically cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger unit). Long runs or 200A upgrades ($2,500–$4,500) are quoted transparently first."},
+      {"q": "Do Encino homes qualify for LADWP EV charger rebates?", "a": "Yes — Encino is City of Los Angeles / LADWP territory. Check current Charge Up LA residential program terms directly with LADWP; our EVITP-certified electricians (#4051604) complete permitted installation and LADBS closeout."},
+      {"q": "Can two EV chargers share a 200A panel in an Encino pool home?", "a": "Often yes. We perform a formal NEC load calculation covering central AC and pool heaters first, then recommend dynamic power-sharing wall connectors or a 400A Class-320 upgrade if demand warrants it."},
+      {"q": "How close is AMY Electric to Encino?", "a": "Our Winnetka shop sits minutes northwest along Ventura Blvd / Victory Blvd, enabling rapid scheduling for panel evaluations and inspections. Call (818) 302-5614."}
+    ]
+  },
+  "burbank": {
+    "name": "Burbank",
+    "faqs": [
+      {"q": "Which utility serves EV charger rebates and permits in Burbank?", "a": "Burbank operates its own municipal utility — Burbank Water & Power (BWP), NOT LADWP — and electrical permits route directly through the City of Burbank Building Division rather than LADBS. Verify current BWP residential EV rebate programs directly with BWP."},
+      {"q": "How much does Level 2 EV charger installation cost in Burbank?", "a": "Standard garage runs cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger unit). Detached Magnolia Park garages or 200A panel upgrades ($2,500–$4,500) are quoted up front."},
+      {"q": "Can older 100A Burbank bungalows support a 48A Level 2 charger?", "a": "We run a load calculation first. Many Magnolia Park homes choose either an approved EV load-management controller or a BWP-coordinated 200A panel upgrade for permanent headroom."},
+      {"q": "Do you handle commercial EV charging for Burbank studios and offices?", "a": "Yes — our EVITP-certified C-10 crew (#981578, #4051604) handles multi-port smart load-sharing installations, COI documentation, and City of Burbank inspection sign-offs."}
+    ]
+  },
+  "calabasas": {
+    "name": "Calabasas",
+    "faqs": [
+      {"q": "Is Calabasas served by SCE or LADWP for EV charging?", "a": "Calabasas (91302) is Southern California Edison (SCE) territory — LADWP rebates do not apply. Verify current SCE EV rate plans (such as TOU-D-PRIME) directly with SCE; electrical permits route directly through the City of Calabasas Building & Safety Division."},
+      {"q": "How much does Level 2 EV charger installation cost in Calabasas?", "a": "Standard garage runs cost $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding hardware). Gated-estate multi-bay installs and 200A–400A upgrades are itemized in writing first."},
+      {"q": "Can you install dual EV chargers inside a gated Calabasas HOA garage?", "a": "Yes. We provide license, bond, and insurance packets for HOA architectural review, and configure dynamic power-sharing chargers so both EVs charge safely inside existing service capacity."},
+      {"q": "Why do Calabasas EV owners often pair chargers with surge and backup prep?", "a": "High-wind Santa Ana events across the Santa Monica Mountains bring switching surges and PSPS shutoffs. Adding a main-panel surge arrestor protects expensive EV onboard chargers and smart-home electronics."}
+    ]
+  },
+  "west-la": {
+    "name": "West LA",
+    "faqs": [
+      {"q": "How much does Level 2 EV charger installation cost in West LA?", "a": "Standard garage runs in 90025 and 90064 typically run $350–$600 for a NEMA 14-50 outlet or $500–$1,200 for a hardwired wall connector (excluding charger hardware). Multi-unit condo conduit runs or 200A upgrades ($2,500–$4,500) are quoted up front."},
+      {"q": "Is West LA inside LADWP and LADBS jurisdiction?", "a": "Yes — West Los Angeles is City of LA / LADWP territory (distinct from neighboring Santa Monica and Culver City). Check current Charge Up LA program terms directly with LADWP; our EVITP-certified crew (#4051604) handles LADBS permitting."},
+      {"q": "Can you install EV chargers in Sawtelle and West LA apartment/condo garages?", "a": "Yes. We calculate switchgear headroom, deploy UL-listed EV Energy Management Systems (EVEMS) when needed, and supply full COI/HOA documentation packets."},
+      {"q": "Do you support workplace EV charging along Santa Monica Blvd and Olympic Blvd?", "a": "Yes — our C-10 licensed electricians (#981578) install multi-port smart load-sharing commercial EV banks with clean EMT conduit and LADBS inspection closeout."}
+    ]
+  }
+}

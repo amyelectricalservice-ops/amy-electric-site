@@ -1,0 +1,412 @@
+{
+  "echo-park": {
+    "name": "Echo Park",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Echo Park is inside City of Los Angeles jurisdiction (LADBS / LADWP). Steep hillside lots north of Sunset Boulevard and historic cottages require careful conduit routing, grounding verification, and LADBS field inspections.",
+    "zip_codes": "90026",
+    "distance_note": "Eastside hillside neighborhood along Sunset Blvd, Echo Park Ave, and Glendale Blvd",
+    "housing_era": "1900s–1930s hillside bungalows, Victorian cottages, terraced duplexes, and Sunset Blvd storefronts",
+    "corridors": "Sunset Blvd, Echo Park Ave, Glendale Blvd, Alvarado St, and Temple St",
+    "local_intro": "Echo Park mixes century-old hillside wood-frame bungalows above the lake with bustling retail and dining along Sunset Boulevard. Many homes in 90026 still carry knob-and-tube branch runs, aging cloth-insulated wires inside plaster walls, and tight 60A–100A service panels tucked on narrow side stairs — making clean rewiring, weather-sealed outdoor step lighting, and smart load management essential.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, Charge Up LA / residential EV pathways, and hillside drop coordination."],
+      ["Permitting Authority", "LADBS — permits for service upgrades, knob-and-tube remediation, hillside ADUs, and commercial tenant improvements."],
+      ["Common Vintage Findings", "Active knob-and-tube conductors under attic insulation, brittle cloth wire, ungrounded 2-prong outlets, and wet-damaged exterior stair lights."],
+      ["Commercial & Nightlife", "Sunset Blvd cafes, music venues, and studios needing dedicated 208/240V equipment circuits, dimming scenes, and Title 24 compliance."]
+    ],
+    "ev_local_note": "Compact curb-level carports and alley garages in Echo Park often allow short clean conduit runs from the main meter cabinet. Standard installs run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired), with load-sharing options when hillside service amperage is constrained.",
+    "faqs": [
+      {
+        "q": "Can you rewire a 1920s Echo Park bungalow while keeping plaster walls intact?",
+        "a": "Yes. By routing new grounded copper circuits through attic bays and raised crawlspaces, our crew minimizes plaster cuts whenever framing allows, removes active knob-and-tube hazards, and delivers signed LADBS rough and final inspections."
+      },
+      {
+        "q": "Why do exterior hillside path and stair lights fail repeatedly in 90026?",
+        "a": "Irrigation spray and winter rain quickly corrode older outdoor junction boxes along steep Echo Park walkways. We isolate ground faults, install wet-location boxes with GFCI protection, and retrofit aging fixtures to low-glare LEDs."
+      },
+      {
+        "q": "Do Echo Park residents qualify for LADWP EV charger rebates?",
+        "a": "Yes — Echo Park is LADWP territory. Check current Charge Up LA residential program terms directly with LADWP; our EVITP-certified electricians (#4051604) complete permitted installation and inspection closeout."
+      },
+      {
+        "q": "Can AMY Electric handle commercial storefronts along Sunset Blvd and Glendale Blvd?",
+        "a": "Yes. We wire dedicated espresso/kitchen circuits, track and architectural lighting, panel expansions, and emergency exit lighting under active C-10 license #981578."
+      },
+      {
+        "q": "What is the typical price range for a 200A panel upgrade in Echo Park?",
+        "a": "Most residential 200A upgrades run $2,500–$4,500 before steep-lot trenching, stucco repair, or custom LADWP meter-spot relocation work."
+      }
+    ]
+  },
+  "westmont": {
+    "name": "Westmont",
+    "utility": "Southern California Edison (SCE) / LADWP (verify by parcel)",
+    "utility_short": "SCE/LADWP",
+    "permit_authority": "LA County Building & Safety (unincorporated Westmont) / LADBS (adjacent LA city blocks)",
+    "permit_note": "Westmont is largely an unincorporated Los Angeles County community bordering City of LA blocks. We confirm both your exact electric utility and permitting authority (LA County vs LADBS) from your parcel before pulling permits.",
+    "zip_codes": "90044, 90047",
+    "distance_note": "South Los Angeles corridor near I-105, I-110, Vermont Ave, and Century Blvd",
+    "housing_era": "1920s–1950s single-family bungalows, stucco duplexes, backyard ADUs, and neighborhood retail",
+    "corridors": "Vermont Ave, Western Ave, Normandie Ave, Century Blvd, and Imperial Hwy",
+    "local_intro": "Westmont homes along Vermont, Normandie, and Western were predominantly built in the early-to-mid 20th century with 60A fuse boxes or 100A legacy panels. As homeowners add central AC, mini-splits, electric laundry, and backyard ADUs, upgrading grounding electrodes, weatherheads, and main service capacity eliminates flickering lights and nuisance trips safely.",
+    "profile_items": [
+      ["Electric Utility", "Verify exact bill territory — unincorporated blocks may be Southern California Edison (SCE), while adjacent LA city parcels are LADWP."],
+      ["Permitting Authority", "LA County Department of Public Works (Building & Safety) for unincorporated Westmont; LADBS on City of LA border parcels."],
+      ["Common Panel Findings", "60A screw-in fuse panels, aging overhead masts, crowded tandem breakers, and unpermitted rear-unit/garage subpanels."],
+      ["ADU & Remodel Upgrades", "Dedicated 60A–100A detached ADU feeders, interconnected smoke/CO alarms, kitchen GFCI circuits, and panel relocations."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Westmont run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired) when panel capacity allows. Combining an EV circuit with an ADU subpanel on a 200A upgrade ($2,500–$4,500) avoids paying twice for utility disconnect fees.",
+    "faqs": [
+      {
+        "q": "Who issues electrical permits in Westmont?",
+        "a": "Most unincorporated Westmont parcels pull permits through Los Angeles County Building & Safety, while blocks inside the City of LA use LADBS. We verify your parcel jurisdiction up front and handle every application and inspection."
+      },
+      {
+        "q": "Can you upgrade an older 60A fuse box in Westmont to 200A service?",
+        "a": "Yes. Standard 200A panel upgrades ($2,500–$4,500 typical range) replace outdated fuses with a modern grounded breaker panel ready for AC, laundry, kitchen appliances, and EV charging."
+      },
+      {
+        "q": "Do you wire backyard ADUs and garage conversions in 90044 and 90047?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount dedicated ADU subpanels, wire mini-split HVAC and kitchen circuits, install hardwired smoke/CO alarms, and pass rough/final inspections."
+      },
+      {
+        "q": "Can you fix ungrounded two-prong outlets and tripping kitchen breakers?",
+        "a": "Yes. We diagnose overloaded branch runs, install grounded copper circuits or code-compliant GFCI protection where permitted, and balance loads across your panel."
+      },
+      {
+        "q": "How do homeowners in Westmont request a fast quote?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a quick preliminary range before scheduling an itemized written estimate."
+      }
+    ]
+  },
+  "beverly-grove": {
+    "name": "Beverly Grove",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Beverly Grove is inside City of Los Angeles jurisdiction (LADBS / LADWP). Dense infill construction, Spanish duplexes, and boutique retail along 3rd Street and Beverly Boulevard route all permits through LADBS.",
+    "zip_codes": "90048, 90036",
+    "distance_note": "Mid-City West between Beverly Hills, West Hollywood, 3rd St, and Beverly Blvd",
+    "housing_era": "1920s–1940s Spanish duplexes, remodeled contemporary single-family homes, and design-district retail",
+    "corridors": "Beverly Blvd, W 3rd St, Robertson Blvd, La Cienega Blvd, and Fairfax Ave",
+    "local_intro": "Beverly Grove sits at the intersection of high-end contemporary rebuilds and vintage 1920s–1930s Spanish duplexes. Remodeled modern homes routinely run heat-pump HVAC, induction cooktops, steam showers, architectural dimming, and dual EV chargers — while neighboring unremodeled duplexes still struggle with 60A–100A multi-meter banks and cloth-insulated wiring hidden behind thick plaster.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, Charge Up LA / EV pathways, and multi-family service upgrades."],
+      ["Permitting Authority", "LADBS — Title 24 lighting controls, EV-ready compliance, and commercial tenant-improvement inspections."],
+      ["Contemporary Loads", "Lutron/smart dimming zones, recessed trimless LED lighting, induction ranges, steam units, and dual-EV garage charging."],
+      ["Duplex & Retail Needs", "Upgraded multi-meter banks for 1930s Spanish duplexes plus 208/240V equipment drops for Robertson and W 3rd St boutiques."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Beverly Grove run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). On tight infill lots with dual EVs, we deploy dynamic load-sharing chargers so both vehicles charge overnight cleanly within existing underground or overhead service capacity.",
+    "faqs": [
+      {
+        "q": "Can you install architectural recessed lighting and smart dimmers in a Beverly Grove remodel?",
+        "a": "Yes. We lay out clean warm-dim LED grids, wire multi-scene dimming controls compliant with California Title 24, and coordinate discreet conduit and trim placement alongside your designer or GC."
+      },
+      {
+        "q": "Do Beverly Grove homeowners qualify for LADWP EV charger rebates?",
+        "a": "Yes — Beverly Grove is LADWP territory. Confirm current Charge Up LA residential program terms directly with LADWP; our EVITP-certified crew (#4051604) handles full permitted installation."
+      },
+      {
+        "q": "Can you upgrade a vintage Spanish duplex meter bank along W 3rd St or Beverly Blvd?",
+        "a": "Yes. We size a modern 200A–400A multi-meter bank, submit the LADWP meter-spot request, pull the LADBS permit, and schedule low-downtime cutovers for tenants."
+      },
+      {
+        "q": "Do you handle commercial tenant improvements on Robertson Blvd and La Cienega?",
+        "a": "Yes — we wire cafes, galleries, showrooms, and salons with dedicated equipment circuits, accent track lighting, panel upgrades, and Title 24 inspection compliance."
+      },
+      {
+        "q": "How much does a 200A panel upgrade typically cost in 90048?",
+        "a": "Most residential 200A upgrades range from $2,500 to $4,500 before stucco restoration, heavy underground trenching, or 400A Class-320 service rebuilds."
+      }
+    ]
+  },
+  "canoga-park": {
+    "name": "Canoga Park",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Canoga Park is inside the City of Los Angeles (LADBS / LADWP) right next door to our Winnetka headquarters — giving homeowners and commercial managers in 91303 and 91304 rapid response for permits, diagnostics, and inspections.",
+    "zip_codes": "91303, 91304",
+    "distance_note": "West San Fernando Valley along Sherman Way, Topanga Canyon Blvd, and De Soto Ave",
+    "housing_era": "1950s–1970s ranch tracts, detached ADU expansions, townhomes, and commercial strips",
+    "corridors": "Sherman Way, Topanga Canyon Blvd, Canoga Ave, Roscoe Blvd, and Saticoy St",
+    "local_intro": "Canoga Park sits minutes from our Winnetka shop and features classic mid-century San Fernando Valley ranch homes alongside industrial blocks and revitalized retail along Sherman Way. Intense west-Valley summer temperatures punish aging exterior 100A panels, AC disconnect whips, and aluminum-lug terminations — driving high demand for reliable 200A upgrades, ADU subpanels, and EV charging.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, overhead/underground upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS Valley district — Express Permits for standard EV/panel swaps; plan check for large ADUs and commercial buildouts."],
+      ["Common Panel Findings", "1950s–60s Zinsco and FPE panels, sun-baked exterior breaker covers, stressed AC disconnects, and crowded tandem circuits."],
+      ["Local Proximity", "Direct border with AMY Electric's Winnetka base (91306) for fast same-day troubleshooting, walk-through estimates, and inspection standbys."]
+    ],
+    "ev_local_note": "Attached two-car garages across 91303 and 91304 make EV charger installations straightforward — typically $350–$600 for NEMA 14-50 outlets or $500–$1,200 hardwired. Combining a 200A upgrade ($2,500–$4,500) with a planned ADU feeder saves permit and utility coordination overhead.",
+    "faqs": [
+      {
+        "q": "How quickly can an electrician from AMY Electric reach Canoga Park?",
+        "a": "Because we are based right next door in Winnetka (91306), Canoga Park is our closest core service area — enabling rapid scheduling for urgent outages, tripping mains, and free on-site estimates."
+      },
+      {
+        "q": "Why do exterior breaker panels in 91303 and 91304 trip during Valley heatwaves?",
+        "a": "Afternoon sun pushing past 100°F raises internal panel temperatures and derates older thermal breakers right when central AC, pool pumps, and EV chargers run continuously. We run thermal imaging and load testing to fix the root cause."
+      },
+      {
+        "q": "Can you wire a detached backyard ADU or garage conversion in Canoga Park?",
+        "a": "Yes. We trench schedule-80 PVC feeders, install 60A–100A ADU subpanels, wire mini-split HVAC and kitchen circuits, add interconnected smoke/CO alarms, and pass LADBS inspections."
+      },
+      {
+        "q": "Do Canoga Park residents qualify for LADWP EV charger rebates?",
+        "a": "Yes — Canoga Park is LADWP territory. Check current Charge Up LA residential program terms directly with LADWP; our EVITP-certified crew (#4051604) provides compliant installation and permit closeout."
+      },
+      {
+        "q": "Do you handle commercial electrical work near Canoga Ave and Sherman Way?",
+        "a": "Yes — we service west-Valley warehouses, storefronts, and offices with 3-phase troubleshooting, LED high-bay retrofits, dedicated machine circuits, and panel expansions."
+      }
+    ]
+  },
+  "monrovia": {
+    "name": "Monrovia",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Monrovia Building Division",
+    "permit_note": "Monrovia is an incorporated San Gabriel Valley city served by Southern California Edison (SCE), not LADWP. Electrical permits, load calculations, and field inspections route through the City of Monrovia Building Division.",
+    "zip_codes": "91016",
+    "distance_note": "San Gabriel Valley foothills along I-210, Myrtle Ave, and Huntington Dr",
+    "housing_era": "Early-1900s Craftsman homes near Old Town, mid-century foothill tracts, and commercial parks",
+    "corridors": "Myrtle Ave, Huntington Dr, Foothill Blvd, Peck Rd, and Duarte Rd",
+    "local_intro": "Monrovia spans historic Craftsman residences tucked beneath the San Gabriel Mountains and newer commercial/tech corridors south of I-210. Older homes north of Foothill Boulevard frequently still carry knob-and-tube wiring, 60A–100A legacy panels, and aging exterior drops exposed to foothill windstorms — making grounded rewiring, surge protection, and SCE-coordinated service upgrades essential.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Monrovia Building Division (separate from LADBS); permits required for service upgrades, EV circuits, and rewiring."],
+      ["Common Vintage Findings", "Knob-and-tube wiring in Old Town Craftsmans, brittle cloth conductors, undersized 60A–100A panels, and ungrounded 2-prong outlets."],
+      ["Wind & Outage Prep", "Foothill generator interlocks, critical-load backup subpanels, and whole-home Type 1/Type 2 surge protection."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Monrovia run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Older Old Town homes with detached rear garages often pair a clean underground conduit run with a 200A upgrade ($2,500–$4,500).",
+    "faqs": [
+      {
+        "q": "Is Monrovia served by SCE or LADWP?",
+        "a": "Monrovia is Southern California Edison (SCE) territory — LADWP rebates and meter spots do not apply. We coordinate service disconnect/reconnect scheduling directly with SCE and pull permits through the City of Monrovia Building Division."
+      },
+      {
+        "q": "Can you modernize knob-and-tube wiring in a historic Old Town Monrovia Craftsman?",
+        "a": "Yes. By fishing grounded copper Romex through attics and crawlspaces, we preserve original woodwork and plaster wherever feasible while upgrading to AFCI/GFCI breaker protection under full city inspection."
+      },
+      {
+        "q": "Do you install backup generator interlocks for San Gabriel foothill outages?",
+        "a": "Yes. A permitted mechanical interlock or critical-load transfer subpanel lets you run refrigerators, Wi-Fi, lighting, and garage doors safely during wind-driven power interruptions."
+      },
+      {
+        "q": "What does a typical 200A panel upgrade cost in 91016?",
+        "a": "Most residential 200A upgrades range from $2,500 to $4,500 depending on overhead vs underground service, stucco work, and SCE clearance requirements."
+      },
+      {
+        "q": "Do you service commercial buildings along Huntington Dr and Myrtle Ave?",
+        "a": "Yes — our C-10 licensed crew (#981578) handles retail tenant improvements, dedicated equipment circuits, LED retrofits, and office EV charging."
+      }
+    ]
+  },
+  "eagle-rock": {
+    "name": "Eagle Rock",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Eagle Rock sits inside the City of Los Angeles (LADBS / LADWP), right between Glendale and Pasadena. Electrical work routes through LADBS and LADWP — not Glendale Water & Power or Pasadena Water & Power.",
+    "zip_codes": "90041",
+    "distance_note": "Northeast Los Angeles along SR-134, Colorado Blvd, and Eagle Rock Blvd",
+    "housing_era": "1910s–1940s Craftsman and Spanish bungalows, hillside mid-century homes, and walkable retail",
+    "corridors": "Colorado Blvd, Eagle Rock Blvd, Figueroa St, York Blvd, and Verdugo Rd",
+    "local_intro": "Eagle Rock (90041) blends leafy hillside streets and early-20th-century bungalows with vibrant neighborhood shops along Colorado Boulevard. Because it borders both Glendale and Pasadena, homeowners are sometimes surprised to learn Eagle Rock uses LADWP and LADBS — and many homes still harbor century-old cloth or knob-and-tube wiring behind lath-and-plaster walls.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory (City of LA) — distinct from neighboring Glendale Water & Power and Pasadena Water & Power."],
+      ["Permitting Authority", "LADBS — permits for panel upgrades, knob-and-tube rewiring, hillside ADU feeders, and EV charger installations."],
+      ["Common Vintage Findings", "Knob-and-tube circuits, brittle cloth-insulated wire, 60A–100A legacy panels, and ungrounded bedroom receptacles."],
+      ["Small Business Corridor", "Colorado Blvd and Eagle Rock Blvd cafes, boutiques, and offices needing dedicated 240V circuits, LED lighting, and Title 24 compliance."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Eagle Rock run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Older hillside homes upgrading to heat pumps and EVs together commonly bundle work into a single 200A upgrade ($2,500–$4,500).",
+    "faqs": [
+      {
+        "q": "Which utility serves Eagle Rock — LADWP, GWP, or PWP?",
+        "a": "Eagle Rock is inside the City of Los Angeles, so it is served by LADWP (not Glendale Water & Power or Pasadena Water & Power), and electrical permits are issued by LADBS."
+      },
+      {
+        "q": "Can you rewire an older 90041 Craftsman without major drywall/plaster damage?",
+        "a": "Yes. Using attic access, crawlspaces, and careful fishing techniques, we remove active knob-and-tube hazards while keeping original plaster and built-ins intact wherever practical."
+      },
+      {
+        "q": "Do Eagle Rock homeowners qualify for LADWP EV charger rebates?",
+        "a": "Yes — because Eagle Rock is LADWP territory, homeowners can verify current Charge Up LA residential program terms directly with LADWP. We handle EVITP-certified installation (#4051604) and LADBS permitting."
+      },
+      {
+        "q": "How do you bring power to a detached alley garage or ADU in Eagle Rock?",
+        "a": "We calculate load headroom on your main service first, then trench schedule-80 PVC cleanly to a 60A–100A subpanel or dedicated EV circuit inspected by LADBS."
+      },
+      {
+        "q": "Do you handle commercial electrical work along Colorado Blvd?",
+        "a": "Yes — our C-10 crew handles cafe/restaurant 240V circuits, track and accent lighting, panel expansions, and Title 24 dimming controls."
+      }
+    ]
+  },
+  "covina": {
+    "name": "Covina",
+    "utility": "Southern California Edison (SCE)",
+    "utility_short": "SCE",
+    "permit_authority": "City of Covina Building & Safety Division",
+    "permit_note": "Covina is an incorporated San Gabriel Valley city served by Southern California Edison (SCE), not LADWP. Electrical permits and inspections go directly through the City of Covina Building & Safety Division.",
+    "zip_codes": "91722, 91723, 91724",
+    "distance_note": "East San Gabriel Valley along I-10, Citrus Ave, and Azusa Ave",
+    "housing_era": "1950s–1970s single-family ranch tracts, downtown bungalows, and light-commercial corridors",
+    "corridors": "Citrus Ave, Azusa Ave, Arrow Hwy, San Bernardino Rd, and Badillo St",
+    "local_intro": "Covina's post-war neighborhoods across 91722, 91723, and 91724 rely heavily on central air conditioning during long inland summers, pushing original 100A service panels and aging exterior disconnects close to thermal limits. Adding EV charging, pool equipment, or an induction range without checking conductor sizing and panel bus ratings frequently triggers overheating or repeated main trips.",
+    "profile_items": [
+      ["Electric Utility", "Southern California Edison (SCE) — verify current TOU-D-PRIME EV rates and programs directly with SCE (not LADWP)."],
+      ["Permitting Authority", "City of Covina Building & Safety (separate from LADBS); permits for 200A upgrades, EV circuits, and commercial subpanels."],
+      ["Common Panel Findings", "1950s–70s FPE/Zinsco panels, aluminum branch circuits, weathered exterior AC whips, and overloaded tandem breakers."],
+      ["ADU & Pool Demand", "Dedicated pool/spa subpanels, backyard ADU feeders, whole-home surge protection, and 200A upgrades for all-electric remodels."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Covina typically run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Most attached-garage layouts allow fast, neat installation with minimal conduit run.",
+    "faqs": [
+      {
+        "q": "Does Covina use SCE or LADWP for electric service?",
+        "a": "Covina is Southern California Edison (SCE) territory — LADWP rebates and meter spots do not apply. We coordinate service upgrades directly with SCE and pull permits through the City of Covina Building & Safety Division."
+      },
+      {
+        "q": "Are older 1960s Covina homes prone to aluminum wiring or unsafe panels?",
+        "a": "Yes — post-war San Gabriel Valley tracts built in the 1950s–70s commonly have Zinsco or Federal Pacific panels and occasionally 1965–73 aluminum branch wiring. We inspect lugs thermally and provide clear remediation options."
+      },
+      {
+        "q": "Can I add an EV charger and pool pump without tripping my 100A panel?",
+        "a": "We run an NEC load calculation first. If headroom is tight, you can choose either an approved EV load-management controller or a permanent 200A service upgrade ($2,500–$4,500 typical range)."
+      },
+      {
+        "q": "Do you handle commercial electrical work near Citrus Ave and Azusa Ave?",
+        "a": "Yes — our C-10 team (#981578) services retail storefronts, offices, and light-industrial suites with tenant improvements, LED retrofits, and dedicated equipment circuits."
+      },
+      {
+        "q": "How do Covina homeowners schedule an estimate?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel for a fast preliminary range before booking a written itemized quote."
+      }
+    ]
+  },
+  "vernon": {
+    "name": "Vernon",
+    "utility": "Vernon Public Utilities (VPU)",
+    "utility_short": "VPU",
+    "permit_authority": "City of Vernon Building Division",
+    "permit_note": "Vernon is a dedicated industrial city with its own municipal electric utility — Vernon Public Utilities (VPU), not LADWP. Commercial and industrial electrical permits route through the City of Vernon Building Division.",
+    "zip_codes": "90058",
+    "distance_note": "Southeast industrial hub along Soto St, Alameda St, Santa Fe Ave, and I-710",
+    "housing_era": "Heavy-industrial warehouses, food-processing plants, cold storage, apparel/logistics facilities, and offices",
+    "corridors": "Soto St, Alameda St, Santa Fe Ave, Bandini Blvd, and Vernon Ave",
+    "local_intro": "Vernon (90058) operates almost exclusively as a high-load manufacturing, cold-storage, and logistics powerhouse served by Vernon Public Utilities. Electrical priorities here center on uptime, 3-phase 277/480V and 120/208V distribution reliability, transformer/switchgear troubleshooting, LED high-bay retrofits, warehouse EV fleet readiness, and fast emergency response that keeps production lines running.",
+    "profile_items": [
+      ["Electric Utility", "Vernon Public Utilities (VPU) — municipal industrial utility distinct from both LADWP and SCE."],
+      ["Permitting Authority", "City of Vernon Building Division — strict commercial/industrial plan check, arc-flash labeling, and Title 24 compliance."],
+      ["Industrial Power Systems", "277/480V and 120/208V 3-phase panels, motor controls, conveyor/machinery drops, and sub-metering for multi-tenant warehouses."],
+      ["Lighting & Fleet EV", "High-bay LED warehouse retrofits with occupancy controls plus commercial Level 2/DC fleet charger infrastructure planning."]
+    ],
+    "ev_local_note": "Commercial EV charging in Vernon focuses on employee parking and delivery-van fleets. We perform switchgear load studies, coordinate with Vernon Public Utilities on capacity, and pull City of Vernon permits for dedicated multi-port circuits.",
+    "faqs": [
+      {
+        "q": "Which utility serves Vernon businesses — VPU or LADWP?",
+        "a": "Vernon operates its own municipal utility, Vernon Public Utilities (VPU) — not LADWP or SCE. We coordinate commercial service upgrades, shutdown windows, and interconnection requirements directly with VPU and the City of Vernon Building Division."
+      },
+      {
+        "q": "Can AMY Electric handle 277/480V 3-phase troubleshooting in 90058?",
+        "a": "Yes. Our licensed C-10 crew (#981578) diagnoses tripped industrial feeders, phase imbalances, failing motor starters, damaged disconnects, and distribution panel hotspots for manufacturing and logistics tenants."
+      },
+      {
+        "q": "Do you perform LED high-bay warehouse retrofits with Title 24 controls?",
+        "a": "Yes. Upgrading HID/fluorescent warehouse fixtures to motion-controlled LED high-bays lowers cooling load in cold-storage and logistics spaces, improves aisle safety, and meets California Title 24 compliance."
+      },
+      {
+        "q": "Can you install commercial EV charging for delivery vans or employee lots?",
+        "a": "Yes — our EVITP-certified electricians (#4051604) evaluate spare switchgear capacity, install dedicated conduits and smart load-sharing chargers, and complete City of Vernon inspection closeout."
+      },
+      {
+        "q": "How do facility managers request urgent dispatch or COI paperwork in Vernon?",
+        "a": "Call (818) 302-5614 for priority industrial troubleshooting. We carry full general liability coverage, contractor bond, and can issue vendor COI documentation quickly for warehouse property managers."
+      }
+    ]
+  },
+  "tarzana": {
+    "name": "Tarzana",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Tarzana is inside City of Los Angeles jurisdiction (LADBS / LADWP) just minutes south of our Winnetka headquarters — ideal for fast inspections, service upgrades, and emergency response across 91356.",
+    "zip_codes": "91356",
+    "distance_note": "South-West San Fernando Valley along Ventura Blvd, Reseda Blvd, and US-101",
+    "housing_era": "1950s–1980s ranch homes, hillside estates south of Ventura Blvd, townhomes, and medical/retail offices",
+    "corridors": "Ventura Blvd, Reseda Blvd, Tampa Ave, Burbank Blvd, and Clark St",
+    "local_intro": "Tarzana combines hillside custom estates above Ventura Boulevard with established mid-century family tracts and busy medical/office buildings along the 101 corridor. Heavy summer air conditioning, pool pumps, and rapid dual-EV adoption push many original 100A–200A panels in 91356 past safe thermal limits — making load calculations, surge protection, and clean 200A/400A upgrades essential.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, overhead/underground upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS Valley district — Express Permits for standard EV/panel jobs; plan check for hillside 400A services and commercial suites."],
+      ["Common Panel Findings", "1950s–70s FPE/Zinsco panels, heat-fatigued exterior breakers, aluminum feeder terminations, and crowded pool/HVAC tandem slots."],
+      ["South-of-Ventura Loads", "Multi-zone heat pumps, pool/spa automation, landscape lighting, whole-home surge arrestors, and dual-EV garage charging."]
+    ],
+    "ev_local_note": "Standard Level 2 EV charger installations in Tarzana run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Hillside homes running two EVs alongside pool heaters can utilize dynamic load-sharing chargers or step up to 400A service.",
+    "faqs": [
+      {
+        "q": "How close is AMY Electric to Tarzana for estimates and emergency repairs?",
+        "a": "Our shop in Winnetka is only a short drive north across Tampa/Reseda, giving Tarzana homeowners and offices fast scheduling for urgent troubleshooting and on-site estimates."
+      },
+      {
+        "q": "Do Tarzana homes qualify for LADWP EV charger rebates?",
+        "a": "Yes — Tarzana is LADWP territory. Check current Charge Up LA residential program terms directly with LADWP; our EVITP-certified crew (#4051604) completes compliant installation and LADBS permitting."
+      },
+      {
+        "q": "When does a Tarzana estate south of Ventura Blvd need a 400A upgrade?",
+        "a": "When simultaneous calculated demand from dual AC zones, pool/spa heaters, induction cooking, and two 48A EV chargers exceeds safe 200A headroom, a 400A (Class 320) upgrade provides dependable capacity. Standard 200A upgrades run $2,500–$4,500."
+      },
+      {
+        "q": "Do you handle medical and dental office electrical work along Ventura Blvd?",
+        "a": "Yes — we support Valley offices with tenant improvements, dedicated equipment circuits, LED retrofits, emergency exit lighting, and Title 24 compliance."
+      },
+      {
+        "q": "Can you install whole-home surge protection for high-end appliances and AV gear?",
+        "a": "Yes. Type 1/Type 2 main-panel surge arrestors protect HVAC control boards, pool processors, smart-home racks, and EV chargers from utility switching spikes."
+      }
+    ]
+  },
+  "reseda": {
+    "name": "Reseda",
+    "utility": "LADWP",
+    "utility_short": "LADWP",
+    "permit_authority": "LADBS (Los Angeles Department of Building and Safety)",
+    "permit_note": "Reseda borders our Winnetka shop directly and sits inside City of Los Angeles jurisdiction (LADBS / LADWP), allowing rapid permit coordination, meter-spot tracking, and fast same-day repair dispatch.",
+    "zip_codes": "91335",
+    "distance_note": "West-Central San Fernando Valley along Sherman Way, Reseda Blvd, and Tampa Ave",
+    "housing_era": "1950s–1970s post-war ranch tracts, detached garage ADUs, apartments, and neighborhood retail",
+    "corridors": "Sherman Way, Reseda Blvd, Tampa Ave, Victory Blvd, and Vanowen St",
+    "local_intro": "Reseda (91335) sits immediately east of AMY Electric's Winnetka base and consists largely of post-war ranch homes now adding backyard ADUs, mini-split heat pumps, and Level 2 EV chargers. Many original 100A exterior panels baked by west-facing Valley sun are past their safe service life — leading to tripped mains, buzzing breakers, and unpermitted garage subpanels that need clean permitted upgrades.",
+    "profile_items": [
+      ["Electric Utility", "LADWP territory — City of LA meter spots, overhead/underground service upgrades, and Charge Up LA / EV workflows."],
+      ["Permitting Authority", "LADBS Valley district (Van Nuys office) — Express Permits for standard EV/panel jobs; plan check for multi-meter ADUs."],
+      ["Common Panel Findings", "1950s–60s Zinsco and Federal Pacific panels, cracked exterior meter seals, weathered overhead masts, and overloaded tandem slots."],
+      ["Local Proximity", "Direct neighbor to AMY Electric's Winnetka headquarters (91306) for fast same-day service calls and inspection standbys."]
+    ],
+    "ev_local_note": "Level 2 EV charger installations in Reseda run $350–$600 (NEMA 14-50) or $500–$1,200 (hardwired). Homeowners planning both an ADU and an EV charger frequently bundle everything onto one 200A main upgrade ($2,500–$4,500).",
+    "faqs": [
+      {
+        "q": "How fast can AMY Electric get to Reseda for a panel issue or outage?",
+        "a": "Reseda borders Winnetka directly, so our licensed C-10 crew (#981578) provides some of our fastest response times in 91335 for urgent troubleshooting, buzzing panels, and on-site quotes."
+      },
+      {
+        "q": "Do Reseda homeowners qualify for LADWP EV charger rebates?",
+        "a": "Yes — Reseda is LADWP territory. Confirm current Charge Up LA residential program terms directly with LADWP; our EVITP-certified electricians (#4051604) handle permitted installation and closeout paperwork."
+      },
+      {
+        "q": "Can you replace an aging Zinsco or Federal Pacific panel in Reseda?",
+        "a": "Yes. Both brands are widely flagged by home inspectors and insurers for failing to trip during overloads. We replace them with grounded 200A breaker panels ($2,500–$4,500 typical range) permitted through LADBS."
+      },
+      {
+        "q": "Do you wire backyard ADUs and garage conversions along Victory Blvd and Vanowen?",
+        "a": "Yes. We trench schedule-80 PVC feeders, mount dedicated 60A–100A subpanels, wire mini-split HVAC and kitchen circuits, and install hardwired smoke/CO alarms."
+      },
+      {
+        "q": "How do I get a quick price range for electrical work in Reseda?",
+        "a": "Call (818) 302-5614 or text a photo of your open electrical panel cover for a fast preliminary estimate, followed by a written line-item quote."
+      }
+    ]
+  }
+}
