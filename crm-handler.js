@@ -1073,6 +1073,7 @@ export async function weeklyReport(env, days = 7) {
       completed_jobs: Number(revenue.jobs) || 0,
       revenue_usd: Math.round((Number(revenue.revenue_cents) || 0) / 100),
     },
+    top_pages: Array.isArray(stats.top_pages) ? stats.top_pages : [],
     recommendations,
   };
 }
