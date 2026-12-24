@@ -96,12 +96,16 @@ export async function runLeadCron(env, now = new Date()) {
   if (now.getUTCDay() === 1) {
     report = await weeklyReport(env, 7);
     const m = report.media;
+    const pages = Array.isArray(report.top_pages) && report.top_pages.length
+      ? `\nTop landing pages:\n` + report.top_pages.map((p) => `- ${p.page}: ${p.leads}`).join('\n')
+      : '';
     await notify(env,
       `AMY Electric weekly marketing report\n`
       + `Leads: ${report.leads.total} (${report.leads.commercial} commercial, ${report.leads.emergency} emergency)\n`
       + `Avg score: ${report.leads.avg_score} · close rate ${report.leads.close_rate_pct}%\n`
       + `Spend: $${m.spend_usd} · CPL $${m.cost_per_lead_usd} · CPQL $${m.cost_per_qualified_lead_usd}\n`
-      + `Revenue: $${report.revenue.revenue_usd} across ${report.revenue.completed_jobs} completed jobs\n`
+      + `Revenue: $${report.revenue.revenue_usd} across ${report.revenue.completed_jobs} completed jobs`
+      + `${pages}\n`
       + `Recommendations:\n- ${report.recommendations.join('\n- ')}`,
       'Weekly marketing report');
   }
