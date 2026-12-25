@@ -60,10 +60,12 @@
   .hero-eyebrow { margin-bottom: 10px; font-size: 12px; }
   .hero h1 { font-size: clamp(32px, 8.5vw, 42px); margin-bottom: 12px; }
   .hero-desc { font-size: 15.5px; line-height: 1.5; margin-bottom: 16px; }
-  .hero-badges { gap: 6px; margin-bottom: 16px; }
+  .hero-badges { gap: 6px; margin-bottom: 14px; }
   .hero-badges .badge { padding: 4px 10px; font-size: 12px; }
   .hero-ctas { gap: 8px; }
-  .hero-ctas .btn { padding: 12px 14px; font-size: 14px; }
+  .hero-ctas .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 12px 14px; font-size: 14px; }
+  .hero-ctas .btn:first-child { width: 100%; }
+  .hero-ctas .btn:not(:first-child) { flex: 1 1 auto; }
   .page-hero { padding: 24px 20px 28px; }
   .page-hero .wrap { display: flex; flex-direction: column; }
   .page-hero .wrap > * { order: 5; }
