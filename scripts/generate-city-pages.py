@@ -196,11 +196,11 @@ TEMPLATE_BODY_HEADER = """
   <a href="tel:18183025614">☎ (818) 302-5614</a>
 </div>
 <header><div class="header-inner">
-  <a href="index" class="logo"><div class="logo-mark">AE</div><div class="logo-text"><span class="logo-name">AMY Electric</span><span class="logo-sub">Los Angeles Electricians</span></div></a>
+  <a href="/" class="logo"><div class="logo-mark">AE</div><div class="logo-text"><span class="logo-name">AMY Electric</span><span class="logo-sub">Los Angeles Electricians</span></div></a>
   <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   <nav>
       <a href="/services">Services</a>
-    <a href="index">Home</a>
+    <a href="/">Home</a>
     <a href="ev-charger-installation">EV Chargers</a>
     <a href="panel-upgrade">Panel Upgrades</a>
     <a href="electrical-repair">Repairs</a>
@@ -219,7 +219,7 @@ TEMPLATE_BODY_HEADER = """
 <main id="main-content">
 
 <div class="page-hero"><div class="wrap">
-  <div class="breadcrumb"><a href="index">Home</a><span>›</span><a href="city-los-angeles">Service Areas</a><span>›</span> {city_name}</div>
+  <div class="breadcrumb"><a href="/">Home</a><span>›</span><a href="city-los-angeles">Service Areas</a><span>›</span> {city_name}</div>
   <h1>Electrician in<br><em>{city_name}, {state_abbr}</em></h1>
 
 <div id="quick-answer" class="quick-answer">
@@ -228,8 +228,8 @@ TEMPLATE_BODY_HEADER = """
   <p>Licensed, insured electricians serving {city_name} and surrounding communities. Panel upgrades, EV charger installation, repairs, and commercial electrical. Free estimates.</p>
   <div class="ctas">
     <a href="tel:18183025614" class="btn btn-gold">☎ Call (818) 302-5614</a>
-    <a href="index#estimator" class="btn btn-outline">Free Estimate</a>
-          <a href="index#estimator" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);">📅 Book Online</a>
+    <a href="/#estimator" class="btn btn-outline">Free Estimate</a>
+          <a href="/#estimator" class="btn btn-outline" style="border-color:var(--gold);color:var(--gold);">📅 Book Online</a>
   </div>
 </div></div>
 
@@ -315,7 +315,7 @@ TEMPLATE_FAQ = """
 
 TEMPLATE_FOOTER = """
 <footer class="site-footer"><div class="wrap"><p><strong>AMY Electric</strong> · Licensed C-10 electrical contractor #981578 · Greater Los Angeles</p><p><a href="tel:18183025614">(818) 302-5614</a> · <a href="mailto:info@amyelectric.com">info@amyelectric.com</a> · <a href="privacy-policy">Privacy</a></p></div></footer>
-<div class="sticky-bar"><a class="sticky-btn" href="tel:18183025614">☎ Call</a><a class="sticky-btn sticky-estimate" href="index#estimate">Get Estimate</a></div>
+<div class="sticky-bar"><a class="sticky-btn" href="tel:18183025614">☎ Call</a><a class="sticky-btn sticky-estimate" href="/#estimate">Get Estimate</a></div>
 <script src="js/site.min.js" defer></script>
 </body>
 </html>"""
