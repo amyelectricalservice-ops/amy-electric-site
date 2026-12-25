@@ -63,7 +63,7 @@ nav a:hover,nav a.active{{color:var(--gold);background:rgba(245,166,35,.1)}}
 .nav-cta{{background:var(--gold)!important;color:var(--navy)!important;padding:8px 16px!important;margin-left:8px}}
 .nav-book{{display:none}}
 .hamburger{{display:none;background:none;border:none;cursor:pointer;padding:8px}}
-.hamburger span{{display:block;width:24px;height:24px;background:var(--white);margin:5px 0;transition:.3s}}
+.hamburger span{{display:block;width:24px;height:2px;background:var(--white);margin:5px 0;transition:.3s}}
 .btn{{display:inline-block;font-family:var(--cond);font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase;padding:14px 28px;border-radius:var(--radius);border:none;cursor:pointer;transition:background .18s,transform .12s,box-shadow .18s;text-decoration:none}}
 .btn-gold{{background:var(--gold);color:var(--navy);box-shadow:0 4px 16px rgba(245,166,35,.35)}}
 .btn-outline{{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.4)}}
@@ -322,9 +322,19 @@ TEMPLATE_FOOTER = """
 
 
 # Verified utility territories: these cities are Southern California Edison
-# (SCE), everything else generated here defaults to LADWP. Keep in sync with
-# the SCE FAQ blocks hand-maintained on the four city pages below.
-SCE_CITIES = {"alhambra", "bellflower", "carson", "santa-clarita"}
+# (SCE). Keep in sync with hand-maintained city pages and site_data.py.
+SCE_CITIES = {
+    "agoura-hills", "alhambra", "arcadia", "bellflower", "carson", "covina",
+    "el-monte", "gardena", "hawthorne", "la-crescenta", "monrovia", "oak-park",
+    "santa-clarita", "simi-valley", "thousand-oaks", "west-covina",
+    "west-hollywood", "westlake-village",
+}
+UTILITY_OVERRIDES = {
+    "burbank": "BWP",
+    "glendale": "GWP",
+    "pasadena": "PWP",
+    "san-fernando": "local utility",
+}
 
 # Cities to add: slug, display name, state, local intro, nearby, local knowledge
 CITIES = [
@@ -391,7 +401,7 @@ CITIES = [
         "state": "CA",
         "local_intro": "AMY Electric provides full-service residential and commercial electrical in North Hills. Central San Fernando Valley community — we handle panel upgrades, EV chargers, and electrical repairs throughout the area.",
         "nearby": "Northridge, Granada Hills, Reseda, Van Nuys",
-        "local_knowledge": "North Hills is a diverse San Fernando Valley neighborhood with a mix of apartment buildings, single-family homes, and commercial properties along Sepulveda Blvd. The area's older homes near the.original 'Mission Hills' section often have dated wiring that needs evaluation before adding EV chargers or high-draw appliances. We assess service capacity, handle permits through LA Building & Safety, and coordinate with LADWP for service upgrades."
+        "local_knowledge": "North Hills is a diverse San Fernando Valley neighborhood with a mix of apartment buildings, single-family homes, and commercial properties along Sepulveda Blvd. The area's older homes near the original Mission Hills section often have dated wiring that needs evaluation before adding EV chargers or high-draw appliances. We assess service capacity, handle permits through LA Building & Safety, and coordinate with LADWP for service upgrades."
     },
     {
         "slug": "west-hills",
@@ -590,7 +600,7 @@ def generate_city_page(city):
     ))
     parts.append(TEMPLATE_SERVICES_SECTION.format(
         city_name=name, local_intro=local_intro, nearby=nearby,
-        utility="SCE" if slug in SCE_CITIES else "LADWP",
+        utility=UTILITY_OVERRIDES.get(slug, "SCE" if slug in SCE_CITIES else "LADWP"),
         ev_link=ev_link, panel_link=panel_link, rewiring_link=rewiring_link
     ))
     parts.append(TEMPLATE_LOCAL_KNOWLEDGE.format(

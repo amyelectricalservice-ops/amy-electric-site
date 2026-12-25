@@ -388,7 +388,7 @@
       if (quote.kind === 'custom') {
         if (liveLabel) liveLabel.textContent = 'Your estimated range';
         liveValue.textContent = 'Custom quote';
-        liveNote.textContent = quote.reason + ' Send your details and we will price it after a quick call.';
+        liveNote.textContent = quote.reason + ' Share your details on the next step for a quick written price.';
         live.className = 'qe-live is-custom';
         return;
       }
@@ -396,7 +396,7 @@
       if (!pricingReady(state)) {
         if (liveLabel) liveLabel.textContent = 'Your estimated range';
         liveValue.textContent = 'Your range appears here';
-        liveNote.textContent = missingAnswer(state);
+        liveNote.textContent = missingAnswer(state) + ' Takes 10 seconds — no contact info needed.';
         live.className = 'qe-live is-pending';
         return;
       }
@@ -415,11 +415,11 @@
           liveNet.appendChild(netVal);
           liveNet.hidden = false;
         }
-        liveNote.textContent = 'Gross install range shown above — net estimate reflects up to $1,000 LADWP rebate (City of LA customers only). Exact price confirmed on site.';
+        liveNote.textContent = 'Gross install range shown above — net estimate reflects up to $1,000 LADWP rebate (City of LA customers only). Exact written price confirmed before work starts.';
       } else {
         if (liveLabel) liveLabel.textContent = 'Your estimated range';
         liveValue.textContent = money(quote.low) + ' – ' + money(quote.high);
-        liveNote.textContent = 'Indicative range for this scope. We confirm the exact number on site — no surprises.';
+        liveNote.textContent = 'Typical LA range for this scope. Final price confirmed in writing before work starts — no surprises.';
       }
       live.className = 'qe-live';
       var ul = document.createElement('ul');
