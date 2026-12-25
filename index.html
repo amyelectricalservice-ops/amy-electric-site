@@ -75,7 +75,8 @@ nav a:hover,nav a.active{color:var(--gold);background:rgba(245,166,35,.1)}
 .badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 14px;font-family:var(--cond);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--white)}
 .badge .dot{width:7px;height:7px;background:#4cdb7a;border-radius:50%}
 .hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
-.hero-ctas .btn{padding:12px 15px;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+.hero-ctas .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:12px 15px;font-size:14px;letter-spacing:.04em;white-space:nowrap}
+@media(max-width:680px){.hero-badges{gap:6px;margin-bottom:14px}.hero-badges .badge{padding:4px 10px;font-size:12px}.hero-ctas{gap:8px}.hero-ctas .btn{padding:12px 14px;font-size:14px}.hero-ctas .btn:first-child{width:100%}.hero-ctas .btn:not(:first-child){flex:1 1 auto}}
 .page-hero{background:linear-gradient(135deg,var(--navy2) 0%,#091420 100%);padding:56px 24px 48px;border-bottom:3px solid var(--mid)}
 .breadcrumb{font-family:var(--cond);font-size:13px;color:var(--gray);margin-bottom:14px}
 .breadcrumb a{color:var(--gray)}
