@@ -45,7 +45,7 @@
 
 ## Service Areas
 
-109 city and neighborhood pages across Greater Los Angeles, including Los Angeles, Sherman Oaks, Burbank, Glendale, Pasadena, Studio City, North Hollywood, Hollywood, Beverly Hills, West LA, Encino, Santa Monica, Woodland Hills, Van Nuys, Calabasas, Culver City, plus San Fernando Valley coverage (Northridge, Winnetka, Canoga Park, Reseda, Granada Hills, Chatsworth, Tarzana). All City of Los Angeles neighborhoods are LADWP territory (Alhambra, Bellflower, Carson, Santa Clarita are SCE).
+112 city and neighborhood pages (81 indexable) across Greater Los Angeles, including Los Angeles, Sherman Oaks, Burbank, Glendale, Pasadena, Studio City, North Hollywood, Hollywood, Beverly Hills, West LA, Encino, Santa Monica, Woodland Hills, Van Nuys, Calabasas, Culver City, plus San Fernando Valley coverage (Northridge, Winnetka, Canoga Park, Reseda, Granada Hills, Chatsworth, Tarzana). All City of Los Angeles neighborhoods are LADWP territory (Alhambra, Bellflower, Carson, Santa Clarita are SCE).
 
 ## About & Authority
 

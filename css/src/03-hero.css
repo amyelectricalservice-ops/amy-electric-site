@@ -35,25 +35,39 @@
   margin-bottom: 20px;
 }
 .hero h1 em { color: var(--gold); font-style: normal; }
-.hero-desc { font-size: 18px; color: rgba(244,241,235,.8); margin-bottom: 32px; max-width: 500px; }
-.hero-badges { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
+.hero-desc { font-size: 18px; color: rgba(244,241,235,.84); margin-bottom: 28px; max-width: 520px; line-height: 1.6; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
 .badge {
   display: inline-flex; align-items: center; gap: 7px;
-  background: rgba(18,32,64,.75);
-  border: 1px solid rgba(245,166,35,.24);
+  background: rgba(18,32,64,.82);
+  border: 1px solid rgba(255,255,255,.16);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  border-radius: 20px;
-  padding: 5px 14px;
+  border-radius: 999px;
+  padding: 6px 13px;
   font-family: var(--cond);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .04em;
   color: var(--white);
+  text-decoration: none;
+  transition: border-color .18s, background-color .18s;
 }
-.badge .dot { width: 7px; height: 7px; background: #4cdb7a; border-radius: 50%; box-shadow: 0 0 0 2px rgba(76,219,122,.22); }
-.hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-.hero-ctas .btn { padding: 12px 15px; font-size: 14px; letter-spacing: .04em; white-space: nowrap; }
+.badge svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--gold); }
+.badge--verified {
+  background: rgba(245,166,35,.12);
+  border-color: rgba(245,166,35,.52);
+  color: var(--white);
+}
+a.badge:hover {
+  border-color: var(--gold);
+  background: rgba(245,166,35,.18);
+  color: var(--white);
+}
+.badge .dot { width: 7px; height: 7px; background: #4cdb7a; border-radius: 50%; box-shadow: 0 0 0 2px rgba(76,219,122,.22); flex-shrink: 0; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.hero-ctas .btn { min-height: 48px; padding: 12px 18px; font-size: 15px; letter-spacing: .04em; white-space: nowrap; }
+.hero-cta-note { margin-top: 12px; font-family: var(--cond); font-size: 13px; letter-spacing: .03em; color: var(--gray); }
 .hero-img {
   border-radius: 10px;
   border: 1px solid rgba(245,166,35,.28);

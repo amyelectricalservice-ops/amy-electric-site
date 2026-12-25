@@ -1014,6 +1014,201 @@ h2{font-family:var(--cond);font-weight:800;font-size:clamp(28px,4vw,46px);line-h
     <div class="section-label">Instant Ballpark Calculator · Canonical LA Pricing</div>
     <h2>Estimate Your Los Angeles Project Cost in 30 Seconds</h2>
     <div id="estimator" style="scroll-margin-top: 100px;"></div>
+    <div id="quote-estimator" class="qe-estimator">
+      <div class="qe-progress">
+        <div class="qe-step-labels">
+          <span class="qe-step-label active">Your Project</span>
+          <span class="qe-step-label">Your Info</span>
+        </div>
+        <div class="qe-dots">
+          <span class="qe-dot active"></span>
+          <span class="qe-dot"></span>
+        </div>
+      </div>
+
+      <div class="qe-step active" data-step="1">
+        <h3 class="qe-step-title">What do you need?</h3>
+        <div class="qe-svc-grid">
+          <button type="button" class="qe-svc-card selected" data-value="ev-charger">
+            <span class="qe-svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+            <span class="qe-svc-name">EV Charger</span>
+            <span class="qe-svc-desc">Level 2 home charging install</span>
+          </button>
+          <button type="button" class="qe-svc-card" data-value="panel-upgrade">
+            <span class="qe-svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/><circle cx="15" cy="17" r="1"/></svg></span>
+            <span class="qe-svc-name">200A Panel Upgrade</span>
+            <span class="qe-svc-desc">Modern EV-ready service panel</span>
+          </button>
+          <button type="button" class="qe-svc-card" data-value="rewiring">
+            <span class="qe-svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+            <span class="qe-svc-name">Whole-Home Rewiring</span>
+            <span class="qe-svc-desc">Replace old or aluminum wiring</span>
+          </button>
+          <button type="button" class="qe-svc-card" data-value="other">
+            <span class="qe-svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+            <span class="qe-svc-name">Repair / Other</span>
+            <span class="qe-svc-desc">Repairs, lighting &amp; generators</span>
+          </button>
+        </div>
+
+        <div class="qe-scope" data-for="ev-charger">
+          <div class="qe-field">
+            <label>Charger Type</label>
+            <div class="qe-charger-options">
+              <button type="button" class="qe-charger-btn selected" data-value="nema14-50">
+                <span class="qe-charger-name">NEMA 14-50 Outlet</span>
+                <span class="qe-charger-desc">Use your vehicle's mobile charger. Most affordable option.</span>
+              </button>
+              <button type="button" class="qe-charger-btn" data-value="tesla-wall">
+                <span class="qe-charger-name">Tesla Wall Connector</span>
+                <span class="qe-charger-desc">Hardwired, faster charging for Teslas. Sleekest look.</span>
+              </button>
+              <button type="button" class="qe-charger-btn" data-value="hardwired">
+                <span class="qe-charger-name">Hardwired EVSE</span>
+                <span class="qe-charger-desc">J1772 hardwired station (ChargePoint, JuiceBox, etc.)</span>
+              </button>
+            </div>
+          </div>
+          <div class="qe-field">
+            <label>Current Panel Size</label>
+            <div class="qe-radio-group" role="radiogroup" aria-label="Current panel size">
+              <label class="qe-radio"><input type="radio" name="panel" value="200a"><span>200 Amp</span></label>
+              <label class="qe-radio"><input type="radio" name="panel" value="100a"><span>100 Amp</span></label>
+              <label class="qe-radio"><input type="radio" name="panel" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+          <div class="qe-field">
+            <label>Distance From Panel</label>
+            <div class="qe-radio-group" role="radiogroup" aria-label="Distance from panel to charger">
+              <label class="qe-radio"><input type="radio" name="distance" value="short"><span>&lt; 25 ft</span></label>
+              <label class="qe-radio"><input type="radio" name="distance" value="medium"><span>25&ndash;50 ft</span></label>
+              <label class="qe-radio"><input type="radio" name="distance" value="long"><span>&gt; 50 ft</span></label>
+            </div>
+          </div>
+          <label class="qe-toggle">
+            <input type="checkbox" id="qe-outdoor">
+            <span>Installing outdoors (weatherproofing may apply)</span>
+          </label>
+          <label class="qe-toggle qe-toggle-rebate">
+            <input type="checkbox" id="qe-ladwp-rebate">
+            <span>Include up to $1,000 LADWP Residential EV Charger Rebate<small class="qe-toggle-sub">City of LA LADWP residential customers only (qualifying Level 2 charger &amp; install)</small></span>
+          </label>
+        </div>
+
+        <div class="qe-scope" data-for="panel-upgrade" hidden>
+          <div class="qe-field">
+            <label>Current Service Size</label>
+            <div class="qe-radio-group" role="radiogroup" aria-label="Current service size">
+              <label class="qe-radio"><input type="radio" name="service_size" value="100a"><span>100 Amp</span></label>
+              <label class="qe-radio"><input type="radio" name="service_size" value="200a"><span>Already 200 Amp</span></label>
+              <label class="qe-radio"><input type="radio" name="service_size" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+          <div class="qe-field">
+            <label>What&rsquo;s driving the upgrade?</label>
+            <div class="qe-radio-group" role="radiogroup" aria-label="What is driving the panel upgrade">
+              <label class="qe-radio"><input type="radio" name="reason" value="add-ev"><span>Adding EV charging</span></label>
+              <label class="qe-radio"><input type="radio" name="reason" value="more-circuits"><span>Need more circuits</span></label>
+              <label class="qe-radio"><input type="radio" name="reason" value="old-panel"><span>Old or failing panel</span></label>
+              <label class="qe-radio"><input type="radio" name="reason" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+          <p class="qe-hint">The $2,500&ndash;$4,500 range covers a like-for-like 200A replacement with permit and inspection. Relocating the panel or a new service mast is quoted separately.</p>
+        </div>
+
+        <div class="qe-scope" data-for="rewiring" hidden>
+          <div class="qe-field">
+            <label>Home Size</label>
+            <div class="qe-radio-group qe-radio-stack" role="radiogroup" aria-label="Home size">
+              <label class="qe-radio"><input type="radio" name="size" value="small"><span>Small &mdash; 1-2 BR, ~1,000 sq ft</span></label>
+              <label class="qe-radio"><input type="radio" name="size" value="medium"><span>Medium &mdash; 3 BR, ~1,500 sq ft</span></label>
+              <label class="qe-radio"><input type="radio" name="size" value="large"><span>Large &mdash; 4+ BR, 2,000+ sq ft</span></label>
+              <label class="qe-radio"><input type="radio" name="size" value="unsure"><span>Not sure</span></label>
+            </div>
+          </div>
+          <p class="qe-hint">Rewiring is quoted by home size, then confirmed on site. Knob-and-tube and aluminum branch wiring cost more once we see the runs.</p>
+        </div>
+
+        <div class="qe-scope" data-for="other" hidden>
+          <p class="qe-hint">Repairs, lighting, generators and smaller jobs vary too much for a range we can stand behind. Tell us what is going on in the next step and a licensed electrician will call you with a number.</p>
+        </div>
+
+        <div class="qe-live is-pending" id="qe-live" aria-live="polite">
+          <div class="qe-live-label" id="qe-live-label">Your estimated range</div>
+          <div class="qe-live-value" id="qe-live-value">Your range appears here</div>
+          <div class="qe-live-net" id="qe-live-net" hidden></div>
+          <div class="qe-live-note" id="qe-live-note">Pick your panel size &amp; run length above to unlock your instant range.</div>
+          <div id="qe-live-parts"></div>
+        </div>
+
+        <div class="form-error" id="qe-step-error" style="display:none; color:red; margin-top:8px;" role="alert"></div>
+
+        <div class="qe-nav">
+          <button type="button" class="btn btn-gold" data-qe="to-step-2">Get My Written Quote &rarr;</button>
+        </div>
+        <p class="qe-hint" style="margin-top:10px;">No obligation &middot; No spam &middot; Contact info only after you see your range.</p>
+      </div>
+
+      <div class="qe-step" data-step="2">
+        <h3 class="qe-step-title">Almost Done &mdash; Lock In Your Written Quote</h3>
+        <div class="qe-recap" id="qe-recap">EV Charger Installation</div>
+        <div class="qe-recap-price" id="qe-recap-price"></div>
+
+        <div class="cro-proof-bar">
+  <div class="cro-proof-copy"><strong>Prefer a faster photo quote? Text your panel</strong>Recent LA jobs: Winnetka 200A service release &amp; Glendale 60A Level 2 EV charger — permitted &amp; inspected.</div>
+  <a class="cro-sms-btn" href="sms:+18183025614?&amp;body=Hi%20AMY%20Electric,%20here%20is%20a%20photo%20of%20my%20electrical%20panel%20for%20a%20quote:"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Text Panel Photo</a>
+</div>
+<form id="quote-form" class="qe-form" action="/api/quote-lead" method="POST" aria-label="Quote request">
+          <input type="hidden" name="_timestamp" value="">
+          <input type="hidden" name="service" id="quote-service" value="ev-charger">
+          <input type="hidden" name="request_type" value="estimate">
+          <input type="hidden" name="estimate" id="quote-estimate" value="">
+          <input type="hidden" name="estimator_state" id="quote-state" value="">
+          <div style="display:none" aria-hidden="true">
+            <label for="quote-website">Website</label>
+            <input type="text" id="quote-website" name="website" tabindex="-1" aria-hidden="true" autocomplete="off">
+          </div>
+          <div class="qe-form-grid">
+            <div class="qe-input-wrap">
+              <label for="quote-name">Your Name</label>
+              <input type="text" id="quote-name" name="name" placeholder="e.g. Jordan Lee" required autocomplete="name" autocapitalize="words" maxlength="100">
+            </div>
+            <div class="qe-input-wrap">
+              <label for="quote-phone">Phone Number</label>
+              <input type="tel" id="quote-phone" name="phone" placeholder="(818) 555-0199" required autocomplete="tel" inputmode="tel" maxlength="25">
+            </div>
+            <div class="qe-input-wrap">
+              <label for="quote-email">Email Address</label>
+              <input type="email" id="quote-email" name="email" placeholder="you@example.com" required autocomplete="email" inputmode="email" maxlength="254">
+            </div>
+            <div class="qe-input-wrap">
+              <label for="quote-city">City or ZIP</label>
+              <input type="text" id="quote-city" name="city" placeholder="Sherman Oaks or 91403" required autocomplete="address-level2" autocapitalize="words" maxlength="100">
+            </div>
+          </div>
+          <details class="qe-details">
+            <summary>Add project details (optional)</summary>
+            <label class="sr-only" for="quote-message">Project details</label>
+            <textarea id="quote-message" name="message" rows="4" maxlength="5000" placeholder="Anything we should know — gate code, panel location, charger model, timing..."></textarea>
+          </details>
+          <button type="submit" class="btn btn-gold form-submit" style="width:100%; margin-top:14px;">Send Me My Written Quote &rarr;</button>
+          <div class="qe-trust-micro" aria-label="Quote guarantees">
+            <span><span class="qe-check" aria-hidden="true">&#10003;</span> Reviewed by Amram (C-10 #981578)</span>
+            <span><span class="qe-check" aria-hidden="true">&#10003;</span> No hidden fees or spam</span>
+            <span><span class="qe-check" aria-hidden="true">&#10003;</span> Reply in a few business hours</span>
+          </div>
+          <p class="form-note">Need it sooner? Call or text <a href="tel:18183025614">(818) 302-5614</a>.</p>
+          <div class="form-error" id="quote-form-error" style="display:none; color:red; margin-top:8px;" role="alert"></div>
+        </form>
+        <div class="form-success" id="quote-form-success" style="display:none;">
+          <strong>Got your quote request!</strong> Amram will review your specs and text/call shortly — usually within a few hours.
+        </div>
+
+        <div class="qe-nav">
+          <button type="button" class="btn btn-outline" data-qe="back-to-1">&larr; Edit Project Answers</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
