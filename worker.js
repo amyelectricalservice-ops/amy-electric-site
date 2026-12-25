@@ -459,9 +459,9 @@ function visitorCity(request) {
 // frontend. `city` must be a matchTargetCity() return value, never raw input.
 function injectGeo(html, city) {
   const config =
-    '<script>window.AMY_GEO=' +
+    '<script type="application/json" id="amy-geo">' +
     JSON.stringify({ city: city, matched: true, areas: GEO_TARGET_AREAS }) +
-    ';</script>';
+    '</script>';
   let out = html;
   const hi = out.indexOf('<header');
   if (hi !== -1) {
@@ -486,7 +486,7 @@ function resolveGeoCity(request) {
 function injectGeoCity(html, city) {
   if (typeof html !== 'string' || !html.includes('</body>')) return html;
   const tag =
-    '<script>window.AMY_GEO_CITY=' + JSON.stringify(city) + ';</script>';
+    '<script type="application/json" id="amy-geo-city">' + JSON.stringify(city) + '</script>';
   return html.replace('</body>', tag + '</body>');
 }
 
@@ -800,15 +800,8 @@ function analyticsSnippet(env) {
   if (gsc) out += `<meta name="google-site-verification" content="${gsc}">\n`;
 
   if (ga4 || ads) {
-    const primary = ga4 || ads;
-    out += '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
-      + "gtag('js',new Date());";
-    if (ga4) out += `gtag('config','${ga4}',{anonymize_ip:true});`;
-    if (ads) out += `gtag('config','${ads}');`;
-    out += `window.AMY_ANALYTICS={ga4:'${ga4}',adsId:'${ads}',adsLabel:'${label}'};`
-      + `(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${primary}';document.head.appendChild(s);}`
-      + `['pointerdown','keydown','touchstart','scroll'].forEach(function(e){window.addEventListener(e,l,{once:true,passive:true});});`
-      + `if(document.readyState==='complete'){setTimeout(l,2500);}else{window.addEventListener('load',function(){setTimeout(l,2500);},{once:true});}})();</script>\n`;
+    const cfg = { ga4: ga4 || '', adsId: ads || '', adsLabel: label || '' };
+    out += `<script type="application/json" id="amy-analytics">${JSON.stringify(cfg)}</script>\n`;
   }
   return out;
 }
