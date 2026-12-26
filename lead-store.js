@@ -253,7 +253,7 @@ export async function persistLead(env, lead) {
 /** Attach previously uploaded files to a lead (upload token authorises it). */
 export async function linkFiles(env, uploadToken, leadId, fileIds) {
   if (!env || !DB(env) || !uploadToken || !Array.isArray(fileIds) || !fileIds.length) return 0;
-  const ids = fileIds.filter((id) => typeof id === 'string' && /^file_[a-f0-9]{8,40}$/.test(id)).slice(0, 6);
+  const ids = fileIds.filter((id) => typeof id === 'string' && /^file_[a-f0-9]{8,40}$/.test(id)).slice(0, 5);
   if (!ids.length) return 0;
   let linked = 0;
   for (const id of ids) {

@@ -11,7 +11,7 @@
  * Persistence failures never change the visitor's response.
  */
 
-import { handleContact } from './contact-handler.js';
+import { handleContact, parseEstimate } from './contact-handler.js';
 import { buildLead, persistLead, linkFiles, recordEvent, markCrm } from './lead-store.js';
 import { syncLeadToHubSpot, syncLeadToWebhook, aiQualify } from './crm-handler.js';
 import { syncLeadToEspo, espocrmConfigured } from './crm-espocrm.js';
@@ -62,9 +62,12 @@ export async function handleContactEnriched(request, env, waitUntil) {
   }
 
   const ids = raw ? fileIds(raw) : [];
-  const extra = ids.length
-    ? { lines: [`Attachments: ${ids.length} photo/plan file(s) — open the lead desk to download.`] }
-    : null;
+  const extra = {
+    lines: ids.length
+      ? [`Attachments: ${ids.length} photo/plan file(s) — open the lead desk to download.`]
+      : [],
+    turnstile_ok: false,
+  };
 
   const response = await handleContact(request, env, waitUntil, extra);
   if (!response || !response.ok || !raw) return response;
@@ -77,6 +80,8 @@ export async function handleContactEnriched(request, env, waitUntil) {
   }
 
   const meta = attribution(raw, request);
+  meta.turnstile_ok = Boolean(extra.turnstile_ok);
+  const sanitizedEstimate = parseEstimate(str(raw.estimate).slice(0, 2000));
   const task = (async () => {
     try {
       const lead = await buildLead({
@@ -87,9 +92,9 @@ export async function handleContactEnriched(request, env, waitUntil) {
         city: str(raw.city).slice(0, 100),
         message: str(raw.message).slice(0, 5000),
         request_type: str(raw.request_type).slice(0, 50),
-        estimate: str(raw.estimate).slice(0, 2000),
+        estimate: sanitizedEstimate,
         hasFiles: ids.length > 0,
-        hasEstimate: Boolean(str(raw.estimate)),
+        hasEstimate: Boolean(sanitizedEstimate),
       }, meta);
 
       // Optional Workers AI re-scoring (env.AI_QUALIFY = '1').

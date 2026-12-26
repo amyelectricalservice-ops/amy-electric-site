@@ -56,13 +56,18 @@ BUSINESS = {
         "itemListElement": [
             {
                 "@type": "Offer",
-                "itemOffered": {"@type": "Service", "name": "Level 2 EV Charger Installation"},
-                "priceSpecification": {"@type": "PriceSpecification", "price": "750.00", "priceCurrency": "USD", "description": "Starting price for standard installation"}
+                "itemOffered": {"@type": "Service", "name": "NEMA 14-50 EV Outlet Installation"},
+                "priceSpecification": {"@type": "PriceSpecification", "price": "350.00", "priceCurrency": "USD", "description": "Starting price for NEMA 14-50 outlet installation ($350–$600 typical, permit separate)"}
+            },
+            {
+                "@type": "Offer",
+                "itemOffered": {"@type": "Service", "name": "Level 2 EV Charger Installation (Hardwired / Tesla Wall Connector)"},
+                "priceSpecification": {"@type": "PriceSpecification", "price": "500.00", "priceCurrency": "USD", "description": "Starting price for standard installation ($500–$1,200 typical)"}
             },
             {
                 "@type": "Offer",
                 "itemOffered": {"@type": "Service", "name": "200 Amp Electrical Panel Upgrade"},
-                "priceSpecification": {"@type": "PriceSpecification", "price": "1500.00", "priceCurrency": "USD", "description": "Starting price including permit coordination"}
+                "priceSpecification": {"@type": "PriceSpecification", "price": "2500.00", "priceCurrency": "USD", "description": "Starting price including permits and inspection ($2,500–$4,500 typical)"}
             }
         ]
     },
@@ -103,7 +108,7 @@ CITIES = [
     {"slug": "santa-monica",      "name": "Santa Monica",      "utility": "Southern California Edison", "county": "Los Angeles"},
     {"slug": "van-nuys",          "name": "Van Nuys",          "utility": "LADWP",                    "county": "Los Angeles"},
     {"slug": "woodland-hills",    "name": "Woodland Hills",    "utility": "LADWP",                    "county": "Los Angeles"},
-    {"slug": "calabasas",         "name": "Calabasas",         "utility": "LADWP",                    "county": "Los Angeles"},
+    {"slug": "calabasas",         "name": "Calabasas",         "utility": "Southern California Edison", "county": "Los Angeles"},
     {"slug": "culver-city",       "name": "Culver City",       "utility": "Southern California Edison", "county": "Los Angeles"},
 ]
 

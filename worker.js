@@ -44,8 +44,7 @@ const oidcDiscovery = (clientId) => ({
   "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post"],
   "claims_supported": ["sub", "iss", "aud", "exp", "iat", "name", "email"],
   "service_documentation": "https://developers.cloudflare.com/cloudflare-one/identity/",
-  "op_policy_uri": "https://amyelectric.com/privacy-policy.html",
-  "op_tos_uri": "https://amyelectric.com/terms-of-service.html"
+  "op_policy_uri": "https://amyelectric.com/privacy-policy"
 });
 
 function decodeMarkdownEntities(s) {
@@ -151,7 +150,195 @@ function htmlToMarkdown(html, pageUrl) {
   return out;
 }
 
+const A2A_MAX_TASKS = 200;
+const A2A_TASK_TTL_MS = 30 * 60 * 1000;
 const a2aTasks = new Map();
+
+function a2aSetTask(key, task) {
+  const cutoff = Date.now() - A2A_TASK_TTL_MS;
+  for (const [k, v] of a2aTasks) {
+    const ts = Date.parse(v && v.status && v.status.timestamp);
+    if (Number.isFinite(ts) && ts < cutoff) a2aTasks.delete(k);
+  }
+  while (a2aTasks.size >= A2A_MAX_TASKS) {
+    const oldest = a2aTasks.keys().next().value;
+    if (oldest === undefined) break;
+    a2aTasks.delete(oldest);
+  }
+  a2aTasks.set(key, task);
+}
+
+const MCP_TOOLS = [
+  {
+    name: 'get_business_info',
+    description: 'Get AMY Electric business information, hours, license, EVITP certification, and service area',
+    inputSchema: { type: 'object', properties: {}, required: [] }
+  },
+  {
+    name: 'get_services',
+    description: 'List available electrical services and canonical pricing ranges offered by AMY Electric',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        category: {
+          type: 'string',
+          enum: ['residential', 'commercial', 'ev', 'panel', 'all'],
+          description: 'Filter services by category'
+        }
+      },
+      required: []
+    }
+  },
+  {
+    name: 'get_contact_info',
+    description: 'Get contact details for AMY Electric',
+    inputSchema: { type: 'object', properties: {}, required: [] }
+  }
+];
+
+function mcpRpcResponse(id, payload, status = 200) {
+  return new Response(JSON.stringify({ jsonrpc: '2.0', id: id === undefined ? null : id, ...payload }), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'Access-Control-Allow-Origin': '*'
+    }
+  });
+}
+
+function mcpCallTool(name, args = {}) {
+  if (name === 'get_business_info') {
+    return {
+      name: 'AMY Electric',
+      founded: 2012,
+      license: 'C-10 #981578',
+      evitp: '#4051604',
+      phone: '(818) 302-5614',
+      email: 'info@amyelectric.com',
+      website: 'https://amyelectric.com',
+      serviceArea: 'Greater Los Angeles',
+      ratingValue: 4.9,
+      reviewCount: 87,
+      hours: {
+        monday: '7:00 AM - 6:00 PM',
+        tuesday: '7:00 AM - 6:00 PM',
+        wednesday: '7:00 AM - 6:00 PM',
+        thursday: '7:00 AM - 6:00 PM',
+        friday: '7:00 AM - 6:00 PM',
+        saturday: '8:00 AM - 4:00 PM',
+        sunday: 'Closed'
+      }
+    };
+  }
+  if (name === 'get_services') {
+    const services = {
+      residential: [
+        { name: 'Whole-Home Rewiring', priceRange: '$8,000-$18,000' },
+        { name: 'Generator Transfer Switch', priceRange: '$400-$1,500' },
+        { name: 'Electrical Troubleshooting & Repair', priceRange: '$150-$350' },
+        { name: 'Ceiling Fan Installation', priceRange: 'Quoted on site' },
+        { name: 'Smoke & CO Detector Installation', priceRange: 'Quoted on site' }
+      ],
+      commercial: [
+        { name: 'Commercial Electrical Services', priceRange: 'Custom quote' },
+        { name: 'Commercial EV Charging & Fleet', priceRange: 'Custom quote' },
+        { name: 'Tenant Improvement Electrical', priceRange: 'Custom quote' }
+      ],
+      ev: [
+        { name: 'NEMA 14-50 EV Outlet', priceRange: '$350-$600' },
+        { name: 'Hardwired EV Charger Installation', priceRange: '$500-$1,200' },
+        { name: 'Tesla Wall Connector Installation', priceRange: '$500-$1,200' }
+      ],
+      panel: [
+        { name: 'Panel Upgrade 100A to 200A', priceRange: '$2,500-$4,500' },
+        { name: 'Panel Upgrade 200A to 400A', priceRange: 'Custom quote' },
+        { name: 'Sub-Panel Installation', priceRange: 'Custom quote' }
+      ]
+    };
+    const category = typeof args.category === 'string' ? args.category.toLowerCase() : 'all';
+    if (category === 'all') return services;
+    return services[category] ? { [category]: services[category] } : null;
+  }
+  if (name === 'get_contact_info') {
+    return {
+      phone: '(818) 302-5614',
+      phoneLink: 'tel:18183025614',
+      email: 'info@amyelectric.com',
+      website: 'https://amyelectric.com',
+      estimateUrl: 'https://amyelectric.com/get-quote',
+      serviceArea: 'Greater Los Angeles',
+      responseTime: 'Same-day response'
+    };
+  }
+  return undefined;
+}
+
+async function mcpHandler(request) {
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': '*',
+        'Access-Control-Allow-Methods': 'POST, OPTIONS',
+        'Access-Control-Allow-Headers': 'Content-Type, Accept'
+      }
+    });
+  }
+  if (request.method !== 'POST') {
+    return new Response(JSON.stringify({ error: 'Use POST with a JSON-RPC 2.0 body. Server card: /.well-known/mcp/server-card.json' }), {
+      status: 405,
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Allow': 'POST, OPTIONS',
+        'Access-Control-Allow-Origin': '*'
+      }
+    });
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return mcpRpcResponse(null, { error: { code: -32700, message: 'Parse error: invalid JSON' } });
+  }
+  if (!body || body.jsonrpc !== '2.0' || typeof body.method !== 'string') {
+    return mcpRpcResponse(body && body.id, { error: { code: -32600, message: 'Invalid Request' } });
+  }
+  const id = body.id === undefined ? null : body.id;
+  if (body.method === 'notifications/initialized') {
+    return new Response(null, { status: 202, headers: { 'Access-Control-Allow-Origin': '*' } });
+  }
+  if (body.method === 'ping') {
+    return mcpRpcResponse(id, { result: {} });
+  }
+  if (body.method === 'initialize') {
+    return mcpRpcResponse(id, {
+      result: {
+        protocolVersion: '2025-03-26',
+        capabilities: { tools: {} },
+        serverInfo: { name: 'amy-electric', version: '1.0.0' }
+      }
+    });
+  }
+  if (body.method === 'tools/list') {
+    return mcpRpcResponse(id, { result: { tools: MCP_TOOLS } });
+  }
+  if (body.method === 'tools/call') {
+    const toolName = body.params && body.params.name;
+    const args = (body.params && body.params.arguments) || {};
+    const out = mcpCallTool(toolName, args);
+    if (out === undefined) {
+      return mcpRpcResponse(id, { error: { code: -32602, message: `Unknown tool: ${String(toolName || '')}` } });
+    }
+    if (out === null) {
+      return mcpRpcResponse(id, { error: { code: -32602, message: 'Invalid tool category argument' } });
+    }
+    return mcpRpcResponse(id, {
+      result: { content: [{ type: 'text', text: JSON.stringify(out, null, 2) }] }
+    });
+  }
+  return mcpRpcResponse(id, { error: { code: -32601, message: 'Method not found' } });
+}
 
 function a2aAgentCard() {
   return {
@@ -263,7 +450,7 @@ async function a2aHandler(request) {
     }
     if (!task) {
       task = a2aTaskNew(text);
-      a2aTasks.set(task.contextId, task);
+      a2aSetTask(task.contextId, task);
     } else {
       task.history.push({ messageId: task.id + '-u' + task.history.length, role: 'user', parts: [{ kind: 'text', text }] });
     }
@@ -282,7 +469,7 @@ async function a2aHandler(request) {
       : '';
     if (!text.trim()) return a2aRpcError(id, -32602, 'Invalid params: message.parts with text content required');
     const task = a2aTaskNew(text);
-    a2aTasks.set(task.contextId, task);
+    a2aSetTask(task.contextId, task);
     const answer = a2aAnswer(text) || 'Tell me the service you need and your city, or call (818) 302-5614 for an immediate quote.';
     const working = { jsonrpc: '2.0', id, result: { ...task, status: { state: 'working', timestamp: new Date().toISOString() } } };
     const done = { jsonrpc: '2.0', id, result: a2aComplete(task, answer) };
@@ -485,7 +672,7 @@ function resolveGeoCity(request) {
 function injectGeoCity(html, city) {
   if (typeof html !== 'string' || !html.includes('</body>')) return html;
   const tag =
-    '<script>window.AMY_GEO_CITY=' + JSON.stringify(city) + ';</script>';
+    '<script>window.AMY_GEO_CITY=' + JSON.stringify(city).replace(/</g, '\\u003c') + ';</script>';
   return html.replace('</body>', tag + '</body>');
 }
 
@@ -1035,7 +1222,6 @@ export default {
         const page = typeof ev.page === 'string' ? ev.page.slice(0, 200) : '';
         console.log(JSON.stringify({
           type: 'conversion_event', event: name, label, page,
-          ip: request.headers.get('CF-Connecting-IP') || '',
           time: new Date().toISOString(),
         }));
       } catch {
@@ -1090,7 +1276,7 @@ export default {
             "type": "skill-md",
             "description": "Interact with AMY Electric for electrical services, estimates, and business information in Greater Los Angeles",
             "url": "/.well-known/agent-skills/SKILL.md",
-            "digest": "sha256:2bd5819ac20ede6f5e4c34325e56c77b310cf181f63d54c732603ba5ce03e420"
+            "digest": "sha256:90545bc0434db8bcde4bb09b681c98e15ada81130427e3ab00b513f1b72cf51c"
           }
         ]
       };
@@ -1113,15 +1299,15 @@ export default {
         "capabilities": {
           "tools": [
             {
-              "name": "getBusinessInfo",
-              "description": "Get AMY Electric business information, hours, and service area"
+              "name": "get_business_info",
+              "description": "Get AMY Electric business information, hours, license, EVITP certification, and service area"
             },
             {
-              "name": "getServices",
-              "description": "List available electrical services offered by AMY Electric"
+              "name": "get_services",
+              "description": "List available electrical services and canonical pricing ranges offered by AMY Electric"
             },
             {
-              "name": "getContactInfo",
+              "name": "get_contact_info",
               "description": "Get contact details for AMY Electric"
             }
           ],
@@ -1158,6 +1344,10 @@ export default {
       return new Response(JSON.stringify(a2aAgentCard(), null, 2), {
         headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
       });
+    }
+
+    if (url.pathname === '/mcp') {
+      return mcpHandler(request);
     }
 
     if (url.pathname === '/a2a') {
@@ -1213,31 +1403,6 @@ export default {
 
     const accept = request.headers.get('Accept') || '';
     if (accept.includes('text/markdown')) {
-      const markdownPaths = {
-        '/': '/markdown/home.md',
-        '/index.html': '/markdown/home.md',
-        '/about.html': '/markdown/about.md',
-        '/services.html': '/markdown/services.md',
-        '/contact.html': '/markdown/contact.md'
-      };
-
-      const mdPath = markdownPaths[url.pathname];
-      if (mdPath) {
-        const mdResponse = await env.ASSETS.fetch(new Request(
-          new URL(mdPath, request.url).toString(),
-          request
-        ));
-        if (mdResponse.ok) {
-          return new Response(mdResponse.body, {
-            headers: {
-              'Content-Type': 'text/markdown; charset=utf-8',
-              'Cache-Control': 'public, max-age=3600',
-              'Vary': 'Accept'
-            }
-          });
-        }
-      }
-
       // Markdown for Agents output layout (frontmatter, body, JSON-LD block).
       const htmlResponse = await env.ASSETS.fetch(new Request(
         url.toString(),
@@ -1279,10 +1444,11 @@ export default {
       const headers = new Headers(response.headers);
       headers.append('Link', '</llms.txt>; rel="ai-context"');
       headers.append('Link', '</llms-full.txt>; rel="ai-description"');
-      headers.append('Link', '</.well-known/mcp/server-card.json>; rel="service-desc"');
+      headers.append('Link', '</openapi.json>; rel="service-desc"');
+      headers.append('Link', '</api/docs>; rel="service-doc"');
+      headers.append('Link', '</.well-known/api-catalog>; rel="api-catalog"');
+      headers.append('Link', '</.well-known/mcp/server-card.json>; rel="describedby"');
       headers.append('Link', '</.well-known/openid-configuration>; rel="describedby"');
-      headers.append('Link', '</.well-known/http-message-signatures-directory>; rel="api-catalog"');
-      headers.append('Link', '</robots.txt>; rel="service-doc"');
       headers.append('Link', '</css/style.min.css>; rel=preload; as=style');
       headers.append('Link', '</img/hero-electrician-560x420.webp>; rel=preload; as=image; fetchpriority=high; media="(min-width: 481px)"');
       headers.append('Link', '</img/hero-electrician-400.webp>; rel=preload; as=image; fetchpriority=high; media="(max-width: 480px)"');

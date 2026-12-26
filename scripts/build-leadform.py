@@ -23,7 +23,8 @@ CSS_SRC = ["css/lead-form.css", "css/lead-form-part2.css"]
 JS_OUT = "js/lead-estimator.js"
 JS_MIN = "js/lead-estimator.min.js"
 CSS_OUT = "css/lead-form.min.css"
-JS_BUDGET = 24 * 1024
+# Raised from 24 KiB to 26 KiB for headroom after /get-quote confirmation UX fixes.
+JS_BUDGET = 26 * 1024
 CSS_BUDGET = 14 * 1024
 
 

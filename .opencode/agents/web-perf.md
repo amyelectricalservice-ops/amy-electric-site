@@ -24,8 +24,9 @@ contractor (C-10 #981578, EVITP #4051604) serving Greater Los Angeles from
 1. Prefer repo evidence over skill prose: `worker.js` caching, `_headers`,
    `css/src/` + built `style.min.css`, `js/src/` + built `site.min.js`,
    `scripts/build-css.py` / `build-js.py`, image variants in `img/gallery/`.
-2. Never hand-edit built files (`css/style.min.css`, `js/site.min.js`,
-   `js/estimator.min.js`, `js/vendor/**`) — edit sources and rebuild.
+2. Never hand-edit built files (`css/style.min.css`, `css/lead-form.min.css`,
+   `js/site.min.js`, `js/estimator.min.js`, `js/lead-estimator.js`,
+   `js/lead-estimator.min.js`, `js/vendor/**`) — edit sources and rebuild.
 3. Known gotchas (from `AGENTS.md`): Rocket Loader stays OFF; flatpickr
    booking widget and estimate engine depend on script order; `js/webmcp.js`
    loads conditionally (never `defer`); HTML cache `max-age=300` is
@@ -56,9 +57,12 @@ contractor (C-10 #981578, EVITP #4051604) serving Greater Los Angeles from
 ## If you change the site
 
 Only when asked. Then run the pre-push gate in order:
-`python3 scripts/schema-tool.py validate` → `python3 scripts/audit-price-drift.py`
-→ `python3 scripts/audit-site.py` → `node --test scripts/test-*.mjs` (if JS
-touched) → rebuild CSS/JS + `git diff --exit-code` → `wrangler deploy --dry-run`.
+`python3 scripts/schema-tool.py validate` → `python3 scripts/audit-site.py`
+→ `python3 scripts/audit-skills.py` → `python3 scripts/sync-nav.py --check`
+→ `node --test scripts/test-*.mjs` → `bash scripts/lint.sh` → rebuild
+CSS/JS/estimator/leadform + `git diff --exit-code` →
+`python3 scripts/audit-price-drift.py` →
+`WRANGLER_SEND_METRICS=false npx wrangler deploy --dry-run </dev/null`.
 Do not push; the owner does.
 
 ## Report back

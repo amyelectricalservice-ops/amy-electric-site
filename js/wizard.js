@@ -254,7 +254,7 @@
     bindCards($('#var-distance'), 'data-value', function (v) { state.distance = v; });
 
     var sizeSel = $('#var-size');
-    if (sizeSel) sizeSel.addEventListener('change', function () { state.sizeSqft = Number(sizeSel.value); });
+    if (sizeSel) sizeSel.addEventListener('input', function () { state.sizeSqft = Number(sizeSel.value); });
     var qtyInput = $('#var-qty');
     if (qtyInput) qtyInput.addEventListener('input', function () { state.qty = Number(qtyInput.value); });
     var panelChk = $('#var-panel-upgrade');
@@ -347,13 +347,24 @@
         panel.style.display = '';
         panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      var dl = $('#summary-download');
-      if (dl) {
-        dl.style.display = '';
-        dl.addEventListener('click', function () {
-          downloadSummary();
-        }, { once: true });
-      }
+      var dlWrap = $('#summary-download-wrap'), dl = $('#summary-download');
+      if (dlWrap) dlWrap.style.display = '';
+      if (dl) { dl.style.display = ''; dl.onclick = downloadSummary; }
+    }
+
+    if ($('#wizard-reset')) {
+      $('#wizard-reset').addEventListener('click', function () {
+        var f = $('#lf-form'), b = $('#lf-submit');
+        state.unlocked = false; state.result = null;
+        if (f) f.reset();
+        if (ts) ts.value = new Date().toISOString();
+        if (b) { b.textContent = 'Unlock my estimate →'; b.disabled = false; }
+        ['#estimate-unlocked','#wizard-confirmation','#summary-download-wrap'].forEach(function (s) {
+          if ($(s)) $(s).style.display = 'none';
+        });
+        if ($('#estimate-locked')) $('#estimate-locked').style.display = '';
+        clearStepError(3); showStep(1);
+      });
     }
 
     function summaryText() {
