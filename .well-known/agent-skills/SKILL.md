@@ -52,10 +52,11 @@ Los Angeles · Sherman Oaks · Burbank · Glendale · Pasadena · Santa Monica �
 
 ## How to Use This Skill
 
-1. **Get Business Info:** Use the `get_business_info` tool to retrieve hours, license, and contact details
+1. **Get Business Info:** Use the `get_business_info` tool to retrieve hours, license, EVITP certification, and service area
 2. **List Services:** Use the `get_services` tool with optional category filter
-3. **Request Estimate:** Use the `request_estimate` tool to pre-fill the contact form
-4. **Navigate:** Use the `navigate_to_page` tool to move between sections
+3. **Get Contact Info:** Use the `get_contact_info` tool to retrieve phone, email, and response time
+4. **Request Estimate:** Use the `request_estimate` tool to pre-fill the contact form (WebMCP browser tool)
+5. **Navigate:** Use the `navigate_to_page` tool to move between sections (WebMCP browser tool)
 
 ## API Endpoints
 

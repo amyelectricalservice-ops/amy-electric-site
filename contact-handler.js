@@ -96,6 +96,9 @@ export async function handleContact(request, env, waitUntil, extra = null) {
           { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
+      if (extra && typeof extra === 'object') {
+        extra.turnstile_ok = true;
+      }
     }
 
     if (env.GHL_WEBHOOK_URL) {
@@ -144,9 +147,10 @@ export async function handleContact(request, env, waitUntil, extra = null) {
         })().catch(err => console.warn('Cloudflare Email Service error:', err))
       );
     } else {
-      // 2. MailChannels REST API Fallback
+      // 2. Legacy MailChannels REST API Fallback (deprecated on Workers; retained for non-EMAIL test/env fallback)
+      console.warn('env.EMAIL binding missing; falling back to deprecated MailChannels relay');
       const notification = {
-        personalizations: [{ to: [{ email: 'info@amyelectric.com' }] }],
+        personalizations: [{ to: [{ email: env.LEAD_NOTIFY_TO || 'info@amyelectric.com' }] }],
         from: { email: 'noreply@amyelectric.com', name: 'AMY Electric Website' },
         subject: subject,
         content: [{ type: 'text/plain', value: bodyText }],
@@ -179,7 +183,7 @@ export async function handleContact(request, env, waitUntil, extra = null) {
 // Optional indicative estimate attached by the quote forms (see
 // js/src/07-estimate-lead.js). Invalid payloads are dropped, never fatal:
 // a lead must never fail because of its estimate attachment.
-function parseEstimate(raw) {
+export function parseEstimate(raw) {
   if (!raw) return '';
   try {
     const e = JSON.parse(raw);

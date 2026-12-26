@@ -7,15 +7,15 @@
   "capabilities": {
     "tools": [
       {
-        "name": "getBusinessInfo",
-        "description": "Get AMY Electric business information, hours, and service area"
+        "name": "get_business_info",
+        "description": "Get AMY Electric business information, hours, license, EVITP certification, and service area"
       },
       {
-        "name": "getServices",
-        "description": "List available electrical services offered by AMY Electric"
+        "name": "get_services",
+        "description": "List available electrical services and canonical pricing ranges offered by AMY Electric"
       },
       {
-        "name": "getContactInfo",
+        "name": "get_contact_info",
         "description": "Get contact details for AMY Electric"
       }
     ],

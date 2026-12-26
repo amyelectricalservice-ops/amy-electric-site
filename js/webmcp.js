@@ -28,6 +28,7 @@
       const info = {
         name: 'AMY Electric',
         license: 'C-10 #981578',
+        evitp: '#4051604',
         phone: '(818) 302-5614',
         email: 'info@amyelectric.com',
         serviceArea: 'Greater Los Angeles',
@@ -45,7 +46,7 @@
         content: [{ type: 'text', text: JSON.stringify(info, null, 2) }]
       };
     }
-  });
+  }, { signal: ABORT_CONTROLLER.signal });
 
   // Tool: Get Services List
   navigator.modelContext.registerTool({
@@ -99,7 +100,7 @@
         content: [{ type: 'text', text: JSON.stringify(result, null, 2) }]
       };
     }
-  });
+  }, { signal: ABORT_CONTROLLER.signal });
 
   // Tool: Get Contact Information
   navigator.modelContext.registerTool({
@@ -123,7 +124,7 @@
         content: [{ type: 'text', text: JSON.stringify(contact, null, 2) }]
       };
     }
-  });
+  }, { signal: ABORT_CONTROLLER.signal });
 
   // Tool: Navigate to Page
   navigator.modelContext.registerTool({
@@ -145,10 +146,10 @@
         home: '/',
         services: '/#services',
         cities: '/#cities',
-        about: '/about.html',
+        about: '/about',
         contact: '/#contact',
-        gallery: '/gallery.html',
-        testimonials: '/testimonials.html'
+        gallery: '/gallery',
+        testimonials: '/reviews'
       };
 
       const url = pages[page];
@@ -162,7 +163,7 @@
         content: [{ type: 'text', text: `Unknown page: ${page}` }]
       };
     }
-  });
+  }, { signal: ABORT_CONTROLLER.signal });
 
   // Tool: Get Service Areas
   navigator.modelContext.registerTool({
@@ -207,7 +208,7 @@
         content: [{ type: 'text', text: JSON.stringify(result, null, 2) }]
       };
     }
-  });
+  }, { signal: ABORT_CONTROLLER.signal });
 
   // Tool: Request Estimate
   navigator.modelContext.registerTool({
@@ -254,7 +255,7 @@
         }]
       };
     }
-  });
+  }, { signal: ABORT_CONTROLLER.signal });
 
   // Cleanup function for when tools are no longer needed
   window.unregisterWebMCPTools = () => {

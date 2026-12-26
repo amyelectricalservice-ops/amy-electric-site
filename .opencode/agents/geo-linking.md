@@ -1,7 +1,7 @@
 ---
 description: >-
   AMY Electric geo service page linking agent. Manages internal linking
-  between 64 geo service pages (ev-charger, panel-upgrade, whole-home-rewiring
+  between 66 geo service pages (ev-charger, panel-upgrade, whole-home-rewiring
   × city) and their corresponding city pages. Handles breadcrumb city links,
   contextual in-body links, and link audit. Use for any geo service page
   linking task. Uses `seo-programmatic` for template safeguards and
@@ -22,10 +22,10 @@ Angeles from `amyelectric.com`.
 
 ## Context
 
-The site has 64 geo service pages:
+The site has 66 geo service pages:
 - 24 EV charger installation pages (`ev-charger-installation-{city}.html`)
-- 24 panel upgrade pages (`panel-upgrade-{city}.html`)
-- 16 whole-home rewiring pages (`whole-home-rewiring-{city}.html`)
+- 25 panel upgrade pages (`panel-upgrade-{city}.html`)
+- 17 whole-home rewiring pages (`whole-home-rewiring-{city}.html`)
 
 These pages target local transactional queries like "ev charger installation
 van nuys" (36 impr, pos 16.2). The clusters analysis identified "link
@@ -46,7 +46,7 @@ city pages only linked to them via template cards.
 
 ### 1. Audit link coverage
 When asked to audit:
-1. List all 64 geo service pages.
+1. List all 66 geo service pages.
 2. For each, check if it links to its corresponding city page (`city-{slug}`).
 3. Report: how many have breadcrumb links, how many have card-grid links,
    how many have neither.
@@ -92,8 +92,8 @@ Breadcrumb: `<a href="index">Home</a> › <a href="city-los-angeles">Service Are
 |---|---|
 | `scripts/generate-city-pages.py` | City page generator (links city → geo) |
 | `ev-charger-installation-*.html` | 24 EV geo pages |
-| `panel-upgrade-*.html` | 24 panel geo pages |
-| `whole-home-rewiring-*.html` | 16 rewiring geo pages |
+| `panel-upgrade-*.html` | 25 panel geo pages |
+| `whole-home-rewiring-*.html` | 17 rewiring geo pages |
 | `city-*.html` | 112 city pages |
 
 ## Hard rules

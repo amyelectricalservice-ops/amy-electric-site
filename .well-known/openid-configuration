@@ -1,8 +1,8 @@
 {
   "issuer": "https://amyelectric.com",
-  "authorization_endpoint": "https://amyelectric.cloudflareaccess.com/cdn-cgi/access/sso/oidc/PLACEHOLDER_CLIENT_ID/authorize",
-  "token_endpoint": "https://amyelectric.cloudflareaccess.com/cdn-cgi/access/sso/oidc/PLACEHOLDER_CLIENT_ID/token",
-  "jwks_uri": "https://amyelectric.cloudflareaccess.com/cdn-cgi/access/sso/oidc/PLACEHOLDER_CLIENT_ID/jwks",
+  "authorization_endpoint": "https://amyelectric.cloudflareaccess.com/cdn-cgi/access/sso/oidc/not-configured/authorize",
+  "token_endpoint": "https://amyelectric.cloudflareaccess.com/cdn-cgi/access/sso/oidc/not-configured/token",
+  "jwks_uri": "https://amyelectric.cloudflareaccess.com/cdn-cgi/access/sso/oidc/not-configured/jwks",
   "response_types_supported": [
     "code",
     "id_token",
@@ -37,6 +37,5 @@
     "email"
   ],
   "service_documentation": "https://developers.cloudflare.com/cloudflare-one/identity/",
-  "op_policy_uri": "https://amyelectric.com/privacy-policy.html",
-  "op_tos_uri": "https://amyelectric.com/terms-of-service.html"
+  "op_policy_uri": "https://amyelectric.com/privacy-policy"
 }

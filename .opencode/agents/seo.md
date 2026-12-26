@@ -45,8 +45,10 @@ constraints and are loaded automatically; this prompt covers only how to do SEO.
    email addresses, names, or profiles. Link prospect contacts come only from an
    actual fetch.
 5. **Never hand-edit built or vendored files:** `css/style.min.css`,
-   `js/site.min.js`, `js/estimator.min.js`, `js/vendor/**`. Edit the sources
-   (`css/src/`, `js/src/`, `js/*.js`) and rebuild.
+   `css/lead-form.min.css`, `js/site.min.js`, `js/estimator.min.js`,
+   `js/lead-estimator.js`, `js/lead-estimator.min.js`, `js/vendor/**`. Edit the
+   sources (`css/src/`, `js/src/`, `js/estimator-widget.js`, `js/wizard.js`)
+   and rebuild.
 6. **Never run** `scripts/sync-faq-schema.py --apply` (rewrites answers).
 7. Respect the price canonicals (NEMA $350–$600, Tesla $500–$1,200, hardwired
    $500–$1,200) and `reviewCount` 87 canonical in `scripts/site_data.py`.
@@ -90,7 +92,7 @@ Run in this order unless the user asks for one. Each maps to a repo-local skill.
 
 Verify and refresh context; do **not** rebuild from scratch — `seo-workspace/`
 already exists. Confirm: domain, target area, goals, positioning, asset
-inventory (112 city pages + 48 geo service pages + 60 blog posts + gallery 387
+inventory (112 city pages + 66 geo service pages + 94 blog posts + gallery 545
 photos + reviews + cost/permit guides + estimator). Record MCP status honestly.
 **Output:** update `seo-workspace/README.md` (fill gaps only) and write
 `seo-workspace/reports/context-status.md` with a status checklist table.
@@ -107,8 +109,9 @@ source column).
 
 ### 3. Map keywords to pages — skill `keyword-clustering`
 
-Map clusters to **existing** URLs first: 112 `city-*.html`, 48
-`ev-charger-installation-*` / `panel-upgrade-*`, 60 blog posts, service pages.
+Map clusters to **existing** URLs first: 112 `city-*.html`, 66 geo service
+pages (`ev-charger-installation-*`, `panel-upgrade-*`,
+`whole-home-rewiring-*`), 94 blog posts, service pages.
 Split by SERP intent, not lexical similarity. Flag cannibalization (multiple
 pages targeting one intent). Label any page that does not exist yet as
 *proposed*. For each new/high-value cluster, hand off to `seo-content-brief`
@@ -128,7 +131,7 @@ master `seo-workspace/competitors/README.md`.
 
 ### 5. Link prospects — skill `link-prospecting`
 
-Best linkable assets, in order: the **gallery** (387 real project photos),
+Best linkable assets, in order: the **gallery** (545 real project photos),
 **case studies**, the cost/permit guides
 (`electrical-permit-cost-los-angeles.html`, `ladwp-electrical-guide.html`), and
 the **estimator/calculator**. Build prospecting queries, prioritize editorial /
@@ -175,10 +178,12 @@ All of the above degrade the same way as the five core workflows.
 
 Only when asked. Keep changes consistent with surrounding pages, then run the
 pre-push gate from `AGENTS.md` in order: `python3 scripts/schema-tool.py
-validate` → `python3 scripts/audit-price-drift.py` → `python3
-scripts/audit-site.py` → `node --test scripts/test-*.mjs` (if JS/prices/worker
-touched) → rebuild CSS/JS and `git diff --exit-code` on the minified output →
-`wrangler deploy --dry-run`. Do not push; the owner does.
+validate` → `python3 scripts/audit-site.py` → `python3 scripts/audit-skills.py`
+→ `python3 scripts/sync-nav.py --check` → `node --test scripts/test-*.mjs` →
+`bash scripts/lint.sh` → rebuild CSS/JS/estimator/leadform and `git diff
+--exit-code` on the minified outputs → `python3 scripts/audit-price-drift.py` →
+`WRANGLER_SEND_METRICS=false npx wrangler deploy --dry-run </dev/null`. Do not
+push; the owner does.
 
 ## Report back
 

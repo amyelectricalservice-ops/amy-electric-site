@@ -15,10 +15,15 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 let src = readFileSync(join(root, 'contact-handler.js'), 'utf8');
-src = src.replace(
-  'export async function handleContact',
-  'const handleContact = async function handleContact'
-);
+src = src
+  .replace(
+    'export async function handleContact',
+    'const handleContact = async function handleContact'
+  )
+  .replace(
+    'export function parseEstimate',
+    'function parseEstimate'
+  );
 src += '\nthis.__C = { handleContact };';
 
 const calls = [];

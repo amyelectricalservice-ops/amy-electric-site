@@ -28,16 +28,16 @@ All future agents working on this repository MUST enforce the following standard
 - **Utility & Rebate Accuracy:** Distinguish between **LADWP** (City of LA — Sherman Oaks, Van Nuys, Winnetka, Studio City) and local municipal/SCE utilities (Burbank Water & Power, Glendale Water & Power, Pasadena Water & Power, SCE in Santa Monica/Culver City). Never promise LADWP rebates to non-LADWP cities.
 - **Technical SEO & Media:** Service and city pages must include valid `ElectricalContractor` / `LocalBusiness` (or `Electrician`) and `FAQPage` JSON-LD schema. All new images must be `.webp` with descriptive local alt text.
 
-## Baseline (re-measured 2026-12-10, `origin/main` `7ad0997a`)
+## Baseline (re-measured 2026-12-25, `HEAD` `adc15ed8`)
 
-The gate below is green: `schema-tool.py validate` passes, `audit-site.py` reports 0 issues over 376 pages, `audit-skills.py` passes, 165 tests pass, `sync-nav.py --check` is clean. Re-measure before claiming a green baseline on a later HEAD.
+The gate below is green: `schema-tool.py validate` passes, `audit-site.py` reports 0 issues over 379 pages, `audit-skills.py` passes (31 skills), 197 tests pass, `sync-nav.py --check` is clean (382 pages). Re-measure before claiming a green baseline on a later HEAD.
 
-Live bindings & secrets now wired: `send_email` (`EMAIL` binding in `wrangler.jsonc` → verified `a.m.y.electricalservice@gmail.com`), `GA4_ID`, `TURNSTILE_SECRET_KEY`, `ADMIN_TOKEN`, `OIDC_CLIENT_ID`, and `capability-sheet.html`. Still owner-blocked: GSC/Ads secrets, GBP API/review replies, and Estimate Pro.
+Live bindings & secrets now wired: `send_email` (`EMAIL` binding in `wrangler.jsonc` → verified `a.m.y.electricalservice@gmail.com`), `GA4_ID`, `TURNSTILE_SECRET_KEY`, `ADMIN_TOKEN`, `OIDC_CLIENT_ID`, and `capability-sheet.html` / `capability-sheet.pdf`. Still owner-blocked: GSC/Ads secrets, GBP API/review replies, and Estimate Pro.
 
 ## Current state
 
-- **376 production HTML pages** (`python3 scripts/audit-site.py`); **333 URLs in `sitemap.xml`**. The delta is deliberate noindex/redirect-source exclusions — never "fix" it by adding them. No `<priority>`/`<changefreq>`. `index` → `/`, `blog/index` → `/blog/`. Changed pages get `<lastmod>` via `scripts/refresh-sitemap-lastmod.py`, which commits `[skip ci]` back to `main` — expect a rebase before you push.
-- 112 `city-*.html` (3 deliberately `noindex`: `city-edith-norman`, `city-el-sobrante`, `city-health-campadre`), **65** geo service pages (24 EV + 24 panel + **17** rewiring), 92 `blog/*.html`, `testimonials.html`, `gallery.html`, `privacy-policy.html`, `service-areas.html`, `contractors-commercial.html` (B2B lander), and 8 `case-studies/*.html`.
+- **379 production HTML pages** (`python3 scripts/audit-site.py`); **307 URLs in `sitemap.xml`** (1:1 with indexable pages). The delta is deliberate noindex/redirect-source exclusions — never "fix" it by adding them. No `<priority>`/`<changefreq>`. `index` → `/`, `blog/index` → `/blog/`. Changed pages get `<lastmod>` via `scripts/refresh-sitemap-lastmod.py`, which commits `[skip ci]` back to `main` — expect a rebase before you push.
+- 112 `city-*.html` (3 deliberately `noindex`: `city-edith-norman`, `city-el-sobrante`, `city-health-campadre`), **66** geo service pages (24 EV + 25 panel + **17** rewiring), 94 `blog/*.html`, `testimonials.html`, `gallery.html`, `privacy-policy.html`, `service-areas.html`, `contractors-commercial.html` (B2B lander), and 9 `case-studies/*.html`.
 - The four `electrician-{burbank,glendale,santa-monica,sherman-oaks}.html` pages are **aliases**, like the three older `electrician-*` pages: `noindex, follow` with a canonical to the matching `city-*` page. They exist for the exact-match query, not as indexable duplicates. Do not "fix" their sitemap absence.
 - CSS source `css/src/00-*.css`–`12-*.css` → `scripts/build-css.py` → `css/style.min.css`. Site JS source `js/src/01..03, 05..08` (there is **no `04`**) → `scripts/build-js.py` → `js/site.min.js`. Never edit a `.min.` file.
 
@@ -45,10 +45,10 @@ Live bindings & secrets now wired: `send_email` (`EMAIL` binding in `wrangler.js
 
 ```bash
 python3 scripts/schema-tool.py validate        # in CI
-python3 scripts/audit-site.py                  # in CI; 376 pages, 0 issues
-python3 scripts/audit-skills.py                # in CI
+python3 scripts/audit-site.py                  # in CI; 379 pages, 0 issues
+python3 scripts/audit-skills.py                # in CI; 31 skills
 python3 scripts/sync-nav.py --check            # in CI; one canonical header
-node --test scripts/test-*.mjs                 # in CI; 165 tests
+node --test scripts/test-*.mjs                 # in CI; 197 tests
 bash scripts/lint.sh                           # ruff + node --check; no rewrites, exits non-zero on findings (--fix for safe ruff fixes)
 python3 scripts/build-css.py && python3 scripts/build-js.py \
   && python3 scripts/build-estimator.py && python3 scripts/build-leadform.py
@@ -81,11 +81,11 @@ Never run `sync-faq-schema.py --apply` — it rewrites answer text (verified 202
 | `estimator-handler.js` / `photo-handler.js` | `/estimator*` app, and the legacy `/api/photos*` admin endpoints |
 
 - One cron, `0 16 * * *`: `gbp-agent.js` first, then `runLeadCron`.
-- `contact-handler.js` now contains **its own D1 insert** (the `44e79257` regression) that duplicates `lead-store.js`'s job with placeholder scoring. The live path is `contact-enrich.js` → `lead-store.js`; fix the duplication by restoring the deleted helpers, not by extending the inline insert.
+- The live `/api/contact` path is `contact-enrich.js` → `lead-store.js` (the earlier `44e79257` inline D1 insert regression in `contact-handler.js` is resolved).
 - CRM provider order: **EspoCRM → HubSpot → legacy webhook**. The Worker cannot reach a LAN EspoCRM, so the normal path is pull-based — `scripts/espocrm-sync.mjs` drains `/api/admin/leads?crm=pending` from a local 5-minute cron (`cd /home/amram/.amy-electric/repo`, symlinked to `/home/amram/WEBSITE`, using `/home/amram/.amy-electric/admin-token.txt` and Docker containers espo-mysql-backend + espo-web-app on `localhost:8081`).
 - **`/admin` is served by `crm-ui.js`** (via `crm-handler.js`) as a no-PII login shell backed by an `HttpOnly; SameSite=Strict` HMAC cookie (`POST /api/admin/session`), while keeping `Authorization: Bearer` / `?token=` for `scripts/espocrm-sync.mjs`. It tracks the 11-step electrical job workflow (New Lead → Contacted → Site Visit → Estimate Sent → Approved → Permit / Utility → Scheduled → In Progress → Inspection → Invoiced → Completed, plus Lost), full contact editing, a Price Catalog DB (`estimate_catalog`), and Joist-style client estimates (`crm_estimates`). `admin/dashboard.html` is **dead code** (`admin/` is in `.assetsignore`).
 - **`/quote/:token` & Estimate Approval**: Renders the printable client estimate (`estimate-view.js`, `X-Robots-Tag: noindex, nofollow`), skips `sent` → `viewed` tracking when previewed by a signed-in admin (showing an Edit Estimate link instead), and on `POST /quote/:token/approve` upserts a `jobs` row, moves the linked lead to `approved` (`crm_status = 'pending'`), alerts `a.m.y.electricalservice@gmail.com` via `env.EMAIL`, and emails the client (requires `RESEND_API_KEY` secret for reliable external client delivery).
-- Worker endpoints beyond pages: `/api/contact`, `/api/lead`, `/api/lead-files`, `/api/events`, `/api/health`, `/api/admin/*`, `/admin`, `/quote/*`, `/estimator*`, plus an agent-facing surface generated in `worker.js` — `/openapi.json`, `/a2a`, `/.well-known/{openid-configuration,agent.json,api-catalog,mcp/server-card.json,agent-skills/index.json}`, `/llms.txt`, `/llms-full.txt`. Changing the contact schema means updating that spec too.
+- Worker endpoints beyond pages: `/api/contact`, `/api/lead`, `/api/lead-files`, `/api/events`, `/api/health`, `/api/admin/*`, `/admin`, `/quote/*`, `/estimator*`, `/mcp`, plus an agent-facing surface generated in `worker.js` — `/openapi.json`, `/a2a`, `/.well-known/{openid-configuration,agent.json,api-catalog,mcp/server-card.json,agent-skills/index.json}`, `/llms.txt`, `/llms-full.txt`. Changing the contact schema means updating that spec too.
 
 ## Three estimator stacks — pick the right source
 
@@ -95,7 +95,7 @@ Never run `sync-faq-schema.py --apply` — it rewrites answer text (verified 202
 | `get-quote.html` wizard | `js/src/05-estimate-data.js` + `06-estimate-engine.js` + `js/wizard.js` | `scripts/build-leadform.py` → `js/lead-estimator.min.js` (+ `css/lead-form.min.css`) |
 | every page | `js/src/05/06/07` | `scripts/build-js.py` → `js/site.min.js` (07 attaches the indicative range to quote-form leads) |
 
-`build-leadform.py` enforces budgets (JS ≤ 24 KB — the current bundle is 23,973 bytes, so it is nearly at the limit — CSS ≤ 14 KB). `js/estimator.js` is legacy and loaded by no page. Prices in `05-estimate-data.js` are canonical and mirrored 1:1 in `scripts/estimate-schema.sql`; `test-estimator.mjs` asserts every row. Permit handling is explicit per service (`included` / `separate` / `unpublished`) — never infer it from `permitId`.
+`build-leadform.py` enforces budgets (JS ≤ 26 KiB / 26,624 bytes — the current bundle is ~24,566 bytes — CSS ≤ 14 KiB). `js/estimator.js` is legacy and loaded by no page. Prices in `05-estimate-data.js` are canonical and mirrored 1:1 in `scripts/estimate-schema.sql`; `test-estimator.mjs` asserts every row. Permit handling is explicit per service (`included` / `separate` / `unpublished`) — never infer it from `permitId`.
 
 ## Gotchas
 
@@ -132,7 +132,7 @@ Never run `sync-faq-schema.py --apply` — it rewrites answer text (verified 202
 
 ## Content rules
 
-- `reviewCount` canonical = `BUSINESS["aggregateRating"]["reviewCount"]` in `scripts/site_data.py` (**87**, 479 occurrences). The validator fails with `REVIEWCOUNT_DRIFT`; the sweep one-liner is in that file's comment. (A stray 24 lives in the assets-ignored `amyelectric-site/` copy — not drift.)
+- `reviewCount` canonical = `BUSINESS["aggregateRating"]["reviewCount"]` in `scripts/site_data.py` (**87**, 495 occurrences in HTML). The validator fails with `REVIEWCOUNT_DRIFT`; the sweep one-liner is in that file's comment. (A stray 24 lives in the assets-ignored `amyelectric-site/` copy — not drift.)
 - **Price canonicals — do not "standardise" them to a backlog's rounder numbers.** NEMA 14-50 $350–$600, Tesla Wall Connector $500–$1,200, hardwired $500–$1,200; panel upgrades quote $2,500–$4,500 on the main pages. The source of truth is `js/src/05-estimate-data.js` mirrored into `scripts/estimate-schema.sql`, asserted row-by-row by `test-estimator.mjs`. Changing a range means changing the data file, the SQL, the page copy and the test together. `audit-price-drift.py` cannot see CSS-grid comparison tables or prose that prices a charger without naming one — those need a human sweep.
 - Utility correctness: only City-of-LA pages may claim LADWP. `SCE_CITIES` in `generate-city-pages.py` = alhambra, bellflower, carson, santa-clarita; `grep -rl 'coordinate with SCE' city-*.html` must return only those four.
 - **26 U.S.C. §30C expired for property placed in service after 2026-06-30.** Never add a 30C claim; the site has been swept and almost every mention now says "expired" (one page left). Editorial rewrite, not regex.
@@ -143,8 +143,8 @@ Never run `sync-faq-schema.py --apply` — it rewrites answer text (verified 202
 
 A recurring roadmap asks for price standardisation, CSLB copy fixes, LADWP/ADU authority pages, a 3-way inquiry form, a `/contractors-commercial` page, schema/review work and GA4 conversion events. Check before building:
 
-- **Already shipped**: `/ev-charger-installation-los-angeles`, `adu-electrical.html`, `ladwp-electrical-guide.html`, 65 geo service pages, commercial pages, `meter spot` (6 pages), CALeVIP (5), EVITP (385), load calculations (113). Contact and quote forms already collect `city`, optional file uploads, and the server already captures UTM/gclid/fbclid in `contact-enrich.js:attribution()`.
-- **Genuinely missing**: Charge Up LA copy (0 pages); a downloadable capability-sheet PDF (`capability-sheet.html` exists).
+- **Already shipped**: `/ev-charger-installation-los-angeles`, `adu-electrical.html`, `ladwp-electrical-guide.html`, 66 geo service pages, commercial pages, Charge Up LA copy (62 HTML pages), downloadable `capability-sheet.pdf` (linked from `commercial-electrical.html` and `contractors-commercial.html`), `meter spot` (6 pages), CALeVIP (5), EVITP (385), load calculations (113). Contact and quote forms already collect `city`, optional file uploads, and the server already captures UTM/gclid/fbclid in `contact-enrich.js:attribution()`.
+- **Still missing / not measured**: live AI citation tracking (ChatGPT, Gemini, Perplexity — no automated check yet) and city-centroid `geo` coordinates on `city-*.html` (currently HQ coords).
 - **Traps**: the inquiry selector is `name="request_type"` with existing values `service` / `estimate` — `lead-store.js` scores `commercial` / `emergency` from regex over `service`+`message`+`request_type`, so new option values must be added to those regexes or B2B leads score as residential. GA4 events already exist with different names (`phone_click`, `form_submit`, `quote_submit`, `estimate_sent`, …) in `js/src/02-analytics.js`; rename only with the dashboards in mind. `GA4_ID` is set as a Worker secret; GSC/Ads IDs are not set.
 - **Owner-blocked, don't invent workarounds**: GSC/Ads IDs, GBP API/review replies, Estimate Pro, Ads/LSA, and any edge→LAN EspoCRM call (it runs at `localhost:8081`; keep integrations pull-based). (`send_email` `EMAIL` binding is wired in `wrangler.jsonc` to verified `a.m.y.electricalservice@gmail.com`.)
 
@@ -156,5 +156,5 @@ A recurring roadmap asks for price standardisation, CSLB copy fixes, LADWP/ADU a
 - Project subagents live in `.opencode/agents/` (`gbp`, `seo`, `geo-linking`, `web-perf`) and plans in `.opencode/plans/`.
 - Dependabot PRs get no repository secrets, so preview/route jobs skip `dependabot[bot]`.
 - `cf` CLI is authenticated separately from `wrangler`. `cf d1 list` reports `num_tables: 0` for every database — `cf d1 get <id>` shows the truth.
-- SEO work lands in `seo-workspace/` (reports, keywords, GSC CSVs). Repo skills live in `.agents/skills/` (hash-pinned in `skills-lock.json`) with `.claude/skills/*` symlinked — validate with `python3 scripts/audit-skills.py` (30 skills). Only the `cloudflare` MCP server is connected; when a skill assumes OpenSEO/DataForSEO, degrade to GSC CSVs `[gsc: file]` → web `[directional: web]` → repo auditors, and never report a number you did not measure.
+- SEO work lands in `seo-workspace/` (reports, keywords, GSC CSVs). Repo skills live in `.agents/skills/` (hash-pinned in `skills-lock.json`) with `.claude/skills/*` symlinked — validate with `python3 scripts/audit-skills.py` (31 skills). Only the `cloudflare` MCP server is connected; when a skill assumes OpenSEO/DataForSEO, degrade to GSC CSVs `[gsc: file]` → web `[directional: web]` → repo auditors, and never report a number you did not measure.
 - `accessibility-audit/`, `audit/`, `reports/` are generated artifacts (assets-ignored). Don't hand-edit them.
