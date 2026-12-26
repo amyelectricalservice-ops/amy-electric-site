@@ -116,8 +116,9 @@ describe('OIDC, Link headers, and injectGeoCity hardening', () => {
     Object.defineProperty(req, 'cf', { value: { city: '</script><script>alert(1)</script>' } });
     const res = await worker.fetch(req, mockEnv(), ctx);
     const html = await res.text();
+    assert.ok(html.includes('id="amy-geo-city">'));
     assert.ok(html.includes('\\u003c/script>'));
-    assert.ok(!html.includes('"</script>'));
+    assert.ok(!html.includes('</script><script>alert(1)'));
   });
 });
 

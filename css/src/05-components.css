@@ -456,5 +456,5 @@ details[open] .faq-chevron { transform: rotate(180deg); }
 /* ── OFF-SCREEN DOM PERFORMANCE OPTIMIZATION ── */
 .nearby-cities, .site-footer, .faq-list {
   content-visibility: auto;
-  contain-intrinsic-size: 1px 400px;
+  contain-intrinsic-size: auto 1px auto 400px;
 }

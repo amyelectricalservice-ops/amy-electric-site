@@ -164,6 +164,8 @@ GALLERY_JS = r'''
   var modalBackdrop = modal.querySelector('.modal-backdrop');
   var currentIndex = -1;
   var showMoreBtn = document.getElementById('show-more-btn');
+  var galleryDataEl = document.getElementById('gallery-data');
+  var galleryData = galleryDataEl ? JSON.parse(galleryDataEl.textContent) : [];
 
   function getItems() {
     return Array.from(grid.querySelectorAll('.gallery-item'));
@@ -279,7 +281,7 @@ def main():
         show_more_html = '\n  <div class="show-more-wrap"><button id="show-more-btn" class="btn btn-gold" data-next="%d">Show More (%d more)</button></div>' % (
             ITEMS_PER_PAGE, len(tail)
         )
-        show_more_html += '\n<script>var galleryData = %s;</script>' % gallery_data_js(data)
+        show_more_html += '\n<script type="application/json" id="gallery-data">%s</script>' % gallery_data_js(data)
         show_more_html += '\n<script>' + gallery_item_js_template() + '</script>'
 
     # Read current gallery.html and make replacements

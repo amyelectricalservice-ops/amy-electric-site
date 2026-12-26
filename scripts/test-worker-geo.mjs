@@ -102,12 +102,12 @@ describe('injectGeo', () => {
   it('sets the header attribute and exposes window.AMY_GEO', () => {
     const out = T.injectGeo(MIN_HTML, 'Northridge');
     assert.ok(out.includes('<header data-service-city="Northridge">'), 'header attribute');
-    assert.ok(out.includes('window.AMY_GEO={"city":"Northridge","matched":true'), 'config object');
+    assert.ok(out.includes('<script type="application/json" id="amy-geo">{"city":"Northridge","matched":true'), 'config object');
     assert.ok(out.includes('"areas":' + JSON.stringify(T.GEO_TARGET_AREAS)), 'areas list');
   });
   it('still injects the config when no <header> tag exists', () => {
     const out = T.injectGeo('<html><body><p>x</p></body></html>', 'Canoga Park');
-    assert.ok(out.includes('window.AMY_GEO={"city":"Canoga Park"'), 'config object');
+    assert.ok(out.includes('<script type="application/json" id="amy-geo">{"city":"Canoga Park"'), 'config object');
   });
   it('never emits raw input (canonical values only)', () => {
     const out = T.injectGeo(MIN_HTML, T.matchTargetCity('winnetka'));
@@ -121,7 +121,7 @@ describe('landing fetch wiring', () => {
     assert.equal(res.status, 200);
     const body = await res.text();
     assert.ok(body.includes('<header data-service-city="Canoga Park">'));
-    assert.ok(body.includes('window.AMY_GEO='));
+    assert.ok(body.includes('<script type="application/json" id="amy-geo">'));
     const cc = res.headers.get('Cache-Control');
     assert.equal(cc, T.GEO_NO_STORE);
     assert.ok(!cc.includes('s-maxage'), 'no shared edge cache');
@@ -138,21 +138,21 @@ describe('landing fetch wiring', () => {
     const res = await T.fetch(stubReq('/', 'Los Angeles'), stubEnv());
     const body = await res.text();
     assert.ok(!body.includes('data-service-city'));
-    assert.ok(!body.includes('window.AMY_GEO'));
+    assert.ok(!body.includes('id="amy-geo"'));
     assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
   });
 
   it('missing cf data keeps the shared cache policy', async () => {
     const res = await T.fetch(stubReq('/'), stubEnv());
     const body = await res.text();
-    assert.ok(!body.includes('window.AMY_GEO'));
+    assert.ok(!body.includes('id="amy-geo"'));
     assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
   });
 
   it('non-landing pages are never personalized', async () => {
     const res = await T.fetch(stubReq('/panel-upgrade', 'Northridge'), stubEnv());
     const body = await res.text();
-    assert.ok(!body.includes('window.AMY_GEO'));
+    assert.ok(!body.includes('id="amy-geo"'));
     assert.ok(!body.includes('data-service-city'));
     assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
   });
@@ -163,7 +163,7 @@ describe('/get-quote geo city personalization', () => {
     const res = await T.fetch(stubReq('/get-quote', 'Burbank'), stubEnv());
     assert.equal(res.status, 200);
     const body = await res.text();
-    assert.ok(body.includes('window.AMY_GEO_CITY="Burbank";'));
+    assert.ok(body.includes('<script type="application/json" id="amy-geo-city">"Burbank"</script>'));
     assert.equal(res.headers.get('Cache-Control'), T.GEO_NO_STORE);
   });
 
@@ -171,7 +171,7 @@ describe('/get-quote geo city personalization', () => {
     const res = await T.fetch(stubReq('/get-quote.html', 'Santa Monica'), stubEnv());
     assert.equal(res.status, 200);
     const body = await res.text();
-    assert.ok(body.includes('window.AMY_GEO_CITY="Santa Monica";'));
+    assert.ok(body.includes('<script type="application/json" id="amy-geo-city">"Santa Monica"</script>'));
     assert.equal(res.headers.get('Cache-Control'), T.GEO_NO_STORE);
   });
 
@@ -179,20 +179,20 @@ describe('/get-quote geo city personalization', () => {
     const res = await T.fetch(stubReq('/get-quote'), stubEnv());
     assert.equal(res.status, 200);
     const body = await res.text();
-    assert.ok(!body.includes('window.AMY_GEO_CITY'));
+    assert.ok(!body.includes('id="amy-geo-city"'));
     assert.equal(res.headers.get('Cache-Control'), T.HTML_CACHE_CONTROL);
   });
 });
 
 describe('deferred gtag injection', () => {
-  it('buffers dataLayer synchronously and defers external gtag/js script loading when GA4_ID is set', async () => {
+  it('emits CSP-safe JSON config (#amy-analytics) when GA4_ID is set', async () => {
     const env = { ...stubEnv(), GA4_ID: 'G-TEST12345' };
     const res = await T.fetch(stubReq('/panel-upgrade'), env);
     assert.equal(res.status, 200);
     const body = await res.text();
-    assert.ok(body.includes('window.dataLayer=window.dataLayer||[]'), 'dataLayer buffered');
+    assert.ok(body.includes('<script type="application/json" id="amy-analytics">'), 'JSON analytics config injected');
+    assert.ok(body.includes('"ga4":"G-TEST12345"'), 'GA4_ID present in JSON config');
     assert.ok(!body.includes('<script async src="https://www.googletagmanager.com/gtag/js'), 'no parser-blocking/early static gtag tag');
-    assert.ok(body.includes("s.src='https://www.googletagmanager.com/gtag/js?id=G-TEST12345'"), 'deferred dynamic script src');
-    assert.ok(body.includes('setTimeout(l,2500)'), 'load fallback timer present');
+    assert.ok(!body.includes('<script>window.dataLayer='), 'no executable inline script injected');
   });
 });

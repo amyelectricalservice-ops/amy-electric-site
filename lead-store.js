@@ -325,5 +325,20 @@ export async function leadStats(env, days = 30) {
   const revenue = await one(
     `SELECT SUM(revenue_cents) AS revenue_cents, COUNT(*) AS jobs
        FROM jobs WHERE created_at >= ? AND status = 'completed'`, since);
-  return { days, totals, spend, revenue };
+  let top_pages = [];
+  try {
+    const rows = await DB(env).prepare(
+      `SELECT COALESCE(NULLIF(source_page, ''), '(unknown)') AS page,
+              COUNT(*) AS leads
+         FROM leads
+        WHERE created_at >= ? AND status != 'duplicate'
+        GROUP BY page
+        ORDER BY leads DESC
+        LIMIT 10`
+    ).bind(since).all();
+    top_pages = (rows && rows.results) ? rows.results : [];
+  } catch {
+    top_pages = [];
+  }
+  return { days, totals, spend, revenue, top_pages };
 }

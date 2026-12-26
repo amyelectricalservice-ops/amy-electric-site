@@ -4,6 +4,24 @@
 (function () {
   'use strict';
 
+  // Activate non-blocking stylesheets marked with data-async-css (replaces inline onload for CSP).
+  document.querySelectorAll('link[data-async-css]').forEach(function (l) {
+    l.media = 'all';
+  });
+
+  // Delegated click handlers replacing inline onclick attributes (for strict CSP).
+  document.addEventListener('click', function (e) {
+    var openEl = e.target.closest ? e.target.closest('[data-open-target]') : null;
+    if (openEl) {
+      var target = document.getElementById(openEl.getAttribute('data-open-target'));
+      if (target) target.open = true;
+    }
+    var actionEl = e.target.closest ? e.target.closest('[data-action="print"]') : null;
+    if (actionEl) {
+      window.print();
+    }
+  });
+
   var ham = document.querySelector('.hamburger');
   var nav = document.querySelector('nav');
   if (ham && nav) {
@@ -74,6 +92,48 @@
 
 (function () {
   'use strict';
+
+  // Bootstrap GA4 / Ads from Worker-injected JSON config (#amy-analytics).
+  // Uses <script type="application/json"> so strict hash-based CSP works with
+  // any GA4_ID secret without requiring 'unsafe-inline' or per-request nonces.
+  (function initAnalytics() {
+    if (typeof document === 'undefined' || !document.getElementById || typeof window === 'undefined') return;
+    var el = document.getElementById('amy-analytics');
+    if (!el || !el.textContent) return;
+    var cfg;
+    try { cfg = JSON.parse(el.textContent); } catch (e) { return; }
+    var ga4 = cfg && typeof cfg.ga4 === 'string' ? cfg.ga4 : '';
+    var ads = cfg && typeof cfg.adsId === 'string' ? cfg.adsId : '';
+    var label = cfg && typeof cfg.adsLabel === 'string' ? cfg.adsLabel : '';
+    var primary = ga4 || ads;
+    if (!primary) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    if (ga4) window.gtag('config', ga4, { anonymize_ip: true });
+    if (ads) window.gtag('config', ads);
+    window.AMY_ANALYTICS = { ga4: ga4, adsId: ads, adsLabel: label };
+
+    var loaded = false;
+    function loadGtag() {
+      if (loaded) return;
+      loaded = true;
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https:' + '/' + '/www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(primary);
+      document.head.appendChild(s);
+    }
+    var triggerEvents = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
+    triggerEvents.forEach(function (ev) {
+      window.addEventListener(ev, loadGtag, { once: true, passive: true });
+    });
+    if (document.readyState === 'complete') {
+      setTimeout(loadGtag, 2500);
+    } else {
+      window.addEventListener('load', function () { setTimeout(loadGtag, 2500); }, { once: true });
+    }
+  })();
 
   // ============================================================
   // GA4 event firing — gated on window.gtag availability.
@@ -1075,7 +1135,26 @@ var AMY_ESTIMATE = (function () {
 (function () {
   'use strict';
 
+  function hydrateGeo() {
+    if (typeof document === 'undefined' || !document.getElementById || typeof window === 'undefined') return;
+    if (!window.AMY_GEO) {
+      var geoEl = document.getElementById('amy-geo');
+      if (geoEl && geoEl.textContent) {
+        try { window.AMY_GEO = JSON.parse(geoEl.textContent); } catch (e) { /* ignore */ }
+      }
+    }
+    if (!window.AMY_GEO_CITY) {
+      var cityEl = document.getElementById('amy-geo-city');
+      if (cityEl && cityEl.textContent) {
+        try { window.AMY_GEO_CITY = JSON.parse(cityEl.textContent); } catch (e) { /* ignore */ }
+      }
+    }
+  }
+
+  hydrateGeo();
+
   function cityOf() {
+    hydrateGeo();
     if (typeof window === 'undefined' || !window.AMY_GEO) return null;
     var g = window.AMY_GEO;
     if (!g.matched || typeof g.city !== 'string' || !g.city) return null;

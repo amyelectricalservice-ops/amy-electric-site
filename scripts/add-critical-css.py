@@ -2,7 +2,7 @@
 """Give every async-CSS page an inline critical stylesheet.
 
 Pages load css/style.min.css non-render-blocking via
-    <link rel="preload" as="style" ... onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="..." media="print" data-async-css>
 That pattern is only safe when the above-the-fold layout is already styled by an
 inline <style> block in <head>. 118 pages have one; 43 were generated without
 it, so they can paint unstyled before the stylesheet applies (CLS + worse LCP).
@@ -22,7 +22,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = "panel-upgrade.html"  # shares its critical block with 6 other pages
 PRELOAD = re.compile(
-    r'[ \t]*<link rel="preload" as="style" href="([^"]*style\.min\.css)"[^>]*>'
+    r'[ \t]*<link (?:rel="preload" as="style"|rel="stylesheet") href="([^"]*style\.min\.css)"[^>]*>'
 )
 BLOCKING = re.compile(r'<link[^>]*rel="stylesheet"')
 STYLE_TAG = re.compile(r"<style[^>]*>", re.I)
