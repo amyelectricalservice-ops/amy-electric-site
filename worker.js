@@ -517,6 +517,7 @@ function contactApiSpec() {
     paths: {
       '/api/contact': {
         post: {
+          operationId: 'submitContactLead',
           summary: 'Submit a contact or estimate request',
           requestBody: {
             required: true,
@@ -528,16 +529,17 @@ function contactApiSpec() {
           },
           responses: {
             200: { description: 'Accepted', content: { 'application/json': { schema: { $ref: '#/components/schemas/Success' } } } },
-            400: { description: 'Validation or processing failure' },
-            405: { description: 'Method not allowed (POST only)' }
+            400: { description: 'Validation or processing failure', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } },
+            405: { description: 'Method not allowed (POST only)', content: { 'application/json': { schema: { $ref: '#/components/schemas/Error' } } } }
           }
         }
       },
       '/api/health': {
         get: {
+          operationId: 'getHealth',
           summary: 'Service health check',
           responses: {
-            200: { description: 'Service operating normally' }
+            200: { description: 'Service operating normally', content: { 'application/json': { schema: { $ref: '#/components/schemas/Health' } } } }
           }
         }
       }
@@ -566,6 +568,23 @@ function contactApiSpec() {
           properties: {
             success: { type: 'boolean', example: true },
             message: { type: 'string', example: "Thank you! We'll be in touch shortly." }
+          }
+        },
+        Error: {
+          type: 'object',
+          required: ['success', 'error'],
+          properties: {
+            success: { type: 'boolean', example: false },
+            error: { type: 'string', example: 'Validation failed' }
+          }
+        },
+        Health: {
+          type: 'object',
+          required: ['ok'],
+          properties: {
+            ok: { type: 'boolean', example: true },
+            service: { type: 'string', example: 'amy-electric-site' },
+            timestamp: { type: 'string', format: 'date-time' }
           }
         }
       }
@@ -1256,7 +1275,9 @@ export default {
             "kty": "OKP",
             "crv": "Ed25519",
             "x": "M4aJ5aIFHslCAjNWJFCZVrLaC3N_CpvmwJzFqUF1h58",
-            "kid": "amy-electric-2026"
+            "kid": "amy-electric-2026",
+            "nbf": 1767225600,
+            "exp": 1830297600
           }
         ]
       };
@@ -1372,6 +1393,15 @@ export default {
       const catalog = {
         linkset: [
           {
+            anchor: 'https://amyelectric.com/.well-known/api-catalog',
+            item: [
+              { href: 'https://amyelectric.com/openapi.json', type: 'application/json' },
+              { href: 'https://amyelectric.com/mcp', type: 'application/json' },
+              { href: 'https://amyelectric.com/api/contact', type: 'application/json' },
+              { href: 'https://amyelectric.com/api/health', type: 'application/json' }
+            ]
+          },
+          {
             anchor: 'https://amyelectric.com/api/contact',
             'service-desc': [{ href: 'https://amyelectric.com/openapi.json' }],
             'service-doc': [{ href: 'https://amyelectric.com/api/docs' }],
@@ -1381,6 +1411,11 @@ export default {
             anchor: 'https://amyelectric.com/api/health',
             'service-desc': [{ href: 'https://amyelectric.com/openapi.json' }],
             'service-doc': [{ href: 'https://amyelectric.com/api/docs' }]
+          },
+          {
+            anchor: 'https://amyelectric.com/mcp',
+            'service-desc': [{ href: 'https://amyelectric.com/.well-known/mcp/server-card.json' }],
+            'service-doc': [{ href: 'https://amyelectric.com/.well-known/agent-skills/SKILL.md' }]
           }
         ]
       };
@@ -1403,6 +1438,47 @@ export default {
       }
     }
 
+    if ((url.pathname === '/' || url.pathname === '/index.html') && url.searchParams.get('mode') === 'agent') {
+      const agentView = {
+        name: 'AMY Electric',
+        license: 'CA C-10 #981578',
+        evitp: '#4051604',
+        phone: '(818) 302-5614',
+        email: 'info@amyelectric.com',
+        serviceArea: 'Greater Los Angeles',
+        capabilities: [
+          'get_business_info',
+          'get_services',
+          'get_contact_info',
+          'submitContactLead'
+        ],
+        authentication: {
+          publicReadEndpoints: ['/mcp', '/openapi.json', '/api/health', '/llms.txt', '/llms-full.txt', '/.well-known/api-catalog'],
+          leadSubmission: 'POST /api/contact (honeypot + timing check + optional Turnstile; no account required)',
+          oidcDiscovery: '/.well-known/openid-configuration'
+        },
+        endpoints: {
+          mcp: 'https://amyelectric.com/mcp',
+          openapi: 'https://amyelectric.com/openapi.json',
+          apiDocs: 'https://amyelectric.com/api/docs',
+          apiCatalog: 'https://amyelectric.com/.well-known/api-catalog',
+          serverCard: 'https://amyelectric.com/.well-known/mcp/server-card.json',
+          skill: 'https://amyelectric.com/.well-known/agent-skills/SKILL.md',
+          llmsTxt: 'https://amyelectric.com/llms.txt',
+          llmsFullTxt: 'https://amyelectric.com/llms-full.txt',
+          sitemap: 'https://amyelectric.com/sitemap.xml'
+        }
+      };
+      return new Response(JSON.stringify(agentView, null, 2), {
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+          'Access-Control-Allow-Origin': '*',
+          'Vary': 'Accept'
+        }
+      });
+    }
+
     const accept = request.headers.get('Accept') || '';
     if (accept.includes('text/markdown')) {
       // Markdown for Agents output layout (frontmatter, body, JSON-LD block).
@@ -1411,6 +1487,32 @@ export default {
         { headers: { 'Accept': 'text/html' } }
       ));
       const htmlType = htmlResponse.headers.get('Content-Type') || '';
+      if (htmlResponse.status === 404) {
+        const md404 = [
+          '# 404 — Page Not Found',
+          '',
+          `The requested path \`${url.pathname}\` does not exist on **AMY Electric** (https://amyelectric.com).`,
+          '',
+          '## Helpful Resources for AI Agents',
+          '- [Homepage](https://amyelectric.com/)',
+          '- [Agent Context (`llms.txt`)](https://amyelectric.com/llms.txt)',
+          '- [Full Documentation (`llms-full.txt`)](https://amyelectric.com/llms-full.txt)',
+          '- [XML Sitemap](https://amyelectric.com/sitemap.xml)',
+          '- [OpenAPI Spec](https://amyelectric.com/openapi.json)',
+          '- [MCP Server Card](https://amyelectric.com/.well-known/mcp/server-card.json)',
+          '- [Request an Estimate](https://amyelectric.com/get-quote)',
+          '',
+          'Phone: (818) 302-5614 · Email: info@amyelectric.com · CA C-10 #981578 · EVITP #4051604'
+        ].join('\n');
+        return new Response(md404, {
+          status: 404,
+          headers: {
+            'Content-Type': 'text/markdown; charset=utf-8',
+            'Cache-Control': 'public, max-age=300',
+            'Vary': 'Accept'
+          }
+        });
+      }
       if (htmlResponse.ok && htmlType.includes('text/html')) {
         const html = await htmlResponse.text();
         const markdown = htmlToMarkdown(html, url.toString());
