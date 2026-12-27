@@ -176,6 +176,37 @@ describe('OIDC, Link headers, and injectGeoCity hardening', () => {
     assert.ok(data.endpoints.mcp.endsWith('/mcp'));
     assert.ok(data.capabilities.includes('get_services'));
   });
+
+  it('guards /api/admin/workers and returns boolean-only secret presence', async () => {
+    const unauth = await worker.fetch(
+      new Request('https://amyelectric.com/api/admin/workers'),
+      { ...mockEnv(), ADMIN_TOKEN: 'top-secret-token', RESEND_API_KEY: 're_live_secret_value' },
+      ctx
+    );
+    assert.equal(unauth.status, 401);
+
+    const auth = await worker.fetch(
+      new Request('https://amyelectric.com/api/admin/workers', {
+        headers: { Authorization: 'Bearer top-secret-token' },
+      }),
+      { ...mockEnv(), ADMIN_TOKEN: 'top-secret-token', RESEND_API_KEY: 're_live_secret_value' },
+      ctx
+    );
+    assert.equal(auth.status, 200);
+    const text = await auth.text();
+    assert.ok(!text.includes('top-secret-token'));
+    assert.ok(!text.includes('re_live_secret_value'));
+    const data = JSON.parse(text);
+    assert.equal(data.secrets.ADMIN_TOKEN, true);
+    assert.equal(data.secrets.RESEND_API_KEY, true);
+    assert.equal(data.secrets.TWILIO_ACCOUNT_SID, false);
+    assert.equal(data.siteWorker.version, '1.2.0');
+
+    const ui = await worker.fetch(new Request('https://amyelectric.com/admin/workers'), mockEnv(), ctx);
+    assert.equal(ui.status, 200);
+    assert.equal(ui.headers.get('X-Robots-Tag'), 'noindex, nofollow');
+    assert.ok((await ui.text()).includes('Workers Status'));
+  });
 });
 
 describe('contact-enrich turnstile_ok and estimate sanitization', () => {

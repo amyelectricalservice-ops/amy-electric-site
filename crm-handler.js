@@ -20,7 +20,7 @@ import {
   buildLead, persistLead, linkFiles, recordEvent, markCrm,
   leadStats, sha256Hex, normalizePhone, normalizeEmail, scoreLead, uid,
 } from './lead-store.js';
-import { renderAdminPage } from './crm-ui.js';
+import { renderAdminPage, renderWorkersPage } from './crm-ui.js';
 import {
   computeEstimateTotals, renderClientEstimatePage, buildJoistEmailText,
   buildApprovalClientEmail, buildApprovalAlertEmail,
@@ -465,6 +465,98 @@ export async function handleAdminApi(request, env) {
   if (path === '/api/admin/stats') {
     const days = Math.min(365, Math.max(1, Number(url.searchParams.get('days')) || 30));
     return json({ success: true, stats: await leadStats(env, days) });
+  }
+
+  if (path === '/api/admin/workers') {
+    const secrets = {
+      ADMIN_TOKEN: Boolean(env && env.ADMIN_TOKEN),
+      GA4_ID: Boolean(env && env.GA4_ID),
+      OIDC_CLIENT_ID: Boolean(env && env.OIDC_CLIENT_ID),
+      TURNSTILE_SECRET_KEY: Boolean(env && env.TURNSTILE_SECRET_KEY),
+      RESEND_API_KEY: Boolean(env && env.RESEND_API_KEY),
+      TWILIO_ACCOUNT_SID: Boolean(env && env.TWILIO_ACCOUNT_SID),
+      TWILIO_AUTH_TOKEN: Boolean(env && env.TWILIO_AUTH_TOKEN),
+      TWILIO_FROM_NUMBER: Boolean(env && env.TWILIO_FROM_NUMBER),
+      AMRAM_ALERT_PHONE: Boolean(env && env.AMRAM_ALERT_PHONE),
+      ALERT_EMAIL: Boolean(env && env.ALERT_EMAIL),
+      GBP_DRY_RUN: Boolean(env && env.GBP_DRY_RUN),
+    };
+    const bindings = {
+      db: Boolean(env && env.DB),
+      confirmed_db: Boolean(env && env.CONFIRMED_DB),
+      crm_db: Boolean(env && (env.CRM_DB || env.DB)),
+      lead_files: Boolean(env && env.LEAD_FILES),
+      bucket: Boolean(env && env.BUCKET),
+      estimates: Boolean(env && env.ESTIMATES),
+      ai: Boolean(env && env.AI),
+      vectorize: Boolean(env && env.VECTORIZE),
+      images: Boolean(env && env.IMAGES),
+      assets: Boolean(env && env.ASSETS),
+      email: Boolean(env && env.EMAIL),
+    };
+    const actionItems = [];
+    if (!secrets.RESEND_API_KEY) {
+      actionItems.push({
+        level: 'recommended',
+        title: 'RESEND_API_KEY not set',
+        detail: 'Needed for reliable external client delivery on /quote/:token/approve and /api/quote-lead.',
+        command: 'npx wrangler secret put RESEND_API_KEY --config wrangler.jsonc',
+      });
+    }
+    if (!secrets.TWILIO_ACCOUNT_SID || !secrets.TWILIO_AUTH_TOKEN) {
+      actionItems.push({
+        level: 'optional',
+        title: 'Twilio SMS alerts not configured',
+        detail: 'Optional SMS alerts for /api/quote-lead.',
+        command: 'npx wrangler secret put TWILIO_ACCOUNT_SID --config wrangler.jsonc',
+      });
+    }
+    if (!bindings.vectorize) {
+      actionItems.push({
+        level: 'optional',
+        title: 'Vectorize binding inactive',
+        detail: 'Semantic RAG index (amy-electric-rag for /api/ask) is commented out in wrangler.jsonc.',
+        command: 'npx wrangler vectorize create amy-electric-rag --dimensions=384 --metric=cosine',
+      });
+    }
+    return json({
+      success: true,
+      timestamp: new Date().toISOString(),
+      siteWorker: {
+        name: 'amy-electric-site',
+        version: '1.2.0',
+        compatibilityDate: '2026-12-26',
+        cron: '0 16 * * *',
+        routes: ['amyelectric.com/*', 'amy-electric-site.a-m-y-electricalservice.workers.dev'],
+        bindings,
+        note: 'Both BUCKET (photo-handler.js) and ESTIMATES (estimator-bundle.js) intentionally share the R2 "estimates" bucket.',
+      },
+      secrets,
+      otherWorkers: [
+        {
+          name: 'amyelectric-lead-automation',
+          inRepo: false,
+          route: 'amyelectric.com/api/leads',
+          note: 'Owner-managed; leave untouched per AGENTS.md.',
+        },
+        {
+          name: 'amyelectric-marketing-agent',
+          inRepo: false,
+          route: 'workers.dev only (no zone route)',
+          note: 'Owner-managed Durable Object app; /dashboard returns 401.',
+        },
+      ],
+      probes: [
+        { label: 'Health API', method: 'GET', path: '/api/health' },
+        { label: 'MCP ping', method: 'POST', path: '/mcp', body: { jsonrpc: '2.0', id: 1, method: 'ping' } },
+        { label: 'OpenAPI spec', method: 'GET', path: '/openapi.json' },
+        { label: 'API Catalog', method: 'GET', path: '/.well-known/api-catalog' },
+        { label: 'MCP Server Card', method: 'GET', path: '/.well-known/mcp/server-card.json' },
+        { label: 'Agent Mode View', method: 'GET', path: '/?mode=agent' },
+        { label: 'llms.txt', method: 'GET', path: '/llms.txt' },
+      ],
+      actionItems,
+    });
   }
 
   if (path === '/api/admin/leads') {
@@ -1082,6 +1174,16 @@ export async function weeklyReport(env, days = 7) {
 
 export async function handleAdminPage() {
   return new Response(renderAdminPage(), {
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
+}
+
+export async function handleWorkersPage() {
+  return new Response(renderWorkersPage(), {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'no-store',

@@ -1,7 +1,7 @@
 import { handleLead } from './lead-handler.js';
 import { handleContactEnriched } from './contact-enrich.js';
 import { handleQuoteLead } from './quote-lead-handler.js';
-import { handleLeadFiles, handleAdminApi, handleAdminPage, handlePublicEstimate } from './crm-handler.js';
+import { handleLeadFiles, handleAdminApi, handleAdminPage, handleWorkersPage, handlePublicEstimate } from './crm-handler.js';
 import { handleScheduled as handleGbpScheduled } from './gbp-agent.js';
 import { runLeadCron } from './crm-cron.js';
 import { handlePhotoRequest } from './photo-handler.js';
@@ -1170,6 +1170,10 @@ export default {
       return handleAdminApi(request, env);
     }
 
+    if (url.pathname === '/admin/workers' || url.pathname === '/admin/workers/') {
+      return handleWorkersPage(request, env);
+    }
+
     if (url.pathname === '/admin' || url.pathname === '/admin/') {
       return handleAdminPage(request, env);
     }
@@ -1191,7 +1195,8 @@ export default {
     if (url.pathname === '/api/health') {
       return new Response(JSON.stringify({
         ok: true,
-        version: '1.0.0',
+        version: '1.2.0',
+        compatibilityDate: '2026-12-26',
         timestamp: new Date().toISOString(),
         bindings: {
           db: !!env.DB,
