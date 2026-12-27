@@ -120,6 +120,62 @@ describe('OIDC, Link headers, and injectGeoCity hardening', () => {
     assert.ok(html.includes('\\u003c/script>'));
     assert.ok(!html.includes('</script><script>alert(1)'));
   });
+
+  it('serves agent-friendly Markdown 404 when Accept: text/markdown', async () => {
+    const env = {
+      ASSETS: {
+        fetch: async () => new Response('<html>not found</html>', { status: 404, headers: { 'Content-Type': 'text/html' } }),
+      },
+    };
+    const res = await worker.fetch(
+      new Request('https://amyelectric.com/nonexistent-probe', { headers: { Accept: 'text/markdown' } }),
+      env,
+      ctx
+    );
+    assert.equal(res.status, 404);
+    assert.ok((res.headers.get('Content-Type') || '').includes('text/markdown'));
+    assert.equal(res.headers.get('Vary'), 'Accept');
+    const body = await res.text();
+    assert.ok(body.includes('/llms.txt'));
+    assert.ok(body.includes('/sitemap.xml'));
+  });
+
+  it('serves RFC 9727 api-catalog with item links', async () => {
+    const res = await worker.fetch(new Request('https://amyelectric.com/.well-known/api-catalog'), mockEnv(), ctx);
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.ok(Array.isArray(data.linkset[0].item));
+    assert.ok(data.linkset[0].item.some((i) => i.href.endsWith('/openapi.json')));
+    assert.ok(data.linkset[0].item.some((i) => i.href.endsWith('/mcp')));
+  });
+
+  it('serves OpenAPI operations with operationId and JSON response schemas', async () => {
+    const res = await worker.fetch(new Request('https://amyelectric.com/openapi.json'), mockEnv(), ctx);
+    assert.equal(res.status, 200);
+    const spec = await res.json();
+    assert.equal(spec.paths['/api/contact'].post.operationId, 'submitContactLead');
+    assert.equal(spec.paths['/api/health'].get.operationId, 'getHealth');
+    assert.ok(spec.paths['/api/health'].get.responses['200'].content['application/json'].schema);
+  });
+
+  it('includes nbf/exp lifetime fields in http-message-signatures-directory', async () => {
+    const res = await worker.fetch(new Request('https://amyelectric.com/.well-known/http-message-signatures-directory'), mockEnv(), ctx);
+    assert.equal(res.status, 200);
+    const jwks = await res.json();
+    assert.equal(typeof jwks.keys[0].nbf, 'number');
+    assert.equal(typeof jwks.keys[0].exp, 'number');
+    assert.ok(jwks.keys[0].exp > jwks.keys[0].nbf);
+  });
+
+  it('serves structured JSON agent mode view on /?mode=agent', async () => {
+    const res = await worker.fetch(new Request('https://amyelectric.com/?mode=agent'), mockEnv(), ctx);
+    assert.equal(res.status, 200);
+    assert.ok((res.headers.get('Content-Type') || '').includes('application/json'));
+    const data = await res.json();
+    assert.equal(data.name, 'AMY Electric');
+    assert.ok(data.endpoints.mcp.endsWith('/mcp'));
+    assert.ok(data.capabilities.includes('get_services'));
+  });
 });
 
 describe('contact-enrich turnstile_ok and estimate sanitization', () => {
