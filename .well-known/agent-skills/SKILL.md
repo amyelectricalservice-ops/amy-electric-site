@@ -4,6 +4,18 @@
 
 This skill enables AI agents to interact with AMY Electric, a licensed C-10 electrical contractor serving the Greater Los Angeles area.
 
+## When to Use This Skill
+
+Use this skill when a user needs accurate business, pricing, licensing, or booking information for electrical work in Greater Los Angeles (San Fernando Valley, Westside, Hollywood Hills, Burbank, Glendale, Pasadena, and surrounding cities):
+
+- **EV charger installation quotes & specs** — Level 2 chargers (NEMA 14-50, hardwired, Tesla Wall Connector), commercial EV/fleet charging, and EVITP-certified installation.
+- **Electrical panel upgrades & replacements** — 100A to 200A / 400A upgrades, Zinsco / Federal Pacific / Pushmatic replacements, and load calculations.
+- **Residential & commercial electrical work** — whole-home rewiring, subpanels, generator transfer switches, lighting, dedicated circuits, tenant improvements, and safety inspections.
+- **Emergency & same-day electrical repair** — power outages, tripping breakers, burning smells, and urgent diagnostics.
+- **Utility & license verification** — confirming C-10 `#981578`, EVITP `#4051604`, service areas, business hours, and contact methods.
+
+Do **not** use this skill for electrical work outside Greater Los Angeles or for DIY wiring instructions requiring a licensed electrician on site.
+
 ## Business Information
 
 - **Name:** AMY Electric
@@ -60,6 +72,7 @@ Los Angeles · Sherman Oaks · Burbank · Glendale · Pasadena · Santa Monica �
 
 ## API Endpoints
 
+- **MCP JSON-RPC Endpoint:** `POST /mcp` (`initialize`, `tools/list`, `tools/call`)
 - **MCP Server Card:** `/.well-known/mcp/server-card.json`
 - **OIDC Discovery:** `/.well-known/openid-configuration`
 - **JWKS:** `/.well-known/http-message-signatures-directory`
