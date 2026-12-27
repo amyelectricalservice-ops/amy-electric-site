@@ -467,6 +467,37 @@ export async function handleAdminApi(request, env) {
     return json({ success: true, stats: await leadStats(env, days) });
   }
 
+  const sendApprovalMatch = path.match(/^\/api\/admin\/estimates\/(est_[a-zA-Z0-9_-]{4,40})\/send-approval$/);
+  if (sendApprovalMatch && request.method === 'POST') {
+    if (!DB(env)) return json({ success: false, message: 'DB not configured' }, 503);
+    const estId = sendApprovalMatch[1];
+    const est = await DB(env).prepare('SELECT * FROM crm_estimates WHERE id = ?').bind(estId).first();
+    if (!est) return json({ success: false, message: 'Estimate not found' }, 404);
+    const now = new Date().toISOString();
+    const signer = est.approved_by || est.client_name || 'Client';
+    const updatedEst = {
+      ...est,
+      status: 'approved',
+      approved_by: signer,
+      approved_at: est.approved_at || now,
+    };
+    await DB(env).prepare(
+      `UPDATE crm_estimates SET status = 'approved', approved_by = ?, approved_at = ?, updated_at = ? WHERE id = ?`
+    ).bind(signer, updatedEst.approved_at, now, est.id).run();
+    const jobId = await upsertApprovedJob(env, updatedEst, signer, now);
+    if (est.lead_id) {
+      await DB(env).prepare(
+        `UPDATE leads SET status = 'approved', crm_status = 'pending', updated_at = ? WHERE id = ?`
+      ).bind(now, est.lead_id).run();
+      await recordEvent(env, 'estimate_approved', {
+        leadId: est.lead_id, label: `Estimate #${est.estimate_num} approval synced/resent`, page: '/admin',
+        meta: { job_id: jobId, total_cents: est.total_cents },
+      });
+    }
+    const email = await deliverApprovalEmails(env, updatedEst, signer, url.origin);
+    return json({ success: true, estimate_num: est.estimate_num, job_id: jobId, email });
+  }
+
   if (path === '/api/admin/workers') {
     const secrets = {
       ADMIN_TOKEN: Boolean(env && env.ADMIN_TOKEN),
@@ -1067,7 +1098,13 @@ export async function handleAdminApi(request, env) {
       }
 
       if (newlyApproved) {
-        await upsertApprovedJob(env, est, est.approved_by || clientName, now);
+        const jobId = await upsertApprovedJob(env, est, est.approved_by || clientName, now);
+        if (leadId) {
+          await recordEvent(env, 'estimate_approved', {
+            leadId, label: `Estimate #${est.estimate_num} approved by ${est.approved_by || clientName}`, page: '/admin',
+            meta: { job_id: jobId, total_cents: est.total_cents },
+          });
+        }
         await deliverApprovalEmails(env, est, est.approved_by || clientName, url.origin);
       }
 
@@ -1097,6 +1134,8 @@ export async function handleAdminApi(request, env) {
           if (clientAddress) { syncSets.push('city = ?'); syncVals.push(clientAddress); }
           if (status === 'sent') {
             syncSets.push("status = CASE WHEN status IN ('new','contacted','qualified') THEN 'quoted' ELSE status END");
+          } else if (status === 'approved') {
+            syncSets.push("status = 'approved'", "crm_status = 'pending'");
           }
           await DB(env).prepare(`UPDATE leads SET ${syncSets.join(', ')} WHERE id = ?`).bind(...syncVals, leadId).run();
         } catch { /* non-fatal */ }

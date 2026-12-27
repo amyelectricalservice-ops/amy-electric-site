@@ -207,6 +207,76 @@ describe('OIDC, Link headers, and injectGeoCity hardening', () => {
     assert.equal(ui.headers.get('X-Robots-Tag'), 'noindex, nofollow');
     assert.ok((await ui.text()).includes('Workers Status'));
   });
+
+  it('POST /api/admin/estimates/:id/send-approval updates DB, lead crm_status, and sends emails', async () => {
+    const queries = [];
+    const fakeDb = {
+      prepare(sql) {
+        return {
+          bind(...args) {
+            queries.push({ sql, args });
+            return {
+              first: async () => {
+                if (sql.includes('FROM crm_estimates')) {
+                  return {
+                    id: 'est_test1234',
+                    estimate_num: 25760,
+                    public_token: '0123456789abcdef01234567',
+                    lead_id: 'lead_sam_test',
+                    status: 'approved',
+                    client_name: 'Sam',
+                    client_email: 'sam@example.com',
+                    project_title: '200A Panel Upgrade',
+                    total_cents: 450000,
+                    subtotal_cents: 450000,
+                    tax_cents: 0,
+                    deposit_cents: 0,
+                    items_json: '[]',
+                    approved_by: 'Sam',
+                    approved_at: '2026-12-27T02:32:28.561Z',
+                  };
+                }
+                return null;
+              },
+              run: async () => ({ meta: { changes: 1 } }),
+            };
+          },
+        };
+      },
+    };
+    let contractorSent = false;
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('resend.com/emails')) return new Response('{"id":"ok"}', { status: 200 });
+      return new Response('{}', { status: 200 });
+    };
+    try {
+      const res = await worker.fetch(
+        new Request('https://amyelectric.com/api/admin/estimates/est_test1234/send-approval', {
+          method: 'POST',
+          headers: { Authorization: 'Bearer top-secret-token' },
+        }),
+        {
+          ...mockEnv(),
+          ADMIN_TOKEN: 'top-secret-token',
+          RESEND_API_KEY: 're_test',
+          CRM_DB: fakeDb,
+          EMAIL: { send: async () => { contractorSent = true; } },
+        },
+        ctx
+      );
+      assert.equal(res.status, 200);
+      const data = await res.json();
+      assert.equal(data.success, true);
+      assert.equal(data.job_id, 'job_est_test1234');
+      assert.equal(data.email.client.ok, true);
+      assert.equal(data.email.contractor.ok, true);
+      assert.ok(queries.some((q) => q.sql.includes("UPDATE leads SET status = 'approved', crm_status = 'pending'")));
+      assert.ok(queries.some((q) => q.sql.includes('INSERT INTO jobs')));
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+  });
 });
 
 describe('contact-enrich turnstile_ok and estimate sanitization', () => {
