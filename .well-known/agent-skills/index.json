@@ -4,9 +4,9 @@
     {
       "name": "amy-electric",
       "type": "skill-md",
-      "description": "Interact with AMY Electric for electrical services, estimates, and business information in Greater Los Angeles",
+      "description": "Use when looking up AMY Electric services, canonical pricing, C-10/EVITP licensing, hours, or requesting an estimate for residential, commercial, EV charger, panel upgrade, or emergency electrical work in Greater Los Angeles.",
       "url": "/.well-known/agent-skills/SKILL.md",
-      "digest": "sha256:90545bc0434db8bcde4bb09b681c98e15ada81130427e3ab00b513f1b72cf51c"
+      "digest": "sha256:230617b742510f0f60f8eed56518865a21be0629e8d4eb73393157051a9fedc8"
     }
   ]
 }
