@@ -1346,6 +1346,7 @@ export function renderAdminPage() {
         <button id="btnViewBoard" type="button">Board</button>
         <button id="btnViewEstimates" type="button">Estimates</button>
       </div>
+      <a id="workersLink" href="/admin/workers" class="btn btn-sm btn-ghost">Workers</a>
       <a id="csvExportLink" href="/api/admin/leads.csv" class="btn btn-sm btn-ghost">CSV</a>
       <button id="btnRefresh" type="button" class="btn btn-sm">Refresh</button>
       <button id="btnLogout" type="button" class="btn btn-sm btn-ghost">Sign Out</button>
@@ -1452,6 +1453,227 @@ export function renderAdminPage() {
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script>${CRM_JS}</script>
+</body>
+</html>`;
+}
+
+export function renderWorkersPage() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AMY Electric — Workers Status</title>
+<style>
+  :root{--bg:#0b1120;--panel:#111a2e;--panel2:#0f172a;--line:#1e2d4a;--ink:#eef2ff;--muted:#94a3b8;--gold:#f4b942;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--info:#38bdf8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  .hidden{display:none!important}
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .login-card{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .login-card h1{margin:0 0 6px;font-size:20px}.login-card p{margin:0 0 18px;color:var(--muted);font-size:13px}
+  .input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:#17233b;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;text-decoration:none;min-height:38px}
+  .btn:hover{border-color:var(--gold)}.btn-gold{background:var(--gold);color:#0b1120;border-color:var(--gold)}.btn-block{width:100%;margin-top:12px}
+  .err{color:#fca5a5;font-size:13px;margin:8px 0 0}
+  .topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+  .topbar h1{margin:0;font-size:18px}.topbar h1 span{color:var(--gold)}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  main{max-width:1180px;margin:0 auto;padding:22px 24px 48px;display:grid;gap:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kpi b{display:block;font-size:24px;margin-bottom:4px}.kpi span{font-size:12px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .card h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .meta{color:var(--muted);font-size:12px;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+  .pill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-size:13px}
+  .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em}
+  .b-ok{background:rgba(34,197,94,.16);color:#86efac}.b-warn{background:rgba(245,158,11,.16);color:#fcd34d}.b-bad{background:rgba(239,68,68,.16);color:#fca5a5}.b-info{background:rgba(56,189,248,.16);color:#7dd3fc}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#090f1d;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#dbeafe;word-break:break-all}
+  .action-item{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);margin-bottom:8px}
+  .action-item p{margin:4px 0 0;color:var(--muted);font-size:12px}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  @media(max-width:640px){.topbar,main{padding:14px}.kpi b{font-size:20px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <form id="loginForm" class="login-card">
+    <h1>AMY Electric <span style="color:var(--gold)">Workers</span></h1>
+    <p>Sign in with your admin token to inspect live Worker bindings, secret presence, and endpoint health.</p>
+    <input id="tokenInput" type="password" class="input" placeholder="Admin token" autocomplete="current-password" required>
+    <button type="submit" class="btn btn-gold btn-block">Sign In</button>
+    <p id="loginErr" class="err hidden"></p>
+  </form>
+</div>
+
+<div id="appView" class="hidden">
+  <header class="topbar">
+    <h1>AMY Electric <span>Workers Status</span></h1>
+    <div class="actions">
+      <a href="/admin" class="btn">← Lead Desk</a>
+      <button id="btnProbe" type="button" class="btn btn-gold">Run Live Probes</button>
+      <button id="btnRefresh" type="button" class="btn">Refresh</button>
+      <button id="btnLogout" type="button" class="btn">Sign Out</button>
+    </div>
+  </header>
+  <main>
+    <section class="kpis" id="kpis"></section>
+    <section class="card">
+      <h2>All Account Workers <span class="badge b-info" id="updatedAt"></span></h2>
+      <div class="table-wrap"><table id="workersTable"></table></div>
+    </section>
+    <div class="two-col">
+      <section class="card">
+        <h2>Bindings (<code>amy-electric-site</code>)</h2>
+        <p class="meta" id="bindingNote"></p>
+        <div class="grid" id="bindingsGrid"></div>
+      </section>
+      <section class="card">
+        <h2>Secrets Presence <span class="badge b-ok">Values Never Exposed</span></h2>
+        <p class="meta">Shows only whether each runtime secret is configured in Cloudflare.</p>
+        <div class="grid" id="secretsGrid"></div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Live Endpoint Probes <span class="badge b-info" id="probeSummary">Idle</span></h2>
+      <div class="table-wrap"><table id="probesTable"></table></div>
+    </section>
+    <section class="card">
+      <h2>Recommended Ops Items</h2>
+      <div id="actionsList"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let lastData = null;
+
+  async function api(path, opts = {}) {
+    return fetch(path, { credentials: 'same-origin', ...opts });
+  }
+
+  function showLogin(msg = '') {
+    $('appView').classList.add('hidden');
+    $('loginView').classList.remove('hidden');
+    if (msg) { $('loginErr').textContent = msg; $('loginErr').classList.remove('hidden'); }
+    else $('loginErr').classList.add('hidden');
+  }
+
+  function renderData(d) {
+    lastData = d;
+    const bEntries = Object.entries(d.siteWorker.bindings || {});
+    const bActive = bEntries.filter(([, v]) => v).length;
+    const sEntries = Object.entries(d.secrets || {});
+    const sSet = sEntries.filter(([, v]) => v).length;
+
+    $('updatedAt').textContent = new Date(d.timestamp).toLocaleString();
+    $('kpis').innerHTML = [
+      ['3', 'Account Workers'],
+      [bActive + '/' + bEntries.length, 'Active Bindings'],
+      [sSet + '/' + sEntries.length, 'Configured Secrets'],
+      [d.siteWorker.compatibilityDate, 'Compatibility Date'],
+      ['v' + d.siteWorker.version, 'Site Worker Version'],
+    ].map(([v, l]) => '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('');
+
+    const wRows = [
+      { name: d.siteWorker.name, inRepo: true, route: d.siteWorker.routes.join(' · '), status: 'Active (cron ' + d.siteWorker.cron + ')' },
+      ...(d.otherWorkers || []).map((w) => ({ name: w.name, inRepo: w.inRepo, route: w.route, status: w.note })),
+    ];
+    $('workersTable').innerHTML =
+      '<thead><tr><th>Worker</th><th>Repo</th><th>Route / Surface</th><th>Notes</th></tr></thead><tbody>' +
+      wRows.map((w) => '<tr><td><code>' + esc(w.name) + '</code></td><td><span class="badge ' + (w.inRepo ? 'b-ok' : 'b-info') + '">' + (w.inRepo ? 'In Repo' : 'External') + '</span></td><td>' + esc(w.route) + '</td><td style="color:var(--muted)">' + esc(w.status) + '</td></tr>').join('') +
+      '</tbody>';
+
+    $('bindingNote').textContent = d.siteWorker.note || '';
+    $('bindingsGrid').innerHTML = bEntries.map(([k, v]) =>
+      '<div class="pill"><code>' + esc(k) + '</code><span class="badge ' + (v ? 'b-ok' : 'b-warn') + '">' + (v ? 'ON' : 'OFF') + '</span></div>'
+    ).join('');
+
+    $('secretsGrid').innerHTML = sEntries.map(([k, v]) =>
+      '<div class="pill"><code style="font-size:11px">' + esc(k) + '</code><span class="badge ' + (v ? 'b-ok' : 'b-warn') + '">' + (v ? 'SET' : 'UNSET') + '</span></div>'
+    ).join('');
+
+    $('probesTable').innerHTML =
+      '<thead><tr><th>Check</th><th>Method & Path</th><th>Status</th><th>Latency</th></tr></thead><tbody>' +
+      (d.probes || []).map((p) => '<tr data-path="' + esc(p.path) + '"><td>' + esc(p.label) + '</td><td><code>' + esc(p.method + ' ' + p.path) + '</code></td><td class="p-status"><span class="badge b-info">Pending</span></td><td class="p-ms">—</td></tr>').join('') +
+      '</tbody>';
+
+    const actions = d.actionItems || [];
+    $('actionsList').innerHTML = actions.length
+      ? actions.map((a) => '<div class="action-item"><div><b>' + esc(a.title) + '</b> <span class="badge ' + (a.level === 'recommended' ? 'b-warn' : 'b-info') + '">' + esc(a.level) + '</span><p>' + esc(a.detail) + '</p></div><code>' + esc(a.command) + '</code></div>').join('')
+      : '<p class="meta">No pending configuration items.</p>';
+  }
+
+  async function runProbes() {
+    if (!lastData) return;
+    $('probeSummary').textContent = 'Running...';
+    let ok = 0;
+    for (const p of lastData.probes || []) {
+      const row = document.querySelector('tr[data-path="' + CSS.escape(p.path) + '"]');
+      const t0 = performance.now();
+      try {
+        const res = await fetch(p.path, {
+          method: p.method,
+          headers: p.body ? { 'Content-Type': 'application/json' } : {},
+          body: p.body ? JSON.stringify(p.body) : undefined,
+        });
+        const ms = Math.round(performance.now() - t0);
+        if (res.ok) ok++;
+        if (row) {
+          row.querySelector('.p-status').innerHTML = '<span class="badge ' + (res.ok ? 'b-ok' : 'b-bad') + '">HTTP ' + res.status + '</span>';
+          row.querySelector('.p-ms').textContent = ms + ' ms';
+        }
+      } catch {
+        if (row) {
+          row.querySelector('.p-status').innerHTML = '<span class="badge b-bad">Error</span>';
+          row.querySelector('.p-ms').textContent = '—';
+        }
+      }
+    }
+    $('probeSummary').textContent = ok + '/' + (lastData.probes || []).length + ' OK';
+  }
+
+  async function load() {
+    const res = await api('/api/admin/workers');
+    if (res.status === 401) { showLogin(); return; }
+    if (!res.ok) { showLogin('Failed to load workers status (HTTP ' + res.status + ')'); return; }
+    const data = await res.json();
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+    renderData(data);
+    runProbes();
+  }
+
+  $('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await api('/api/admin/session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: $('tokenInput').value }),
+    });
+    if (!res.ok) { showLogin('Invalid admin token'); return; }
+    $('tokenInput').value = '';
+    load();
+  });
+  $('btnRefresh').addEventListener('click', load);
+  $('btnProbe').addEventListener('click', runProbes);
+  $('btnLogout').addEventListener('click', async () => {
+    await api('/api/admin/logout', { method: 'POST' });
+    showLogin();
+  });
+  load();
+})();
+</script>
 </body>
 </html>`;
 }
